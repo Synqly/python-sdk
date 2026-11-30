@@ -26,6 +26,11 @@ class AppSecVeracode(UncheckedBaseModel):
     The region that matches your Veracode account (US or EU).
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL override for custom or proxied environments. When set, it replaces the URL the Region selects.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:

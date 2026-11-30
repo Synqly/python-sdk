@@ -14,7 +14,7 @@ class AppsecOpenTextApplicationSecurity(UncheckedBaseModel):
 
     **This provider is for on-premise installations of OpenText Application Security. For the SaaS product, please use the OpenText Core Application Security provider.**
 
-    As this provider is for an on-premise only product, either a Synqly Bridge Agent must be used or the OpenText Application Security installation must be accessible from a public URL.
+    As this provider is for an on-premise only product, either a Synqly Bridge Agent must be used or the OpenText Application Security installation must be accessible from a public URL. For more information on using a Synqly Bridge Agent, see the [Synqly Bridge Agent documentation](https://docs.synqly.com/bridge/agent-setup).
 
 
     [Configuration guide](https://docs.synqly.com/guides/provider-configuration/opentext-applicationsecurity-appsec-setup)
@@ -29,11 +29,7 @@ class AppsecOpenTextApplicationSecurity(UncheckedBaseModel):
     """
     Base URL for the OpenText Application Security API. This URL should
     be the same as the URL used to access the OpenText Application
-    Security web interface. 
-    
-    **If a Synqly Bridge Agent is not used, this URL must be a publically accessible**  
-    
-    For more information on using a Synqly Bridge Agent, see the [Synqly Bridge Agent documentation](https://docs.synqly.com/bridge/agent-setup).
+    Security web interface.
     """
 
     if IS_PYDANTIC_V2:
