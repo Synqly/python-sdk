@@ -13,7 +13,7 @@ from ...events.types.event import Event
 class QueryIdentityAuditLogResponse(ApiQueryResponse):
     result: typing.List[Event] = pydantic.Field()
     """
-    List of events from the audit log. Each event will be one of the OCSF Types Account Change, Authentication, or Group Management.
+    List of events from the audit log, as OCSF events. The classes returned vary by provider.
     """
 
     if IS_PYDANTIC_V2:
