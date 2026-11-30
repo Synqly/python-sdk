@@ -308,6 +308,7 @@ class ProviderConfig_AppsecSnyk(UncheckedBaseModel):
     credential: SnykCredential
     organization_id: str
     region: SnykRegion
+    url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2

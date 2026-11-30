@@ -31,6 +31,11 @@ class AppSecSnyk(UncheckedBaseModel):
     The data region that the Snyk organization is hosted in. This value can be found in the Snyk URL and on the Snyk login page. For more information, see the [Snyk documentation](https://docs.snyk.io/snyk-data-and-governance/regional-hosting-and-data-residency#regional-urls).
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL for custom or proxied environments. When set, it replaces the base URL the data region selects; a data region is still required. Works with a token credential only; leave it unset to use an OAuth client credential.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:
