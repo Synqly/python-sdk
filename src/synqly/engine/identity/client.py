@@ -324,7 +324,7 @@ class IdentityClient:
             Start search from cursor position.
 
         order : typing.Optional[typing.Union[str, typing.Sequence[str]]]
-            Not supported on this endpoint; any value returns 400. Policies are returned in the provider's documented kind order.
+            An `order` is ignored. Policies come back in the provider's own kind order, and the response carries a problem in `messages` saying so.
 
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/identity/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
@@ -994,7 +994,7 @@ class AsyncIdentityClient:
             Start search from cursor position.
 
         order : typing.Optional[typing.Union[str, typing.Sequence[str]]]
-            Not supported on this endpoint; any value returns 400. Policies are returned in the provider's documented kind order.
+            An `order` is ignored. Policies come back in the provider's own kind order, and the response carries a problem in `messages` saying so.
 
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/identity/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
