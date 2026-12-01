@@ -61,7 +61,7 @@ class RawStorageClient:
             Cursor to fetch the next set of results.
 
         limit : typing.Optional[int]
-            Number of results to return. Defaults to 100. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+            Number of files and folders to return. Defaults to 100 with a maximum of 200. If a provider has a maximum limit lower than 200, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -889,7 +889,7 @@ class AsyncRawStorageClient:
             Cursor to fetch the next set of results.
 
         limit : typing.Optional[int]
-            Number of results to return. Defaults to 100. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+            Number of files and folders to return. Defaults to 100 with a maximum of 200. If a provider has a maximum limit lower than 200, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
