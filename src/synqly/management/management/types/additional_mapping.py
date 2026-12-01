@@ -23,12 +23,12 @@ class AdditionalMapping(UncheckedBaseModel):
 
     source: str = pydantic.Field()
     """
-    The dot-separated path to the field in the source data coming from the provider. Use `\\.` to escape literal dots in the field name.
+    The dot-separated path to the field in the source data coming from the provider. A backslash starts an escape: `\\.` for a literal dot in a field name and `\\\\` for a backslash. A path with an invalid escape is rejected. When `literal` is true, this is the value itself, used exactly as written.
     """
 
     destination: str = pydantic.Field()
     """
-    The dot-separated path to where the data should reside in the custom fields object when data is returned from the provider.
+    The dot-separated path to where the data should reside in the custom fields object when data is returned from the provider. It takes the same escapes as a `source` path.
     """
 
     literal: typing.Optional[bool] = pydantic.Field(default=None)
