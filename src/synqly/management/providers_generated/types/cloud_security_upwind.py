@@ -31,6 +31,11 @@ class CloudSecurityUpwind(UncheckedBaseModel):
     Region used to determine the OAuth audience for token requests.
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL override for custom or proxied environments. When set, it replaces the regional API host.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:
