@@ -1507,6 +1507,7 @@ class ProviderConfig_IdentityGoogleMock(UncheckedBaseModel):
 class ProviderConfig_IdentityGreenhouse(UncheckedBaseModel):
     type: typing.Literal["identity_greenhouse"] = "identity_greenhouse"
     credential: GreenhouseCredential
+    url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
