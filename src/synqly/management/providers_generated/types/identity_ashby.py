@@ -16,6 +16,10 @@ class IdentityAshby(UncheckedBaseModel):
     """
 
     credential: AshbyCredential
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL for the Ashby API, for custom or proxied environments.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2

@@ -1366,6 +1366,7 @@ class ProviderConfig_GrcSecureframe(UncheckedBaseModel):
 class ProviderConfig_IdentityAshby(UncheckedBaseModel):
     type: typing.Literal["identity_ashby"] = "identity_ashby"
     credential: AshbyCredential
+    url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
