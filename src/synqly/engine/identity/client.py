@@ -527,6 +527,66 @@ class IdentityClient:
         )
         return _response.data
 
+    def add_group_member(
+        self,
+        group_id: GroupId,
+        user_id: UserId,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Adds a user to a group. Adding a user who is already a member of the group succeeds and changes nothing. A group whose membership the identity provider manages itself, such as one with rule-based membership, cannot be changed and returns an error. Membership changes may take some time to appear in Get Group Members.
+
+        Parameters
+        ----------
+        group_id : GroupId
+
+        user_id : UserId
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+        """
+        _response = self._raw_client.add_group_member(group_id, user_id, meta=meta, request_options=request_options)
+        return _response.data
+
+    def remove_group_member(
+        self,
+        group_id: GroupId,
+        user_id: UserId,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Removes a user from a group. Removing a user who is not a member of the group succeeds and changes nothing. The user is removed only from the group itself, and keeps any membership it holds through a nested group. A group whose membership the identity provider manages itself, such as one with rule-based membership, cannot be changed and returns an error. Membership changes may take some time to appear in Get Group Members.
+
+        Parameters
+        ----------
+        group_id : GroupId
+
+        user_id : UserId
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+        """
+        _response = self._raw_client.remove_group_member(group_id, user_id, meta=meta, request_options=request_options)
+        return _response.data
+
     def enable_user(
         self,
         user_id: UserId,
@@ -1194,6 +1254,70 @@ class AsyncIdentityClient:
         """
         _response = await self._raw_client.get_group_members(
             group_id, meta=meta, limit=limit, cursor=cursor, request_options=request_options
+        )
+        return _response.data
+
+    async def add_group_member(
+        self,
+        group_id: GroupId,
+        user_id: UserId,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Adds a user to a group. Adding a user who is already a member of the group succeeds and changes nothing. A group whose membership the identity provider manages itself, such as one with rule-based membership, cannot be changed and returns an error. Membership changes may take some time to appear in Get Group Members.
+
+        Parameters
+        ----------
+        group_id : GroupId
+
+        user_id : UserId
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+        """
+        _response = await self._raw_client.add_group_member(
+            group_id, user_id, meta=meta, request_options=request_options
+        )
+        return _response.data
+
+    async def remove_group_member(
+        self,
+        group_id: GroupId,
+        user_id: UserId,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Removes a user from a group. Removing a user who is not a member of the group succeeds and changes nothing. The user is removed only from the group itself, and keeps any membership it holds through a nested group. A group whose membership the identity provider manages itself, such as one with rule-based membership, cannot be changed and returns an error. Membership changes may take some time to appear in Get Group Members.
+
+        Parameters
+        ----------
+        group_id : GroupId
+
+        user_id : UserId
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+        """
+        _response = await self._raw_client.remove_group_member(
+            group_id, user_id, meta=meta, request_options=request_options
         )
         return _response.data
 

@@ -93,6 +93,7 @@ class OperationId(enum.StrEnum):
     GRC_QUERY_FRAMEWORKS = "grc_query_frameworks"
     GRC_QUERY_PERSONNEL = "grc_query_personnel"
     GRC_QUERY_TESTS = "grc_query_tests"
+    IDENTITY_ADD_GROUP_MEMBER = "identity_add_group_member"
     IDENTITY_DISABLE_USER = "identity_disable_user"
     IDENTITY_ENABLE_USER = "identity_enable_user"
     IDENTITY_EXPIRE_ALL_USER_SESSIONS = "identity_expire_all_user_sessions"
@@ -109,6 +110,7 @@ class OperationId(enum.StrEnum):
     IDENTITY_QUERY_RISK_EVENTS = "identity_query_risk_events"
     IDENTITY_QUERY_RISKY_USERS = "identity_query_risky_users"
     IDENTITY_QUERY_USERS = "identity_query_users"
+    IDENTITY_REMOVE_GROUP_MEMBER = "identity_remove_group_member"
     IDENTITY_REVOKE_PROGRAMMATIC_CREDENTIAL = "identity_revoke_programmatic_credential"
     INCIDENTRESPONSE_QUERY_ESCALATION_POLICIES = "incidentresponse_query_escalation_policies"
     INCIDENTRESPONSE_QUERY_ESCALATION_POLICY_USERS_ON_CALL = "incidentresponse_query_escalation_policy_users_on_call"
@@ -283,6 +285,7 @@ class OperationId(enum.StrEnum):
         grc_query_frameworks: typing.Callable[[], T_Result],
         grc_query_personnel: typing.Callable[[], T_Result],
         grc_query_tests: typing.Callable[[], T_Result],
+        identity_add_group_member: typing.Callable[[], T_Result],
         identity_disable_user: typing.Callable[[], T_Result],
         identity_enable_user: typing.Callable[[], T_Result],
         identity_expire_all_user_sessions: typing.Callable[[], T_Result],
@@ -299,6 +302,7 @@ class OperationId(enum.StrEnum):
         identity_query_risk_events: typing.Callable[[], T_Result],
         identity_query_risky_users: typing.Callable[[], T_Result],
         identity_query_users: typing.Callable[[], T_Result],
+        identity_remove_group_member: typing.Callable[[], T_Result],
         identity_revoke_programmatic_credential: typing.Callable[[], T_Result],
         incidentresponse_query_escalation_policies: typing.Callable[[], T_Result],
         incidentresponse_query_escalation_policy_users_on_call: typing.Callable[[], T_Result],
@@ -547,6 +551,8 @@ class OperationId(enum.StrEnum):
             return grc_query_personnel()
         if self is OperationId.GRC_QUERY_TESTS:
             return grc_query_tests()
+        if self is OperationId.IDENTITY_ADD_GROUP_MEMBER:
+            return identity_add_group_member()
         if self is OperationId.IDENTITY_DISABLE_USER:
             return identity_disable_user()
         if self is OperationId.IDENTITY_ENABLE_USER:
@@ -579,6 +585,8 @@ class OperationId(enum.StrEnum):
             return identity_query_risky_users()
         if self is OperationId.IDENTITY_QUERY_USERS:
             return identity_query_users()
+        if self is OperationId.IDENTITY_REMOVE_GROUP_MEMBER:
+            return identity_remove_group_member()
         if self is OperationId.IDENTITY_REVOKE_PROGRAMMATIC_CREDENTIAL:
             return identity_revoke_programmatic_credential()
         if self is OperationId.INCIDENTRESPONSE_QUERY_ESCALATION_POLICIES:
