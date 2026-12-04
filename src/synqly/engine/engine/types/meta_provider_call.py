@@ -36,17 +36,27 @@ class MetaProviderCall(UncheckedBaseModel):
 
     response: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The response body, with `detail` `bodies`. Each response keeps at most its first 256 KiB, and one request keeps at most 16 MiB of responses in total.
+    The response body, with `detail` `bodies`. Each response keeps at most 256 KiB, from `offset`, and one request keeps at most 16 MiB of responses in total. Absent with `detail` `bodies` when the window could not be served, because the provider redacts response fields and the window is not the whole body, or because the request's 16 MiB was spent.
+    """
+
+    offset: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Where `response` starts in the response body, in bytes. Present when `response` is.
+    """
+
+    length: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    The length of `response` in bytes, as the vendor sent them. Present when `response` is. The next window of the body starts at `offset` plus `length`.
     """
 
     truncated: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True when `response` holds only the start of the response body. Absent otherwise.
+    True when bytes of the response body follow `response`. Absent otherwise.
     """
 
     total_bytes: typing.Optional[int] = pydantic.Field(default=None)
     """
-    The size in bytes of the response body as received.
+    The size in bytes of the response body as received, or as the response declared it when the provider stopped reading early. Absent when neither is known.
     """
 
     if IS_PYDANTIC_V2:
