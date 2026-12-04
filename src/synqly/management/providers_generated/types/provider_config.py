@@ -10,6 +10,10 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .abuse_ipdb_credential import AbuseIpdbCredential
 from .amazon_security_lake_custom_log_sources_config import AmazonSecurityLakeCustomLogSourcesConfig
+from .anthropic_admin_credential import AnthropicAdminCredential
+from .anthropic_compliance_credential import AnthropicComplianceCredential
+from .anthropic_enterprise_credential import AnthropicEnterpriseCredential
+from .anthropic_enterprise_groups_credential import AnthropicEnterpriseGroupsCredential
 from .api_config import ApiConfig
 from .api_region import ApiRegion
 from .appsec_opentext_core_application_security_dataset import AppsecOpentextCoreApplicationSecurityDataset
@@ -693,6 +697,21 @@ class ProviderConfig_AssetsTenableCloudMock(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_ChatAnthropicClaude(UncheckedBaseModel):
+    type: typing.Literal["chat_anthropic_claude"] = "chat_anthropic_claude"
+    credential: AnthropicComplianceCredential
+    organization_id: typing.Optional[str] = None
+    url: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_ChatMicrosoftCopilot(UncheckedBaseModel):
     type: typing.Literal["chat_microsoft_copilot"] = "chat_microsoft_copilot"
     credential: CopilotChatCredential
@@ -1354,6 +1373,35 @@ class ProviderConfig_GrcSecureframe(UncheckedBaseModel):
     type: typing.Literal["grc_secureframe"] = "grc_secureframe"
     credential: SecureframeCredential
     region: SecureframeRegion
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ProviderConfig_IdentityAnthropicClaude(UncheckedBaseModel):
+    type: typing.Literal["identity_anthropic_claude"] = "identity_anthropic_claude"
+    credential: AnthropicEnterpriseCredential
+    groups_credential: typing.Optional[AnthropicEnterpriseGroupsCredential] = None
+    url: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ProviderConfig_IdentityAnthropicPlatform(UncheckedBaseModel):
+    type: typing.Literal["identity_anthropic_platform"] = "identity_anthropic_platform"
+    credential: AnthropicAdminCredential
+    url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
@@ -3134,6 +3182,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_AssetsTaniumCloudMock,
         ProviderConfig_AssetsTenableCloud,
         ProviderConfig_AssetsTenableCloudMock,
+        ProviderConfig_ChatAnthropicClaude,
         ProviderConfig_ChatMicrosoftCopilot,
         ProviderConfig_ChatMicrosoftTeams,
         ProviderConfig_ChatOpenaiChatgpt,
@@ -3180,6 +3229,8 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_EndpointmanagementNinjaone,
         ProviderConfig_GrcDrata,
         ProviderConfig_GrcSecureframe,
+        ProviderConfig_IdentityAnthropicClaude,
+        ProviderConfig_IdentityAnthropicPlatform,
         ProviderConfig_IdentityAshby,
         ProviderConfig_IdentityAwsIam,
         ProviderConfig_IdentityCrowdstrike,

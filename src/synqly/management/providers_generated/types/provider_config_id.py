@@ -192,6 +192,11 @@ class ProviderConfigId(enum.StrEnum):
     [MOCK] Tenable Cloud
     """
 
+    CHAT_ANTHROPIC_CLAUDE = "chat_anthropic_claude"
+    """
+    Claude Enterprise
+    """
+
     CHAT_MICROSOFT_COPILOT = "chat_microsoft_copilot"
     """
     Microsoft 365 Copilot
@@ -420,6 +425,16 @@ class ProviderConfigId(enum.StrEnum):
     GRC_SECUREFRAME = "grc_secureframe"
     """
     Secureframe
+    """
+
+    IDENTITY_ANTHROPIC_CLAUDE = "identity_anthropic_claude"
+    """
+    Claude Enterprise
+    """
+
+    IDENTITY_ANTHROPIC_PLATFORM = "identity_anthropic_platform"
+    """
+    Claude Console
     """
 
     IDENTITY_ASHBY = "identity_ashby"
@@ -1051,6 +1066,7 @@ class ProviderConfigId(enum.StrEnum):
         assets_tanium_cloud_mock: typing.Callable[[], T_Result],
         assets_tenable_cloud: typing.Callable[[], T_Result],
         assets_tenable_cloud_mock: typing.Callable[[], T_Result],
+        chat_anthropic_claude: typing.Callable[[], T_Result],
         chat_microsoft_copilot: typing.Callable[[], T_Result],
         chat_microsoft_teams: typing.Callable[[], T_Result],
         chat_open_ai_chat_gpt: typing.Callable[[], T_Result],
@@ -1097,6 +1113,8 @@ class ProviderConfigId(enum.StrEnum):
         endpointmanagement_ninjaone: typing.Callable[[], T_Result],
         grc_drata: typing.Callable[[], T_Result],
         grc_secureframe: typing.Callable[[], T_Result],
+        identity_anthropic_claude: typing.Callable[[], T_Result],
+        identity_anthropic_platform: typing.Callable[[], T_Result],
         identity_ashby: typing.Callable[[], T_Result],
         identity_aws_iam: typing.Callable[[], T_Result],
         identity_crowd_strike: typing.Callable[[], T_Result],
@@ -1287,6 +1305,8 @@ class ProviderConfigId(enum.StrEnum):
             return assets_tenable_cloud()
         if self is ProviderConfigId.ASSETS_TENABLE_CLOUD_MOCK:
             return assets_tenable_cloud_mock()
+        if self is ProviderConfigId.CHAT_ANTHROPIC_CLAUDE:
+            return chat_anthropic_claude()
         if self is ProviderConfigId.CHAT_MICROSOFT_COPILOT:
             return chat_microsoft_copilot()
         if self is ProviderConfigId.CHAT_MICROSOFT_TEAMS:
@@ -1379,6 +1399,10 @@ class ProviderConfigId(enum.StrEnum):
             return grc_drata()
         if self is ProviderConfigId.GRC_SECUREFRAME:
             return grc_secureframe()
+        if self is ProviderConfigId.IDENTITY_ANTHROPIC_CLAUDE:
+            return identity_anthropic_claude()
+        if self is ProviderConfigId.IDENTITY_ANTHROPIC_PLATFORM:
+            return identity_anthropic_platform()
         if self is ProviderConfigId.IDENTITY_ASHBY:
             return identity_ashby()
         if self is ProviderConfigId.IDENTITY_AWS_IAM:
