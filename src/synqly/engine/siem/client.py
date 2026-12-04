@@ -14,10 +14,12 @@ from .types.create_siem_events_response import CreateSiemEventsResponse
 from .types.get_alert_response import GetAlertResponse
 from .types.get_evidence_response import GetEvidenceResponse
 from .types.get_investigation_response import GetInvestigationResponse
+from .types.get_siem_case_response import GetSiemCaseResponse
 from .types.patch_investigation_request import PatchInvestigationRequest
 from .types.query_investigation_response import QueryInvestigationResponse
 from .types.query_log_providers_response import QueryLogProvidersResponse
 from .types.query_siem_alerts_response import QuerySiemAlertsResponse
+from .types.query_siem_cases_response import QuerySiemCasesResponse
 from .types.query_siem_events_response import QuerySiemEventsResponse
 
 # this is used as the default value for optional parameters
@@ -474,6 +476,92 @@ class SiemClient:
         )
         return _response.data
 
+    def query_cases(
+        self,
+        *,
+        cursor: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        order: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> QuerySiemCasesResponse:
+        """
+        Queries cases from the SIEM configured with the token used for authentication.
+
+        Parameters
+        ----------
+        cursor : typing.Optional[str]
+            Cursor to use to retrieve the next page of results.
+
+        limit : typing.Optional[int]
+            Number of cases to return in this page. Defaults to 100 with a maximum of 200. If a provider has a maximum limit lower than 200, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+
+        order : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Select a field to order the results by. Defaults to `time` descending. Append `[asc]` or `[desc]` to set the direction, for example `time[asc]`. May be used multiple times.
+
+        filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/siem/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the SIEM in the response. This is useful for debugging and troubleshooting. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        QuerySiemCasesResponse
+        """
+        _response = self._raw_client.query_cases(
+            cursor=cursor,
+            limit=limit,
+            order=order,
+            filter=filter,
+            meta=meta,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_case(
+        self,
+        id: str,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetSiemCaseResponse:
+        """
+        Retrieves a case by ID.
+
+        Parameters
+        ----------
+        id : str
+            Uid of the case (URL encoded). This will be `metadata.uid` in the OCSF model, as Query Cases and Get Case return it.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the SIEM in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetSiemCaseResponse
+        """
+        _response = self._raw_client.get_case(
+            id, meta=meta, include_raw_data=include_raw_data, request_options=request_options
+        )
+        return _response.data
+
 
 class AsyncSiemClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -922,5 +1010,91 @@ class AsyncSiemClient:
             comment=comment,
             assignee=assignee,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def query_cases(
+        self,
+        *,
+        cursor: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        order: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> QuerySiemCasesResponse:
+        """
+        Queries cases from the SIEM configured with the token used for authentication.
+
+        Parameters
+        ----------
+        cursor : typing.Optional[str]
+            Cursor to use to retrieve the next page of results.
+
+        limit : typing.Optional[int]
+            Number of cases to return in this page. Defaults to 100 with a maximum of 200. If a provider has a maximum limit lower than 200, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+
+        order : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Select a field to order the results by. Defaults to `time` descending. Append `[asc]` or `[desc]` to set the direction, for example `time[asc]`. May be used multiple times.
+
+        filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/siem/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the SIEM in the response. This is useful for debugging and troubleshooting. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        QuerySiemCasesResponse
+        """
+        _response = await self._raw_client.query_cases(
+            cursor=cursor,
+            limit=limit,
+            order=order,
+            filter=filter,
+            meta=meta,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_case(
+        self,
+        id: str,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetSiemCaseResponse:
+        """
+        Retrieves a case by ID.
+
+        Parameters
+        ----------
+        id : str
+            Uid of the case (URL encoded). This will be `metadata.uid` in the OCSF model, as Query Cases and Get Case return it.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the SIEM in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetSiemCaseResponse
+        """
+        _response = await self._raw_client.get_case(
+            id, meta=meta, include_raw_data=include_raw_data, request_options=request_options
         )
         return _response.data

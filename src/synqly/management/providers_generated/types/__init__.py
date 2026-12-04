@@ -51,6 +51,7 @@ if typing.TYPE_CHECKING:
         ArmisCredential_Token,
         ArmisCredential_TokenId,
     )
+    from .artemis_api_credential import ArtemisApiCredential, ArtemisApiCredential_Token, ArtemisApiCredential_TokenId
     from .ashby_credential import AshbyCredential, AshbyCredential_Token, AshbyCredential_TokenId
     from .assets_armis_centrix import AssetsArmisCentrix
     from .assets_armis_centrix_mock import AssetsArmisCentrixMock
@@ -594,6 +595,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_NotificationsTeams,
         ProviderConfig_SecurityawarenessKnowbe4,
         ProviderConfig_SiemAmazonSecurityLake,
+        ProviderConfig_SiemArtemis,
         ProviderConfig_SiemCrowdstrike,
         ProviderConfig_SiemDatadog,
         ProviderConfig_SiemElasticsearch,
@@ -724,6 +726,7 @@ if typing.TYPE_CHECKING:
     )
     from .sevco_credential import SevcoCredential, SevcoCredential_Token, SevcoCredential_TokenId
     from .siem_amazon_security_lake import SiemAmazonSecurityLake
+    from .siem_artemis import SiemArtemis
     from .siem_crowdstrike import SiemCrowdstrike
     from .siem_datadog import SiemDatadog
     from .siem_elasticsearch import SiemElasticsearch
@@ -956,6 +959,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ArmisCredential_OAuthClientId": ".armis_credential",
     "ArmisCredential_Token": ".armis_credential",
     "ArmisCredential_TokenId": ".armis_credential",
+    "ArtemisApiCredential": ".artemis_api_credential",
+    "ArtemisApiCredential_Token": ".artemis_api_credential",
+    "ArtemisApiCredential_TokenId": ".artemis_api_credential",
     "AshbyCredential": ".ashby_credential",
     "AshbyCredential_Token": ".ashby_credential",
     "AshbyCredential_TokenId": ".ashby_credential",
@@ -1484,6 +1490,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_NotificationsTeams": ".provider_config",
     "ProviderConfig_SecurityawarenessKnowbe4": ".provider_config",
     "ProviderConfig_SiemAmazonSecurityLake": ".provider_config",
+    "ProviderConfig_SiemArtemis": ".provider_config",
     "ProviderConfig_SiemCrowdstrike": ".provider_config",
     "ProviderConfig_SiemDatadog": ".provider_config",
     "ProviderConfig_SiemElasticsearch": ".provider_config",
@@ -1602,6 +1609,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SevcoCredential_Token": ".sevco_credential",
     "SevcoCredential_TokenId": ".sevco_credential",
     "SiemAmazonSecurityLake": ".siem_amazon_security_lake",
+    "SiemArtemis": ".siem_artemis",
     "SiemCrowdstrike": ".siem_crowdstrike",
     "SiemDatadog": ".siem_datadog",
     "SiemElasticsearch": ".siem_elasticsearch",
@@ -1868,6 +1876,9 @@ __all__ = [
     "ArmisCredential_OAuthClientId",
     "ArmisCredential_Token",
     "ArmisCredential_TokenId",
+    "ArtemisApiCredential",
+    "ArtemisApiCredential_Token",
+    "ArtemisApiCredential_TokenId",
     "AshbyCredential",
     "AshbyCredential_Token",
     "AshbyCredential_TokenId",
@@ -2396,6 +2407,7 @@ __all__ = [
     "ProviderConfig_NotificationsTeams",
     "ProviderConfig_SecurityawarenessKnowbe4",
     "ProviderConfig_SiemAmazonSecurityLake",
+    "ProviderConfig_SiemArtemis",
     "ProviderConfig_SiemCrowdstrike",
     "ProviderConfig_SiemDatadog",
     "ProviderConfig_SiemElasticsearch",
@@ -2514,6 +2526,7 @@ __all__ = [
     "SevcoCredential_Token",
     "SevcoCredential_TokenId",
     "SiemAmazonSecurityLake",
+    "SiemArtemis",
     "SiemCrowdstrike",
     "SiemDatadog",
     "SiemElasticsearch",

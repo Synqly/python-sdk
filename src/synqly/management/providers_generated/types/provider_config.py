@@ -18,6 +18,7 @@ from .api_config import ApiConfig
 from .api_region import ApiRegion
 from .appsec_opentext_core_application_security_dataset import AppsecOpentextCoreApplicationSecurityDataset
 from .armis_credential import ArmisCredential
+from .artemis_api_credential import ArtemisApiCredential
 from .ashby_credential import AshbyCredential
 from .assets_armis_dataset import AssetsArmisDataset
 from .assets_axonius_dataset import AssetsAxoniusDataset
@@ -1862,6 +1863,20 @@ class ProviderConfig_SiemAmazonSecurityLake(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_SiemArtemis(UncheckedBaseModel):
+    type: typing.Literal["siem_artemis"] = "siem_artemis"
+    credential: ArtemisApiCredential
+    url: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_SiemCrowdstrike(UncheckedBaseModel):
     type: typing.Literal["siem_crowdstrike"] = "siem_crowdstrike"
     credential: CrowdStrikeCredential
@@ -3262,6 +3277,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_NotificationsTeams,
         ProviderConfig_SecurityawarenessKnowbe4,
         ProviderConfig_SiemAmazonSecurityLake,
+        ProviderConfig_SiemArtemis,
         ProviderConfig_SiemCrowdstrike,
         ProviderConfig_SiemDatadog,
         ProviderConfig_SiemElasticsearch,

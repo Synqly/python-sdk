@@ -592,6 +592,11 @@ class ProviderConfigId(enum.StrEnum):
     Amazon Security Lake
     """
 
+    SIEM_ARTEMIS = "siem_artemis"
+    """
+    Artemis Security AI SIEM
+    """
+
     SIEM_CROWDSTRIKE = "siem_crowdstrike"
     """
     CrowdStrike Falcon® Next-Gen SIEM
@@ -1146,6 +1151,7 @@ class ProviderConfigId(enum.StrEnum):
         notifications_teams: typing.Callable[[], T_Result],
         security_awareness_know_be_4: typing.Callable[[], T_Result],
         siem_amazon_security_lake: typing.Callable[[], T_Result],
+        siem_artemis: typing.Callable[[], T_Result],
         siem_crowdstrike: typing.Callable[[], T_Result],
         siem_datadog: typing.Callable[[], T_Result],
         siem_elasticsearch: typing.Callable[[], T_Result],
@@ -1465,6 +1471,8 @@ class ProviderConfigId(enum.StrEnum):
             return security_awareness_know_be_4()
         if self is ProviderConfigId.SIEM_AMAZON_SECURITY_LAKE:
             return siem_amazon_security_lake()
+        if self is ProviderConfigId.SIEM_ARTEMIS:
+            return siem_artemis()
         if self is ProviderConfigId.SIEM_CROWDSTRIKE:
             return siem_crowdstrike()
         if self is ProviderConfigId.SIEM_DATADOG:

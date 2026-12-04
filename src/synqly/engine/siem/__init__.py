@@ -12,12 +12,14 @@ if typing.TYPE_CHECKING:
         GetAlertResponse,
         GetEvidenceResponse,
         GetInvestigationResponse,
+        GetSiemCaseResponse,
         Investigation,
         LogProvider,
         PatchInvestigationRequest,
         QueryInvestigationResponse,
         QueryLogProvidersResponse,
         QuerySiemAlertsResponse,
+        QuerySiemCasesResponse,
         QuerySiemEventsResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -26,12 +28,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetAlertResponse": ".types",
     "GetEvidenceResponse": ".types",
     "GetInvestigationResponse": ".types",
+    "GetSiemCaseResponse": ".types",
     "Investigation": ".types",
     "LogProvider": ".types",
     "PatchInvestigationRequest": ".types",
     "QueryInvestigationResponse": ".types",
     "QueryLogProvidersResponse": ".types",
     "QuerySiemAlertsResponse": ".types",
+    "QuerySiemCasesResponse": ".types",
     "QuerySiemEventsResponse": ".types",
 }
 
@@ -63,11 +67,13 @@ __all__ = [
     "GetAlertResponse",
     "GetEvidenceResponse",
     "GetInvestigationResponse",
+    "GetSiemCaseResponse",
     "Investigation",
     "LogProvider",
     "PatchInvestigationRequest",
     "QueryInvestigationResponse",
     "QueryLogProvidersResponse",
     "QuerySiemAlertsResponse",
+    "QuerySiemCasesResponse",
     "QuerySiemEventsResponse",
 ]
