@@ -24,5 +24,13 @@ FingerprintAlgorithmId is an enum, and the following values are allowed.
 18 - Imphash: Import hash (imphash) based on the import table of a Portable Executable (PE) file producing a 128-bit (16-byte) hash value.
 19 - NPF: Network Protocol Fingerprint (NPF) used to identify network protocols and applications.
 20 - HASSH: HASSH is a network fingerprinting standard which can be used to identify specific SSH client and server implementations.
+21 - 256: BLAKE2b-256 is a cryptographic hash function that produces a 256-bit (32-byte) hash value.
+22 - 384: BLAKE2b-384 is a cryptographic hash function that produces a 384-bit (48-byte) hash value.
+23 - 512: BLAKE2b-512 is a cryptographic hash function that produces a 512-bit (64-byte) hash value.
+24 - BLAKE3: BLAKE3 is a cryptographic hash function that produces a 256-bit (32-byte) hash value.
+25 - 32: ADLER-32 is a checksum algorithm that produces a 32-bit hash value typically used to detect data corruption.
+26 - MD2: MD2 is a cryptographic hash function that produces a 128-bit (16-byte) hash value.
+27 - MD4: MD4 is a cryptographic hash function that produces a 128-bit (16-byte) hash value.
+28 - MD6: MD6 hash producing a variable-length hash value.
 99 - Other: The algorithm is not mapped. See the <code>algorithm</code> attribute, which contains a data source specific value.
 """

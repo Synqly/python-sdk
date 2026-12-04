@@ -20,9 +20,24 @@ class SoftwareComponent(UncheckedBaseModel):
     The author(s) who published the software component.
     """
 
+    copyright: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The copyright string of the software component as reported by the event source.
+    """
+
+    cpe_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The Common Platform Enumeration (CPE) name as described by (<a target='_blank' href='https://nvd.nist.gov/products/cpe'>NIST</a>) For example: <code>cpe:/a:apple:safari:16.2</code>.
+    """
+
     hash: typing.Optional[Fingerprint] = pydantic.Field(default=None)
     """
     Cryptographic hash to identify the binary instance of a software component.
+    """
+
+    hashes: typing.Optional[typing.List[Fingerprint]] = pydantic.Field(default=None)
+    """
+    All cryptographic hashes reported for the software component, one per algorithm. <code>hash</code> holds a single primary hash when the source designates one.
     """
 
     license: typing.Optional[str] = pydantic.Field(default=None)
@@ -63,6 +78,11 @@ class SoftwareComponent(UncheckedBaseModel):
     type_id: typing.Optional[SoftwareComponentTypeId] = pydantic.Field(default=None)
     """
     The type of software component.
+    """
+
+    uid: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The identifier of the software component, unique within the SBOM document, such as the CycloneDX <code>bom-ref</code> or SPDX <code>SPDXID</code>. Referenced by the <code>source_uid</code> and <code>related_uid</code> attributes of SBOM relationships.
     """
 
     version: str = pydantic.Field()

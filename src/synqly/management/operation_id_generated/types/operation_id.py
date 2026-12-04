@@ -10,6 +10,7 @@ T_Result = typing.TypeVar("T_Result")
 class OperationId(enum.StrEnum):
     APPSEC_CREATE_FINDINGS = "appsec_create_findings"
     APPSEC_GET_APPLICATION_FINDING_DETAILS = "appsec_get_application_finding_details"
+    APPSEC_GET_APPLICATION_SBOM = "appsec_get_application_sbom"
     APPSEC_QUERY_APPLICATION_FINDINGS = "appsec_query_application_findings"
     APPSEC_QUERY_APPLICATION_SCANS = "appsec_query_application_scans"
     APPSEC_QUERY_APPLICATIONS = "appsec_query_applications"
@@ -199,6 +200,7 @@ class OperationId(enum.StrEnum):
         self,
         appsec_create_findings: typing.Callable[[], T_Result],
         appsec_get_application_finding_details: typing.Callable[[], T_Result],
+        appsec_get_application_sbom: typing.Callable[[], T_Result],
         appsec_query_application_findings: typing.Callable[[], T_Result],
         appsec_query_application_scans: typing.Callable[[], T_Result],
         appsec_query_applications: typing.Callable[[], T_Result],
@@ -379,6 +381,8 @@ class OperationId(enum.StrEnum):
             return appsec_create_findings()
         if self is OperationId.APPSEC_GET_APPLICATION_FINDING_DETAILS:
             return appsec_get_application_finding_details()
+        if self is OperationId.APPSEC_GET_APPLICATION_SBOM:
+            return appsec_get_application_sbom()
         if self is OperationId.APPSEC_QUERY_APPLICATION_FINDINGS:
             return appsec_query_application_findings()
         if self is OperationId.APPSEC_QUERY_APPLICATION_SCANS:

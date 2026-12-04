@@ -9,6 +9,7 @@ from .....core.unchecked_base_model import UncheckedBaseModel
 from ...base.types.timestamp import Timestamp
 from .package import Package
 from .product import Product
+from .sbom_relationship import SbomRelationship
 from .sbom_type_id import SbomTypeId
 from .software_component import SoftwareComponent
 
@@ -36,6 +37,11 @@ class Sbom(UncheckedBaseModel):
     product: typing.Optional[Product] = pydantic.Field(default=None)
     """
     Details about the upstream product that generated the SBOM e.g. <code>cdxgen</code> or <code>Syft</code>.
+    """
+
+    relationships: typing.Optional[typing.List[SbomRelationship]] = pydantic.Field(default=None)
+    """
+    The complete dependency graph of the SBOM. Each element is a directed relationship between two software components, or between the package and a software component, identified by their <code>uid</code> values. Unlike <code>software_components[].related_component</code>, which links a component to a single other component by PURL, this list can express any number of relationships per component, including for components without a PURL.
     """
 
     software_components: typing.List[SoftwareComponent] = pydantic.Field()

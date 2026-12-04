@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .app_sec_application import AppSecApplication
     from .app_sec_create_findings_response import AppSecCreateFindingsResponse
     from .app_sec_get_application_finding_details_response import AppSecGetApplicationFindingDetailsResponse
+    from .app_sec_get_application_sbom_response import AppSecGetApplicationSbomResponse
     from .app_sec_posture_finding import AppSecPostureFinding
     from .app_sec_query_application_findings_response import AppSecQueryApplicationFindingsResponse
     from .app_sec_query_application_scans_response import AppSecQueryApplicationScansResponse
@@ -21,6 +22,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AppSecApplication": ".app_sec_application",
     "AppSecCreateFindingsResponse": ".app_sec_create_findings_response",
     "AppSecGetApplicationFindingDetailsResponse": ".app_sec_get_application_finding_details_response",
+    "AppSecGetApplicationSbomResponse": ".app_sec_get_application_sbom_response",
     "AppSecPostureFinding": ".app_sec_posture_finding",
     "AppSecQueryApplicationFindingsResponse": ".app_sec_query_application_findings_response",
     "AppSecQueryApplicationScansResponse": ".app_sec_query_application_scans_response",
@@ -57,6 +59,7 @@ __all__ = [
     "AppSecApplication",
     "AppSecCreateFindingsResponse",
     "AppSecGetApplicationFindingDetailsResponse",
+    "AppSecGetApplicationSbomResponse",
     "AppSecPostureFinding",
     "AppSecQueryApplicationFindingsResponse",
     "AppSecQueryApplicationScansResponse",

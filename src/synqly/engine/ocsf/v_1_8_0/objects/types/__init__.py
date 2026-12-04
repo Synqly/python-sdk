@@ -265,6 +265,8 @@ if typing.TYPE_CHECKING:
     from .rule import Rule
     from .san import San
     from .sbom import Sbom
+    from .sbom_relationship import SbomRelationship
+    from .sbom_relationship_relationship_id import SbomRelationshipRelationshipId
     from .sbom_type_id import SbomTypeId
     from .scan import Scan
     from .scan_type_id import ScanTypeId
@@ -586,6 +588,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Rule": ".rule",
     "San": ".san",
     "Sbom": ".sbom",
+    "SbomRelationship": ".sbom_relationship",
+    "SbomRelationshipRelationshipId": ".sbom_relationship_relationship_id",
     "SbomTypeId": ".sbom_type_id",
     "Scan": ".scan",
     "ScanTypeId": ".scan_type_id",
@@ -931,6 +935,8 @@ __all__ = [
     "Rule",
     "San",
     "Sbom",
+    "SbomRelationship",
+    "SbomRelationshipRelationshipId",
     "SbomTypeId",
     "Scan",
     "ScanTypeId",

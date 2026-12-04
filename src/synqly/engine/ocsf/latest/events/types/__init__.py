@@ -31,6 +31,7 @@ if typing.TYPE_CHECKING:
     from .network_activity import NetworkActivity
     from .phishing_simulation_inventory_info import PhishingSimulationInventoryInfo
     from .process_activity import ProcessActivity
+    from .sbom_inventory_info import SbomInventoryInfo
     from .scan_activity import ScanActivity
     from .scheduled_job_activity import ScheduledJobActivity
     from .security_finding import SecurityFinding
@@ -64,6 +65,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "NetworkActivity": ".network_activity",
     "PhishingSimulationInventoryInfo": ".phishing_simulation_inventory_info",
     "ProcessActivity": ".process_activity",
+    "SbomInventoryInfo": ".sbom_inventory_info",
     "ScanActivity": ".scan_activity",
     "ScheduledJobActivity": ".scheduled_job_activity",
     "SecurityFinding": ".security_finding",
@@ -121,6 +123,7 @@ __all__ = [
     "NetworkActivity",
     "PhishingSimulationInventoryInfo",
     "ProcessActivity",
+    "SbomInventoryInfo",
     "ScanActivity",
     "ScheduledJobActivity",
     "SecurityFinding",

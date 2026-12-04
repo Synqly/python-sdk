@@ -7,6 +7,7 @@ from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawAppsecClient, RawAppsecClient
 from .types.app_sec_create_findings_response import AppSecCreateFindingsResponse
 from .types.app_sec_get_application_finding_details_response import AppSecGetApplicationFindingDetailsResponse
+from .types.app_sec_get_application_sbom_response import AppSecGetApplicationSbomResponse
 from .types.app_sec_posture_finding import AppSecPostureFinding
 from .types.app_sec_query_application_findings_response import AppSecQueryApplicationFindingsResponse
 from .types.app_sec_query_application_scans_response import AppSecQueryApplicationScansResponse
@@ -288,6 +289,43 @@ class AppsecClient:
         )
         return _response.data
 
+    def get_application_sbom(
+        self,
+        application_id: ApplicationId,
+        *,
+        cursor: typing.Optional[str] = None,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AppSecGetApplicationSbomResponse:
+        """
+        Returns the contents of the SBOM for the application matching `{applicationId}` from the token-linked application security integration.
+
+        Parameters
+        ----------
+        application_id : ApplicationId
+
+        cursor : typing.Optional[str]
+            Continuation cursor for the SBOM. This cursor is used when the provider supports asynchronous queries and the query is still running.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AppSecGetApplicationSbomResponse
+        """
+        _response = self._raw_client.get_application_sbom(
+            application_id, cursor=cursor, meta=meta, include_raw_data=include_raw_data, request_options=request_options
+        )
+        return _response.data
+
 
 class AsyncAppsecClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -555,5 +593,42 @@ class AsyncAppsecClient:
             cursor=cursor,
             include_raw_data=include_raw_data,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def get_application_sbom(
+        self,
+        application_id: ApplicationId,
+        *,
+        cursor: typing.Optional[str] = None,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AppSecGetApplicationSbomResponse:
+        """
+        Returns the contents of the SBOM for the application matching `{applicationId}` from the token-linked application security integration.
+
+        Parameters
+        ----------
+        application_id : ApplicationId
+
+        cursor : typing.Optional[str]
+            Continuation cursor for the SBOM. This cursor is used when the provider supports asynchronous queries and the query is still running.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AppSecGetApplicationSbomResponse
+        """
+        _response = await self._raw_client.get_application_sbom(
+            application_id, cursor=cursor, meta=meta, include_raw_data=include_raw_data, request_options=request_options
         )
         return _response.data

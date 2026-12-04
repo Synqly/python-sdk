@@ -1151,6 +1151,24 @@ from ...ocsf.v_1_8_0.phishingsimulationinventoryinfo.classes.types.status_id imp
 from ...ocsf.v_1_8_0.phishingsimulationinventoryinfo.classes.types.type_uid import (
     TypeUid as ocsf_v_1_8_0_phishingsimulationinventoryinfo_classes_types_type_uid_TypeUid,
 )
+from ...ocsf.v_1_8_0.sbominventoryinfo.classes.types.activity_id import (
+    ActivityId as ocsf_v_1_8_0_sbominventoryinfo_classes_types_activity_id_ActivityId,
+)
+from ...ocsf.v_1_8_0.sbominventoryinfo.classes.types.category_uid import (
+    CategoryUid as ocsf_v_1_8_0_sbominventoryinfo_classes_types_category_uid_CategoryUid,
+)
+from ...ocsf.v_1_8_0.sbominventoryinfo.classes.types.class_uid import (
+    ClassUid as ocsf_v_1_8_0_sbominventoryinfo_classes_types_class_uid_ClassUid,
+)
+from ...ocsf.v_1_8_0.sbominventoryinfo.classes.types.severity_id import (
+    SeverityId as ocsf_v_1_8_0_sbominventoryinfo_classes_types_severity_id_SeverityId,
+)
+from ...ocsf.v_1_8_0.sbominventoryinfo.classes.types.status_id import (
+    StatusId as ocsf_v_1_8_0_sbominventoryinfo_classes_types_status_id_StatusId,
+)
+from ...ocsf.v_1_8_0.sbominventoryinfo.classes.types.type_uid import (
+    TypeUid as ocsf_v_1_8_0_sbominventoryinfo_classes_types_type_uid_TypeUid,
+)
 from ...ocsf.v_1_8_0.softwareinventoryinfo.classes.types.action_id import (
     ActionId as ocsf_v_1_8_0_softwareinventoryinfo_classes_types_action_id_ActionId,
 )
@@ -3845,6 +3863,49 @@ class Event_OsintInventoryInfo(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class Event_SbomInventoryInfo(UncheckedBaseModel):
+    class_name: typing.Literal["SBOM Inventory Info"] = "SBOM Inventory Info"
+    activity_id: ocsf_v_1_8_0_sbominventoryinfo_classes_types_activity_id_ActivityId
+    activity_name: typing.Optional[str] = None
+    category_name: typing.Optional[str] = None
+    category_uid: ocsf_v_1_8_0_sbominventoryinfo_classes_types_category_uid_CategoryUid
+    class_uid: ocsf_v_1_8_0_sbominventoryinfo_classes_types_class_uid_ClassUid
+    count: typing.Optional[int] = None
+    duration: typing.Optional[int] = None
+    end_time: typing.Optional[ocsf_v_1_8_0_base_types_timestamp_Timestamp] = None
+    end_time_dt: typing.Optional[dt.datetime] = None
+    enrichments: typing.Optional[typing.List[ocsf_v_1_8_0_objects_types_enrichment_Enrichment]] = None
+    message: typing.Optional[str] = None
+    metadata: ocsf_v_1_8_0_objects_types_metadata_Metadata
+    observables: typing.Optional[typing.List[ocsf_v_1_8_0_objects_types_observable_Observable]] = None
+    raw_data: typing.Optional[str] = None
+    raw_data_hash: typing.Optional[ocsf_v_1_8_0_objects_types_fingerprint_Fingerprint] = None
+    raw_data_size: typing.Optional[int] = None
+    sbom: Sbom
+    severity: typing.Optional[str] = None
+    severity_id: ocsf_v_1_8_0_sbominventoryinfo_classes_types_severity_id_SeverityId
+    start_time: typing.Optional[ocsf_v_1_8_0_base_types_timestamp_Timestamp] = None
+    start_time_dt: typing.Optional[dt.datetime] = None
+    status: typing.Optional[str] = None
+    status_code: typing.Optional[str] = None
+    status_detail: typing.Optional[str] = None
+    status_id: typing.Optional[ocsf_v_1_8_0_sbominventoryinfo_classes_types_status_id_StatusId] = None
+    time: ocsf_v_1_8_0_base_types_timestamp_Timestamp
+    time_dt: typing.Optional[dt.datetime] = None
+    timezone_offset: typing.Optional[int] = None
+    type_name: typing.Optional[str] = None
+    type_uid: ocsf_v_1_8_0_sbominventoryinfo_classes_types_type_uid_TypeUid
+    unmapped: typing.Optional[ocsf_v_1_8_0_objects_types_object_Object] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 Event = typing_extensions.Annotated[
     typing.Union[
         Event_AccountChange,
@@ -3893,6 +3954,7 @@ Event = typing_extensions.Annotated[
         Event_PhishingSimulationInventoryInfo,
         Event_UserInventoryInfo,
         Event_OsintInventoryInfo,
+        Event_SbomInventoryInfo,
     ],
     UnionMetadata(discriminant="class_name"),
 ]
@@ -4049,3 +4111,4 @@ update_forward_refs(
     User=ocsf_v_1_8_0_objects_types_user_User,
 )
 update_forward_refs(Event_OsintInventoryInfo)
+update_forward_refs(Event_SbomInventoryInfo)
