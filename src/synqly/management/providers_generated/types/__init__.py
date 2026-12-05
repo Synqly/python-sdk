@@ -594,6 +594,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_NotificationsSlackWebhook,
         ProviderConfig_NotificationsTeams,
         ProviderConfig_SecurityawarenessKnowbe4,
+        ProviderConfig_SecurityawarenessMimecastCloudGateway,
         ProviderConfig_SiemAmazonSecurityLake,
         ProviderConfig_SiemArtemis,
         ProviderConfig_SiemCrowdstrike,
@@ -700,6 +701,7 @@ if typing.TYPE_CHECKING:
     )
     from .secureframe_region import SecureframeRegion
     from .security_awareness_know_be_4 import SecurityAwarenessKnowBe4
+    from .security_awareness_mimecast_cloud_gateway import SecurityAwarenessMimecastCloudGateway
     from .sentinel_credential import (
         SentinelCredential,
         SentinelCredential_OAuthClient,
@@ -1489,6 +1491,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_NotificationsSlackWebhook": ".provider_config",
     "ProviderConfig_NotificationsTeams": ".provider_config",
     "ProviderConfig_SecurityawarenessKnowbe4": ".provider_config",
+    "ProviderConfig_SecurityawarenessMimecastCloudGateway": ".provider_config",
     "ProviderConfig_SiemAmazonSecurityLake": ".provider_config",
     "ProviderConfig_SiemArtemis": ".provider_config",
     "ProviderConfig_SiemCrowdstrike": ".provider_config",
@@ -1589,6 +1592,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SecureframeCredential_BasicId": ".secureframe_credential",
     "SecureframeRegion": ".secureframe_region",
     "SecurityAwarenessKnowBe4": ".security_awareness_know_be_4",
+    "SecurityAwarenessMimecastCloudGateway": ".security_awareness_mimecast_cloud_gateway",
     "SentinelCredential": ".sentinel_credential",
     "SentinelCredential_OAuthClient": ".sentinel_credential",
     "SentinelCredential_OAuthClientId": ".sentinel_credential",
@@ -2406,6 +2410,7 @@ __all__ = [
     "ProviderConfig_NotificationsSlackWebhook",
     "ProviderConfig_NotificationsTeams",
     "ProviderConfig_SecurityawarenessKnowbe4",
+    "ProviderConfig_SecurityawarenessMimecastCloudGateway",
     "ProviderConfig_SiemAmazonSecurityLake",
     "ProviderConfig_SiemArtemis",
     "ProviderConfig_SiemCrowdstrike",
@@ -2506,6 +2511,7 @@ __all__ = [
     "SecureframeCredential_BasicId",
     "SecureframeRegion",
     "SecurityAwarenessKnowBe4",
+    "SecurityAwarenessMimecastCloudGateway",
     "SentinelCredential",
     "SentinelCredential_OAuthClient",
     "SentinelCredential_OAuthClientId",

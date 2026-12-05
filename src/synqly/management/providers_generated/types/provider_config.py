@@ -1847,6 +1847,20 @@ class ProviderConfig_SecurityawarenessKnowbe4(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_SecurityawarenessMimecastCloudGateway(UncheckedBaseModel):
+    type: typing.Literal["securityawareness_mimecast_cloud_gateway"] = "securityawareness_mimecast_cloud_gateway"
+    api_gateway: typing.Optional[MimecastApiGateway] = None
+    credential: MimecastCloudGatewayCredential
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_SiemAmazonSecurityLake(UncheckedBaseModel):
     type: typing.Literal["siem_amazon_security_lake"] = "siem_amazon_security_lake"
     credential: AwsProviderCredential
@@ -3276,6 +3290,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_NotificationsSlackWebhook,
         ProviderConfig_NotificationsTeams,
         ProviderConfig_SecurityawarenessKnowbe4,
+        ProviderConfig_SecurityawarenessMimecastCloudGateway,
         ProviderConfig_SiemAmazonSecurityLake,
         ProviderConfig_SiemArtemis,
         ProviderConfig_SiemCrowdstrike,

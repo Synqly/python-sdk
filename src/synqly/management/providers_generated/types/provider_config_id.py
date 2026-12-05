@@ -587,6 +587,11 @@ class ProviderConfigId(enum.StrEnum):
     KnowBe4 Security Awareness Training (KSAT)
     """
 
+    SECURITY_AWARENESS_MIMECAST_CLOUD_GATEWAY = "securityawareness_mimecast_cloud_gateway"
+    """
+    Mimecast Cloud Gateway
+    """
+
     SIEM_AMAZON_SECURITY_LAKE = "siem_amazon_security_lake"
     """
     Amazon Security Lake
@@ -1150,6 +1155,7 @@ class ProviderConfigId(enum.StrEnum):
         notifications_slack: typing.Callable[[], T_Result],
         notifications_teams: typing.Callable[[], T_Result],
         security_awareness_know_be_4: typing.Callable[[], T_Result],
+        security_awareness_mimecast_cloud_gateway: typing.Callable[[], T_Result],
         siem_amazon_security_lake: typing.Callable[[], T_Result],
         siem_artemis: typing.Callable[[], T_Result],
         siem_crowdstrike: typing.Callable[[], T_Result],
@@ -1469,6 +1475,8 @@ class ProviderConfigId(enum.StrEnum):
             return notifications_teams()
         if self is ProviderConfigId.SECURITY_AWARENESS_KNOW_BE_4:
             return security_awareness_know_be_4()
+        if self is ProviderConfigId.SECURITY_AWARENESS_MIMECAST_CLOUD_GATEWAY:
+            return security_awareness_mimecast_cloud_gateway()
         if self is ProviderConfigId.SIEM_AMAZON_SECURITY_LAKE:
             return siem_amazon_security_lake()
         if self is ProviderConfigId.SIEM_ARTEMIS:
