@@ -20,6 +20,8 @@ if typing.TYPE_CHECKING:
     from .query_siem_alerts_response import QuerySiemAlertsResponse
     from .query_siem_cases_response import QuerySiemCasesResponse
     from .query_siem_events_response import QuerySiemEventsResponse
+    from .update_case_request import UpdateCaseRequest
+    from .update_siem_case_response import UpdateSiemCaseResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateSiemEventsResponse": ".create_siem_events_response",
     "Evidence": ".evidence",
@@ -35,6 +37,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "QuerySiemAlertsResponse": ".query_siem_alerts_response",
     "QuerySiemCasesResponse": ".query_siem_cases_response",
     "QuerySiemEventsResponse": ".query_siem_events_response",
+    "UpdateCaseRequest": ".update_case_request",
+    "UpdateSiemCaseResponse": ".update_siem_case_response",
 }
 
 
@@ -74,4 +78,6 @@ __all__ = [
     "QuerySiemAlertsResponse",
     "QuerySiemCasesResponse",
     "QuerySiemEventsResponse",
+    "UpdateCaseRequest",
+    "UpdateSiemCaseResponse",
 ]

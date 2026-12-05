@@ -21,6 +21,8 @@ if typing.TYPE_CHECKING:
         QuerySiemAlertsResponse,
         QuerySiemCasesResponse,
         QuerySiemEventsResponse,
+        UpdateCaseRequest,
+        UpdateSiemCaseResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateSiemEventsResponse": ".types",
@@ -37,6 +39,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "QuerySiemAlertsResponse": ".types",
     "QuerySiemCasesResponse": ".types",
     "QuerySiemEventsResponse": ".types",
+    "UpdateCaseRequest": ".types",
+    "UpdateSiemCaseResponse": ".types",
 }
 
 
@@ -76,4 +80,6 @@ __all__ = [
     "QuerySiemAlertsResponse",
     "QuerySiemCasesResponse",
     "QuerySiemEventsResponse",
+    "UpdateCaseRequest",
+    "UpdateSiemCaseResponse",
 ]

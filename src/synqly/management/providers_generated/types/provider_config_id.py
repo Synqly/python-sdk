@@ -627,6 +627,11 @@ class ProviderConfigId(enum.StrEnum):
     Google Security Operations
     """
 
+    SIEM_HUNTRESS = "siem_huntress"
+    """
+    Huntress Managed SIEM
+    """
+
     SIEM_MOCK = "siem_mock_siem"
     """
     Synqly Test Provider
@@ -1163,6 +1168,7 @@ class ProviderConfigId(enum.StrEnum):
         siem_elasticsearch: typing.Callable[[], T_Result],
         siem_google_chronicle: typing.Callable[[], T_Result],
         siem_google_security_operations: typing.Callable[[], T_Result],
+        siem_huntress: typing.Callable[[], T_Result],
         siem_mock: typing.Callable[[], T_Result],
         siem_open_search: typing.Callable[[], T_Result],
         siem_panther: typing.Callable[[], T_Result],
@@ -1491,6 +1497,8 @@ class ProviderConfigId(enum.StrEnum):
             return siem_google_chronicle()
         if self is ProviderConfigId.SIEM_GOOGLE_SECURITY_OPERATIONS:
             return siem_google_security_operations()
+        if self is ProviderConfigId.SIEM_HUNTRESS:
+            return siem_huntress()
         if self is ProviderConfigId.SIEM_MOCK:
             return siem_mock()
         if self is ProviderConfigId.SIEM_OPEN_SEARCH:

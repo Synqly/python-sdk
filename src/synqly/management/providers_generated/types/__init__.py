@@ -602,6 +602,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_SiemElasticsearch,
         ProviderConfig_SiemGoogleChronicle,
         ProviderConfig_SiemGoogleSecurityOperations,
+        ProviderConfig_SiemHuntress,
         ProviderConfig_SiemMockSiem,
         ProviderConfig_SiemOpensearch,
         ProviderConfig_SiemPanther,
@@ -734,6 +735,7 @@ if typing.TYPE_CHECKING:
     from .siem_elasticsearch import SiemElasticsearch
     from .siem_google_chronicle import SiemGoogleChronicle
     from .siem_google_security_operations import SiemGoogleSecurityOperations
+    from .siem_huntress import SiemHuntress
     from .siem_mock import SiemMock
     from .siem_open_search import SiemOpenSearch
     from .siem_panther import SiemPanther
@@ -1499,6 +1501,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_SiemElasticsearch": ".provider_config",
     "ProviderConfig_SiemGoogleChronicle": ".provider_config",
     "ProviderConfig_SiemGoogleSecurityOperations": ".provider_config",
+    "ProviderConfig_SiemHuntress": ".provider_config",
     "ProviderConfig_SiemMockSiem": ".provider_config",
     "ProviderConfig_SiemOpensearch": ".provider_config",
     "ProviderConfig_SiemPanther": ".provider_config",
@@ -1619,6 +1622,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SiemElasticsearch": ".siem_elasticsearch",
     "SiemGoogleChronicle": ".siem_google_chronicle",
     "SiemGoogleSecurityOperations": ".siem_google_security_operations",
+    "SiemHuntress": ".siem_huntress",
     "SiemMock": ".siem_mock",
     "SiemOpenSearch": ".siem_open_search",
     "SiemPanther": ".siem_panther",
@@ -2418,6 +2422,7 @@ __all__ = [
     "ProviderConfig_SiemElasticsearch",
     "ProviderConfig_SiemGoogleChronicle",
     "ProviderConfig_SiemGoogleSecurityOperations",
+    "ProviderConfig_SiemHuntress",
     "ProviderConfig_SiemMockSiem",
     "ProviderConfig_SiemOpensearch",
     "ProviderConfig_SiemPanther",
@@ -2538,6 +2543,7 @@ __all__ = [
     "SiemElasticsearch",
     "SiemGoogleChronicle",
     "SiemGoogleSecurityOperations",
+    "SiemHuntress",
     "SiemMock",
     "SiemOpenSearch",
     "SiemPanther",

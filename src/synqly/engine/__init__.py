@@ -395,6 +395,8 @@ if typing.TYPE_CHECKING:
         QuerySiemAlertsResponse,
         QuerySiemCasesResponse,
         QuerySiemEventsResponse,
+        UpdateCaseRequest,
+        UpdateSiemCaseResponse,
     )
     from .sink import CreateSinkEventsResponse
     from .ssf import CreateSsfEventResponse, GetSsfTransmitterUrlsResponse, SsfEventResult, SsfTransmitterUrls
@@ -895,7 +897,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UnsupportedMediaTypeError": ".common",
     "UpdateAlertRequest": ".alerts",
     "UpdateAlertResponse": ".alerts",
+    "UpdateCaseRequest": ".siem",
     "UpdateFindingRequest": ".vulnerabilities",
+    "UpdateSiemCaseResponse": ".siem",
     "UpdateSoftwareInventoryRequest": ".assets",
     "UpdateSoftwareInventoryResponse": ".assets",
     "UploadScanRequest": ".vulnerabilities",
@@ -1371,7 +1375,9 @@ __all__ = [
     "UnsupportedMediaTypeError",
     "UpdateAlertRequest",
     "UpdateAlertResponse",
+    "UpdateCaseRequest",
     "UpdateFindingRequest",
+    "UpdateSiemCaseResponse",
     "UpdateSoftwareInventoryRequest",
     "UpdateSoftwareInventoryResponse",
     "UploadScanRequest",

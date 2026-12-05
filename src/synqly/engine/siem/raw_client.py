@@ -28,8 +28,18 @@ from ..core.parse_error import ParsingError
 from ..core.request_options import RequestOptions
 from ..core.unchecked_base_model import construct_type
 from ..events.types.event import Event
-from ..ocsf.v_1_3_0.detectionfinding.classes.types.status_id import StatusId
-from ..ocsf.v_1_3_0.incidentfinding.classes.types.verdict_id import VerdictId
+from ..ocsf.v_1_3_0.detectionfinding.classes.types.status_id import (
+    StatusId as ocsf_v_1_3_0_detectionfinding_classes_types_status_id_StatusId,
+)
+from ..ocsf.v_1_3_0.incidentfinding.classes.types.verdict_id import (
+    VerdictId as ocsf_v_1_3_0_incidentfinding_classes_types_verdict_id_VerdictId,
+)
+from ..ocsf.v_1_8_0.incidentfinding.classes.types.status_id import (
+    StatusId as ocsf_v_1_8_0_incidentfinding_classes_types_status_id_StatusId,
+)
+from ..ocsf.v_1_8_0.incidentfinding.classes.types.verdict_id import (
+    VerdictId as ocsf_v_1_8_0_incidentfinding_classes_types_verdict_id_VerdictId,
+)
 from .types.create_siem_events_response import CreateSiemEventsResponse
 from .types.get_alert_response import GetAlertResponse
 from .types.get_evidence_response import GetEvidenceResponse
@@ -41,6 +51,7 @@ from .types.query_log_providers_response import QueryLogProvidersResponse
 from .types.query_siem_alerts_response import QuerySiemAlertsResponse
 from .types.query_siem_cases_response import QuerySiemCasesResponse
 from .types.query_siem_events_response import QuerySiemEventsResponse
+from .types.update_siem_case_response import UpdateSiemCaseResponse
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -2007,8 +2018,8 @@ class RawSiemClient:
         id: str,
         *,
         meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        status_id: typing.Optional[StatusId] = OMIT,
-        verdict_id: typing.Optional[VerdictId] = OMIT,
+        status_id: typing.Optional[ocsf_v_1_3_0_detectionfinding_classes_types_status_id_StatusId] = OMIT,
+        verdict_id: typing.Optional[ocsf_v_1_3_0_incidentfinding_classes_types_verdict_id_VerdictId] = OMIT,
         comment: typing.Optional[str] = OMIT,
         assignee: typing.Optional[AlertAssignee] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -2024,7 +2035,7 @@ class RawSiemClient:
         meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
 
-        status_id : typing.Optional[StatusId]
+        status_id : typing.Optional[ocsf_v_1_3_0_detectionfinding_classes_types_status_id_StatusId]
             The triage state to move the alert to, as an OCSF Detection Finding `status_id`:
 
             - `0`: Unknown. Rejected with a `400`.
@@ -2036,7 +2047,7 @@ class RawSiemClient:
 
             Providers with no distinct suppressed state read a closed alert with a false-positive (or equivalent) verdict back as `3`.
 
-        verdict_id : typing.Optional[VerdictId]
+        verdict_id : typing.Optional[ocsf_v_1_3_0_incidentfinding_classes_types_verdict_id_VerdictId]
             The analyst verdict to record, as an OCSF Incident Finding `verdict_id`:
 
             - `0`: Unknown. Clears the verdict where the provider supports it.
@@ -2526,6 +2537,235 @@ class RawSiemClient:
                     GetSiemCaseResponse,
                     construct_type(
                         type_=GetSiemCaseResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 405:
+                raise MethodNotAllowedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 415:
+                raise UnsupportedMediaTypeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 501:
+                raise NotImplementedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def update_case(
+        self,
+        id: str,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        status_id: typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_status_id_StatusId] = OMIT,
+        verdict_id: typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_verdict_id_VerdictId] = OMIT,
+        comment: typing.Optional[str] = OMIT,
+        assignee: typing.Optional[AlertAssignee] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[UpdateSiemCaseResponse]:
+        """
+        Updates a case's status, verdict, assignee or comments. Absent fields are left unchanged. An empty request, a field this request does not define, and anything the provider cannot apply are rejected with a `400`, so a `2xx` means the whole request was applied.
+
+        Parameters
+        ----------
+        id : str
+            Uid of the case (URL encoded). This will be `metadata.uid` in the OCSF model, as Query Cases and Get Case return it.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        status_id : typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_status_id_StatusId]
+            The status to move the case to. Unknown (`0`) and Other (`99`) are rejected with a `400`.
+
+        verdict_id : typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_verdict_id_VerdictId]
+            The analyst verdict to record. Unknown (`0`) clears it where the provider supports clearing a verdict, and is rejected with a `400` otherwise.
+
+        comment : typing.Optional[str]
+            A comment to append to the case.
+
+        assignee : typing.Optional[AlertAssignee]
+            Who to assign the case to, by exactly one of `email_addr` or `uid`; `{}` unassigns where the provider supports it, and is rejected with a `400` otherwise. Any other attribute, or an identifier sent as `null`, is rejected with a `400`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UpdateSiemCaseResponse]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/siem/cases/{encode_path_param(id)}",
+            method="POST",
+            params={
+                "meta": meta,
+            },
+            json={
+                "status_id": status_id,
+                "verdict_id": verdict_id,
+                "comment": comment,
+                "assignee": assignee,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateSiemCaseResponse,
+                    construct_type(
+                        type_=UpdateSiemCaseResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -4654,8 +4894,8 @@ class AsyncRawSiemClient:
         id: str,
         *,
         meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        status_id: typing.Optional[StatusId] = OMIT,
-        verdict_id: typing.Optional[VerdictId] = OMIT,
+        status_id: typing.Optional[ocsf_v_1_3_0_detectionfinding_classes_types_status_id_StatusId] = OMIT,
+        verdict_id: typing.Optional[ocsf_v_1_3_0_incidentfinding_classes_types_verdict_id_VerdictId] = OMIT,
         comment: typing.Optional[str] = OMIT,
         assignee: typing.Optional[AlertAssignee] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -4671,7 +4911,7 @@ class AsyncRawSiemClient:
         meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
 
-        status_id : typing.Optional[StatusId]
+        status_id : typing.Optional[ocsf_v_1_3_0_detectionfinding_classes_types_status_id_StatusId]
             The triage state to move the alert to, as an OCSF Detection Finding `status_id`:
 
             - `0`: Unknown. Rejected with a `400`.
@@ -4683,7 +4923,7 @@ class AsyncRawSiemClient:
 
             Providers with no distinct suppressed state read a closed alert with a false-positive (or equivalent) verdict back as `3`.
 
-        verdict_id : typing.Optional[VerdictId]
+        verdict_id : typing.Optional[ocsf_v_1_3_0_incidentfinding_classes_types_verdict_id_VerdictId]
             The analyst verdict to record, as an OCSF Incident Finding `verdict_id`:
 
             - `0`: Unknown. Clears the verdict where the provider supports it.
@@ -5173,6 +5413,235 @@ class AsyncRawSiemClient:
                     GetSiemCaseResponse,
                     construct_type(
                         type_=GetSiemCaseResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 405:
+                raise MethodNotAllowedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 415:
+                raise UnsupportedMediaTypeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 501:
+                raise NotImplementedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        Problem,
+                        construct_type(
+                            type_=Problem,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update_case(
+        self,
+        id: str,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        status_id: typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_status_id_StatusId] = OMIT,
+        verdict_id: typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_verdict_id_VerdictId] = OMIT,
+        comment: typing.Optional[str] = OMIT,
+        assignee: typing.Optional[AlertAssignee] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[UpdateSiemCaseResponse]:
+        """
+        Updates a case's status, verdict, assignee or comments. Absent fields are left unchanged. An empty request, a field this request does not define, and anything the provider cannot apply are rejected with a `400`, so a `2xx` means the whole request was applied.
+
+        Parameters
+        ----------
+        id : str
+            Uid of the case (URL encoded). This will be `metadata.uid` in the OCSF model, as Query Cases and Get Case return it.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        status_id : typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_status_id_StatusId]
+            The status to move the case to. Unknown (`0`) and Other (`99`) are rejected with a `400`.
+
+        verdict_id : typing.Optional[ocsf_v_1_8_0_incidentfinding_classes_types_verdict_id_VerdictId]
+            The analyst verdict to record. Unknown (`0`) clears it where the provider supports clearing a verdict, and is rejected with a `400` otherwise.
+
+        comment : typing.Optional[str]
+            A comment to append to the case.
+
+        assignee : typing.Optional[AlertAssignee]
+            Who to assign the case to, by exactly one of `email_addr` or `uid`; `{}` unassigns where the provider supports it, and is rejected with a `400` otherwise. Any other attribute, or an identifier sent as `null`, is rejected with a `400`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UpdateSiemCaseResponse]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/siem/cases/{encode_path_param(id)}",
+            method="POST",
+            params={
+                "meta": meta,
+            },
+            json={
+                "status_id": status_id,
+                "verdict_id": verdict_id,
+                "comment": comment,
+                "assignee": assignee,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateSiemCaseResponse,
+                    construct_type(
+                        type_=UpdateSiemCaseResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

@@ -1975,6 +1975,20 @@ class ProviderConfig_SiemGoogleSecurityOperations(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_SiemHuntress(UncheckedBaseModel):
+    type: typing.Literal["siem_huntress"] = "siem_huntress"
+    credential: HuntressCredential
+    url: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_SiemMockSiem(UncheckedBaseModel):
     type: typing.Literal["siem_mock_siem"] = "siem_mock_siem"
     index: typing.Optional[str] = None
@@ -3298,6 +3312,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_SiemElasticsearch,
         ProviderConfig_SiemGoogleChronicle,
         ProviderConfig_SiemGoogleSecurityOperations,
+        ProviderConfig_SiemHuntress,
         ProviderConfig_SiemMockSiem,
         ProviderConfig_SiemOpensearch,
         ProviderConfig_SiemPanther,
