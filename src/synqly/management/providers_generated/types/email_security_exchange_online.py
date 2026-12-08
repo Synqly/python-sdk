@@ -21,6 +21,11 @@ class EmailSecurityExchangeOnline(UncheckedBaseModel):
     Microsoft Entra tenant ID for the Exchange Online organization.
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Leave unset to reach Microsoft Graph.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:
