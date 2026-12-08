@@ -26,6 +26,11 @@ class VulnerabilitiesAmazonInspector(UncheckedBaseModel):
     The [AWS region](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html) to use when connecting to Amazon Inspector.
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL override for custom or proxied environments.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:
