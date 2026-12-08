@@ -6,6 +6,7 @@ import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.unchecked_base_model import UncheckedBaseModel
 from ...credentials.types.credential_response import CredentialResponse
+from ...oauth_apps.types.o_auth_app_authorization_link import OAuthAppAuthorizationLink
 from .integration import Integration
 from .integration_messages_response import IntegrationMessagesResponse
 
@@ -15,6 +16,11 @@ class PatchIntegrationResponse(UncheckedBaseModel):
     credentials_created: typing.Optional[typing.List[CredentialResponse]] = pydantic.Field(default=None)
     """
     Credentials created and attached to the integration as a result of this patch. Populated only when the request added a credential to an integration that previously had none; empty otherwise.
+    """
+
+    oauth_app_authorization_link: typing.Optional[OAuthAppAuthorizationLink] = pydantic.Field(default=None)
+    """
+    Link to a consent that requests the permissions the integration's updated scopes need. Present only when the patch added a scope whose operation needs a permission the install lacks, this deployment can run the consent, and the caller may authorize the integration. The administrator's browser ends on the deployment's result page; to send it elsewhere, discard this link and call Authorize Integration with a `return_url`.
     """
 
     messages: typing.Optional[IntegrationMessagesResponse] = pydantic.Field(default=None)

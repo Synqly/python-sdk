@@ -6,6 +6,7 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.unchecked_base_model import UncheckedBaseModel
+from ...operation_id_generated.types.operation_id import OperationId
 from .o_auth_app_consented_by import OAuthAppConsentedBy
 from .o_auth_app_install_state import OAuthAppInstallState
 from .o_auth_app_permission import OAuthAppPermission
@@ -54,7 +55,12 @@ class IntegrationOAuthAppInstall(UncheckedBaseModel):
 
     missing_permissions: typing.Optional[typing.List[OAuthAppPermission]] = pydantic.Field(default=None)
     """
-    Permissions this integration's provider requires that have not been granted to the app.
+    Permissions this integration's requested scopes need that have not been granted to the app. Consenting again requests them.
+    """
+
+    unavailable_operations: typing.Optional[typing.List[OperationId]] = pydantic.Field(default=None)
+    """
+    Operations this integration may run that are refused because the install lacks a permission they need, with a 403 problem of type `missing-permission` whose `context.provider_details` carries `provider`, `operation` and `permissions` (each `kind:value`).
     """
 
     last_checked_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
