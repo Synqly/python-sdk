@@ -9,6 +9,7 @@ from ...integration_points.types.integration_point_id import IntegrationPointId
 from ...management.types.additional_mapping import AdditionalMapping
 from ...management.types.mapping_chain import MappingChain
 from ...operation_schedules.types.operation_schedule import OperationSchedule
+from ...operation_scope_generated.types.operation_scope import OperationScope
 from ...providers_generated.types.provider_config import ProviderConfig
 from .bridge_selector import BridgeSelector
 from .webhook_config import WebhookConfig
@@ -63,6 +64,11 @@ class CreateIntegrationRequest(UncheckedBaseModel):
     oauth_app_return_url: typing.Optional[str] = pydantic.Field(default=None)
     """
     Where the administrator's browser goes when the install that `oauth_app_authorization_link` starts finishes. See `return_url` on Authorize Integration. Only for a provider config that uses an `o_auth_code` credential.
+    """
+
+    requested_scopes: typing.Optional[typing.List[OperationScope]] = pydantic.Field(default=None)
+    """
+    Operations the integration can run. If the Integration Point defines scopes for the account environment, include every required operation and choose additional operations only from `optional`. If you omit this field, the integration receives the required operations; if the environment defines only optional operations, specify at least one. Without Integration Point scopes, omission allows all connector operations. Include every operation used by `scheduled_operations`. Managing ticketing webhooks requires `ticketing_query_tickets`.
     """
 
     if IS_PYDANTIC_V2:

@@ -15,6 +15,7 @@ from ...management.types.additional_mapping import AdditionalMapping
 from ...management.types.mapping_chain import MappingChain
 from ...oauth_apps.types.integration_o_auth_app_install import IntegrationOAuthAppInstall
 from ...operation_schedules.types.operation_schedule import OperationSchedule
+from ...operation_scope_generated.types.operation_scope import OperationScope
 from ...providers_generated.types.provider_config import ProviderConfig
 from ...token_base.types.token_id import TokenId
 from .bridge_selector import BridgeSelector
@@ -69,7 +70,7 @@ class Integration(Base):
 
     integration_point_id: typing.Optional[IntegrationPointId] = pydantic.Field(default=None)
     """
-    Integration Point associated with this integration. Use the expand=integration_points parameter with the List and ListAccount APIs to expand the Integration Point to the full object
+    The Integration Point for this integration. Set `expand=integration_points` on List Integrations or List Account Integrations to include the full object. An integration cannot be detached from an Integration Point whose scopes limit its account environment, or moved from one to an Integration Point whose scopes do not.
     """
 
     integration_point: typing.Optional[IntegrationPoint] = pydantic.Field(default=None)
@@ -105,6 +106,11 @@ class Integration(Base):
     oauth_app_install: typing.Optional[IntegrationOAuthAppInstall] = pydantic.Field(default=None)
     """
     The OAuth app install this integration runs with. Present only when the provider config uses an `o_auth_code` credential.
+    """
+
+    requested_scopes: typing.Optional[typing.List[OperationScope]] = pydantic.Field(default=None)
+    """
+    Operations this integration can run. Requests to operations outside this list return 403 Forbidden. Scheduled operations outside the list are rejected when saved and skipped if the list narrows later. An empty list on the integration allows all connector operations. Integration Point changes do not automatically add operations to a non-empty list. If an update changes `requested_scopes` or `integration_point_id`, the requested operations must satisfy the Integration Point's current scopes. Otherwise, omitting both fields keeps the current scopes.
     """
 
     if IS_PYDANTIC_V2:

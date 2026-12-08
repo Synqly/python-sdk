@@ -10,6 +10,7 @@ if typing.TYPE_CHECKING:
     from .additional_mapping_type import AdditionalMappingType
     from .create_integration_point_request import CreateIntegrationPointRequest
     from .create_integration_point_response import CreateIntegrationPointResponse
+    from .environment_scopes import EnvironmentScopes
     from .get_integration_point_response import GetIntegrationPointResponse
     from .integration_environments import IntegrationEnvironments
     from .integration_point import IntegrationPoint
@@ -17,6 +18,7 @@ if typing.TYPE_CHECKING:
     from .list_integration_points_response import ListIntegrationPointsResponse
     from .mapping_chain_template import MappingChainTemplate
     from .patch_integration_point_response import PatchIntegrationPointResponse
+    from .scope_configuration import ScopeConfiguration
     from .update_integration_point_request import UpdateIntegrationPointRequest
     from .update_integration_point_response import UpdateIntegrationPointResponse
 _dynamic_imports: typing.Dict[str, str] = {
@@ -24,6 +26,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdditionalMappingType": ".additional_mapping_type",
     "CreateIntegrationPointRequest": ".create_integration_point_request",
     "CreateIntegrationPointResponse": ".create_integration_point_response",
+    "EnvironmentScopes": ".environment_scopes",
     "GetIntegrationPointResponse": ".get_integration_point_response",
     "IntegrationEnvironments": ".integration_environments",
     "IntegrationPoint": ".integration_point",
@@ -31,6 +34,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListIntegrationPointsResponse": ".list_integration_points_response",
     "MappingChainTemplate": ".mapping_chain_template",
     "PatchIntegrationPointResponse": ".patch_integration_point_response",
+    "ScopeConfiguration": ".scope_configuration",
     "UpdateIntegrationPointRequest": ".update_integration_point_request",
     "UpdateIntegrationPointResponse": ".update_integration_point_response",
 }
@@ -62,6 +66,7 @@ __all__ = [
     "AdditionalMappingType",
     "CreateIntegrationPointRequest",
     "CreateIntegrationPointResponse",
+    "EnvironmentScopes",
     "GetIntegrationPointResponse",
     "IntegrationEnvironments",
     "IntegrationPoint",
@@ -69,6 +74,7 @@ __all__ = [
     "ListIntegrationPointsResponse",
     "MappingChainTemplate",
     "PatchIntegrationPointResponse",
+    "ScopeConfiguration",
     "UpdateIntegrationPointRequest",
     "UpdateIntegrationPointResponse",
 ]

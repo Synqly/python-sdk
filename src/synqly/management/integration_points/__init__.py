@@ -11,6 +11,7 @@ if typing.TYPE_CHECKING:
         AdditionalMappingType,
         CreateIntegrationPointRequest,
         CreateIntegrationPointResponse,
+        EnvironmentScopes,
         GetIntegrationPointResponse,
         IntegrationEnvironments,
         IntegrationPoint,
@@ -18,6 +19,7 @@ if typing.TYPE_CHECKING:
         ListIntegrationPointsResponse,
         MappingChainTemplate,
         PatchIntegrationPointResponse,
+        ScopeConfiguration,
         UpdateIntegrationPointRequest,
         UpdateIntegrationPointResponse,
     )
@@ -26,6 +28,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdditionalMappingType": ".types",
     "CreateIntegrationPointRequest": ".types",
     "CreateIntegrationPointResponse": ".types",
+    "EnvironmentScopes": ".types",
     "GetIntegrationPointResponse": ".types",
     "IntegrationEnvironments": ".types",
     "IntegrationPoint": ".types",
@@ -33,6 +36,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListIntegrationPointsResponse": ".types",
     "MappingChainTemplate": ".types",
     "PatchIntegrationPointResponse": ".types",
+    "ScopeConfiguration": ".types",
     "UpdateIntegrationPointRequest": ".types",
     "UpdateIntegrationPointResponse": ".types",
 }
@@ -64,6 +68,7 @@ __all__ = [
     "AdditionalMappingType",
     "CreateIntegrationPointRequest",
     "CreateIntegrationPointResponse",
+    "EnvironmentScopes",
     "GetIntegrationPointResponse",
     "IntegrationEnvironments",
     "IntegrationPoint",
@@ -71,6 +76,7 @@ __all__ = [
     "ListIntegrationPointsResponse",
     "MappingChainTemplate",
     "PatchIntegrationPointResponse",
+    "ScopeConfiguration",
     "UpdateIntegrationPointRequest",
     "UpdateIntegrationPointResponse",
 ]

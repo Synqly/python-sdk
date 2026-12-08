@@ -16,6 +16,7 @@ from ..management.types.additional_mapping import AdditionalMapping
 from ..management.types.mapping_chain import MappingChain
 from ..oauth_apps.types.integration_o_auth_app_install import IntegrationOAuthAppInstall
 from ..operation_schedules.types.operation_schedule import OperationSchedule
+from ..operation_scope_generated.types.operation_scope import OperationScope
 from ..providers_generated.types.provider_config import ProviderConfig
 from ..token_base.types.token_id import TokenId
 from .raw_client import AsyncRawIntegrationsClient, RawIntegrationsClient
@@ -211,6 +212,7 @@ class IntegrationsClient:
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMapping]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
         oauth_app_return_url: typing.Optional[str] = OMIT,
+        requested_scopes: typing.Optional[typing.Sequence[OperationScope]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateIntegrationResponse:
         """
@@ -252,6 +254,9 @@ class IntegrationsClient:
         oauth_app_return_url : typing.Optional[str]
             Where the administrator's browser goes when the install that `oauth_app_authorization_link` starts finishes. See `return_url` on Authorize Integration. Only for a provider config that uses an `o_auth_code` credential.
 
+        requested_scopes : typing.Optional[typing.Sequence[OperationScope]]
+            Operations the integration can run. If the Integration Point defines scopes for the account environment, include every required operation and choose additional operations only from `optional`. If you omit this field, the integration receives the required operations; if the environment defines only optional operations, specify at least one. Without Integration Point scopes, omission allows all connector operations. Include every operation used by `scheduled_operations`. Managing ticketing webhooks requires `ticketing_query_tickets`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -271,6 +276,7 @@ class IntegrationsClient:
             additional_mappings=additional_mappings,
             scheduled_operations=scheduled_operations,
             oauth_app_return_url=oauth_app_return_url,
+            requested_scopes=requested_scopes,
             request_options=request_options,
         )
         return _response.data
@@ -365,6 +371,7 @@ class IntegrationsClient:
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMapping]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
         oauth_app_install: typing.Optional[IntegrationOAuthAppInstall] = OMIT,
+        requested_scopes: typing.Optional[typing.Sequence[OperationScope]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateIntegrationResponse:
         """
@@ -413,7 +420,7 @@ class IntegrationsClient:
             When using the expand option on the List or ListAccount APIs, the full account object is included in the response
 
         integration_point_id : typing.Optional[IntegrationPointId]
-            Integration Point associated with this integration. Use the expand=integration_points parameter with the List and ListAccount APIs to expand the Integration Point to the full object
+            The Integration Point for this integration. Set `expand=integration_points` on List Integrations or List Account Integrations to include the full object. An integration cannot be detached from an Integration Point whose scopes limit its account environment, or moved from one to an Integration Point whose scopes do not.
 
         integration_point : typing.Optional[IntegrationPoint]
             When using the expand option on the List or ListAccount APIs, the full integration_point object is included in the response
@@ -435,6 +442,9 @@ class IntegrationsClient:
 
         oauth_app_install : typing.Optional[IntegrationOAuthAppInstall]
             The OAuth app install this integration runs with. Present only when the provider config uses an `o_auth_code` credential.
+
+        requested_scopes : typing.Optional[typing.Sequence[OperationScope]]
+            Operations this integration can run. Requests to operations outside this list return 403 Forbidden. Scheduled operations outside the list are rejected when saved and skipped if the list narrows later. An empty list on the integration allows all connector operations. Integration Point changes do not automatically add operations to a non-empty list. If an update changes `requested_scopes` or `integration_point_id`, the requested operations must satisfy the Integration Point's current scopes. Otherwise, omitting both fields keeps the current scopes.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -466,6 +476,7 @@ class IntegrationsClient:
             additional_mappings=additional_mappings,
             scheduled_operations=scheduled_operations,
             oauth_app_install=oauth_app_install,
+            requested_scopes=requested_scopes,
             request_options=request_options,
         )
         return _response.data
@@ -746,6 +757,7 @@ class AsyncIntegrationsClient:
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMapping]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
         oauth_app_return_url: typing.Optional[str] = OMIT,
+        requested_scopes: typing.Optional[typing.Sequence[OperationScope]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateIntegrationResponse:
         """
@@ -787,6 +799,9 @@ class AsyncIntegrationsClient:
         oauth_app_return_url : typing.Optional[str]
             Where the administrator's browser goes when the install that `oauth_app_authorization_link` starts finishes. See `return_url` on Authorize Integration. Only for a provider config that uses an `o_auth_code` credential.
 
+        requested_scopes : typing.Optional[typing.Sequence[OperationScope]]
+            Operations the integration can run. If the Integration Point defines scopes for the account environment, include every required operation and choose additional operations only from `optional`. If you omit this field, the integration receives the required operations; if the environment defines only optional operations, specify at least one. Without Integration Point scopes, omission allows all connector operations. Include every operation used by `scheduled_operations`. Managing ticketing webhooks requires `ticketing_query_tickets`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -806,6 +821,7 @@ class AsyncIntegrationsClient:
             additional_mappings=additional_mappings,
             scheduled_operations=scheduled_operations,
             oauth_app_return_url=oauth_app_return_url,
+            requested_scopes=requested_scopes,
             request_options=request_options,
         )
         return _response.data
@@ -900,6 +916,7 @@ class AsyncIntegrationsClient:
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMapping]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
         oauth_app_install: typing.Optional[IntegrationOAuthAppInstall] = OMIT,
+        requested_scopes: typing.Optional[typing.Sequence[OperationScope]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateIntegrationResponse:
         """
@@ -948,7 +965,7 @@ class AsyncIntegrationsClient:
             When using the expand option on the List or ListAccount APIs, the full account object is included in the response
 
         integration_point_id : typing.Optional[IntegrationPointId]
-            Integration Point associated with this integration. Use the expand=integration_points parameter with the List and ListAccount APIs to expand the Integration Point to the full object
+            The Integration Point for this integration. Set `expand=integration_points` on List Integrations or List Account Integrations to include the full object. An integration cannot be detached from an Integration Point whose scopes limit its account environment, or moved from one to an Integration Point whose scopes do not.
 
         integration_point : typing.Optional[IntegrationPoint]
             When using the expand option on the List or ListAccount APIs, the full integration_point object is included in the response
@@ -970,6 +987,9 @@ class AsyncIntegrationsClient:
 
         oauth_app_install : typing.Optional[IntegrationOAuthAppInstall]
             The OAuth app install this integration runs with. Present only when the provider config uses an `o_auth_code` credential.
+
+        requested_scopes : typing.Optional[typing.Sequence[OperationScope]]
+            Operations this integration can run. Requests to operations outside this list return 403 Forbidden. Scheduled operations outside the list are rejected when saved and skipped if the list narrows later. An empty list on the integration allows all connector operations. Integration Point changes do not automatically add operations to a non-empty list. If an update changes `requested_scopes` or `integration_point_id`, the requested operations must satisfy the Integration Point's current scopes. Otherwise, omitting both fields keeps the current scopes.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1001,6 +1021,7 @@ class AsyncIntegrationsClient:
             additional_mappings=additional_mappings,
             scheduled_operations=scheduled_operations,
             oauth_app_install=oauth_app_install,
+            requested_scopes=requested_scopes,
             request_options=request_options,
         )
         return _response.data

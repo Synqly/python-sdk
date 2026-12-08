@@ -11,6 +11,7 @@ from .additional_mapping_template import AdditionalMappingTemplate
 from .integration_environments import IntegrationEnvironments
 from .integration_point_id import IntegrationPointId
 from .mapping_chain_template import MappingChainTemplate
+from .scope_configuration import ScopeConfiguration
 
 
 class IntegrationPoint(Base):
@@ -56,6 +57,11 @@ class IntegrationPoint(Base):
     this list is copied onto the integration and its operations are
     scheduled from that snapshot. Updating or clearing this template never
     changes integrations that already exist.
+    """
+
+    scopes: typing.Optional[ScopeConfiguration] = pydantic.Field(default=None)
+    """
+    Limits the operations integrations can run in each account environment. Omit this field to place no Integration Point limits on operations. When an environment has required operations, they must cover every operation used by `scheduled_operations`; compound schedules may require more than one operation. A change preserves non-empty `requested_scopes` and assigns required operations to integrations without `requested_scopes`. The change fails if existing scopes or schedules would become invalid, or if an environment defines optional operations but no required operations while an existing integration has no `requested_scopes`. Update or delete affected integrations before narrowing the allowed operations. Clearing this field removes the Integration Point limits without changing scopes already assigned to integrations. You need access to every account to change this field.
     """
 
     if IS_PYDANTIC_V2:

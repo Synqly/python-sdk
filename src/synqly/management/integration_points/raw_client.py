@@ -33,6 +33,7 @@ from .types.integration_point_id import IntegrationPointId
 from .types.list_integration_points_response import ListIntegrationPointsResponse
 from .types.mapping_chain_template import MappingChainTemplate
 from .types.patch_integration_point_response import PatchIntegrationPointResponse
+from .types.scope_configuration import ScopeConfiguration
 from .types.update_integration_point_response import UpdateIntegrationPointResponse
 from pydantic import ValidationError
 
@@ -388,6 +389,7 @@ class RawIntegrationPointsClient:
         mappings: typing.Optional[typing.Sequence[MappingChainTemplate]] = OMIT,
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMappingTemplate]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
+        scopes: typing.Optional[ScopeConfiguration] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateIntegrationPointResponse]:
         """
@@ -423,6 +425,9 @@ class RawIntegrationPointsClient:
             scheduled from that snapshot. Updating or clearing this template never
             changes integrations that already exist.
 
+        scopes : typing.Optional[ScopeConfiguration]
+            Limits the operations integrations can run in each account environment. Define scopes only for environments included in `environments`. Omit this field to place no Integration Point limits on operations. When an environment has required operations, they must cover every operation used by `scheduled_operations`; compound schedules may require more than one operation.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -442,6 +447,7 @@ class RawIntegrationPointsClient:
                 "mappings": mappings,
                 "additional_mappings": additional_mappings,
                 "scheduled_operations": scheduled_operations,
+                "scopes": scopes,
             },
             request_options=request_options,
             omit=OMIT,
@@ -590,10 +596,13 @@ class RawIntegrationPointsClient:
         mappings: typing.Optional[typing.Sequence[MappingChainTemplate]] = OMIT,
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMappingTemplate]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
+        scopes: typing.Optional[ScopeConfiguration] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateIntegrationPointResponse]:
         """
         Updates the `IntegrationPoint` object matching `{integrationPointId}`.
+        Omitting `scopes` clears the Integration Point limits; use Patch
+        Integration Point to change other fields without changing scopes.
 
         Parameters
         ----------
@@ -635,6 +644,9 @@ class RawIntegrationPointsClient:
             scheduled from that snapshot. Updating or clearing this template never
             changes integrations that already exist.
 
+        scopes : typing.Optional[ScopeConfiguration]
+            Limits the operations integrations can run in each account environment. Omit this field to place no Integration Point limits on operations. When an environment has required operations, they must cover every operation used by `scheduled_operations`; compound schedules may require more than one operation. A change preserves non-empty `requested_scopes` and assigns required operations to integrations without `requested_scopes`. The change fails if existing scopes or schedules would become invalid, or if an environment defines optional operations but no required operations while an existing integration has no `requested_scopes`. Update or delete affected integrations before narrowing the allowed operations. Clearing this field removes the Integration Point limits without changing scopes already assigned to integrations. You need access to every account to change this field.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -654,6 +666,7 @@ class RawIntegrationPointsClient:
                 "mappings": mappings,
                 "additional_mappings": additional_mappings,
                 "scheduled_operations": scheduled_operations,
+                "scopes": scopes,
                 "name": name,
                 "created_at": created_at,
                 "updated_at": updated_at,
@@ -1442,6 +1455,7 @@ class AsyncRawIntegrationPointsClient:
         mappings: typing.Optional[typing.Sequence[MappingChainTemplate]] = OMIT,
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMappingTemplate]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
+        scopes: typing.Optional[ScopeConfiguration] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateIntegrationPointResponse]:
         """
@@ -1477,6 +1491,9 @@ class AsyncRawIntegrationPointsClient:
             scheduled from that snapshot. Updating or clearing this template never
             changes integrations that already exist.
 
+        scopes : typing.Optional[ScopeConfiguration]
+            Limits the operations integrations can run in each account environment. Define scopes only for environments included in `environments`. Omit this field to place no Integration Point limits on operations. When an environment has required operations, they must cover every operation used by `scheduled_operations`; compound schedules may require more than one operation.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1496,6 +1513,7 @@ class AsyncRawIntegrationPointsClient:
                 "mappings": mappings,
                 "additional_mappings": additional_mappings,
                 "scheduled_operations": scheduled_operations,
+                "scopes": scopes,
             },
             request_options=request_options,
             omit=OMIT,
@@ -1644,10 +1662,13 @@ class AsyncRawIntegrationPointsClient:
         mappings: typing.Optional[typing.Sequence[MappingChainTemplate]] = OMIT,
         additional_mappings: typing.Optional[typing.Sequence[AdditionalMappingTemplate]] = OMIT,
         scheduled_operations: typing.Optional[typing.Sequence[OperationSchedule]] = OMIT,
+        scopes: typing.Optional[ScopeConfiguration] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateIntegrationPointResponse]:
         """
         Updates the `IntegrationPoint` object matching `{integrationPointId}`.
+        Omitting `scopes` clears the Integration Point limits; use Patch
+        Integration Point to change other fields without changing scopes.
 
         Parameters
         ----------
@@ -1689,6 +1710,9 @@ class AsyncRawIntegrationPointsClient:
             scheduled from that snapshot. Updating or clearing this template never
             changes integrations that already exist.
 
+        scopes : typing.Optional[ScopeConfiguration]
+            Limits the operations integrations can run in each account environment. Omit this field to place no Integration Point limits on operations. When an environment has required operations, they must cover every operation used by `scheduled_operations`; compound schedules may require more than one operation. A change preserves non-empty `requested_scopes` and assigns required operations to integrations without `requested_scopes`. The change fails if existing scopes or schedules would become invalid, or if an environment defines optional operations but no required operations while an existing integration has no `requested_scopes`. Update or delete affected integrations before narrowing the allowed operations. Clearing this field removes the Integration Point limits without changing scopes already assigned to integrations. You need access to every account to change this field.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1708,6 +1732,7 @@ class AsyncRawIntegrationPointsClient:
                 "mappings": mappings,
                 "additional_mappings": additional_mappings,
                 "scheduled_operations": scheduled_operations,
+                "scopes": scopes,
                 "name": name,
                 "created_at": created_at,
                 "updated_at": updated_at,

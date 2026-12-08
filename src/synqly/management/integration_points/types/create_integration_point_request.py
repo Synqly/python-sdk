@@ -10,6 +10,7 @@ from ...operation_schedules.types.operation_schedule import OperationSchedule
 from .additional_mapping_template import AdditionalMappingTemplate
 from .integration_environments import IntegrationEnvironments
 from .mapping_chain_template import MappingChainTemplate
+from .scope_configuration import ScopeConfiguration
 
 
 class CreateIntegrationPointRequest(UncheckedBaseModel):
@@ -55,6 +56,11 @@ class CreateIntegrationPointRequest(UncheckedBaseModel):
     this list is copied onto the integration and its operations are
     scheduled from that snapshot. Updating or clearing this template never
     changes integrations that already exist.
+    """
+
+    scopes: typing.Optional[ScopeConfiguration] = pydantic.Field(default=None)
+    """
+    Limits the operations integrations can run in each account environment. Define scopes only for environments included in `environments`. Omit this field to place no Integration Point limits on operations. When an environment has required operations, they must cover every operation used by `scheduled_operations`; compound schedules may require more than one operation.
     """
 
     if IS_PYDANTIC_V2:
