@@ -2952,6 +2952,7 @@ class ProviderConfig_VulnerabilitiesDefenderEasm(UncheckedBaseModel):
     resource_group: str
     subscription_id: str
     tenant_id: str
+    url: typing.Optional[str] = None
     workspace_name: str
 
     if IS_PYDANTIC_V2:

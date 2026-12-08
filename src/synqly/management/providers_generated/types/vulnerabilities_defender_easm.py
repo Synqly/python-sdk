@@ -34,6 +34,11 @@ class VulnerabilitiesDefenderEasm(UncheckedBaseModel):
     Azure AD tenant ID for the Microsoft Defender EASM service principal.
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL of the EASM data plane. Must be an https address under easm.defender.microsoft.com. When set, the region field is ignored.
+    """
+
     workspace_name: str = pydantic.Field()
     """
     Name of the Microsoft Defender EASM workspace.
