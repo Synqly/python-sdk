@@ -114,6 +114,8 @@ class OperationId(enum.StrEnum):
     IDENTITY_REVOKE_PROGRAMMATIC_CREDENTIAL = "identity_revoke_programmatic_credential"
     INCIDENTRESPONSE_QUERY_ESCALATION_POLICIES = "incidentresponse_query_escalation_policies"
     INCIDENTRESPONSE_QUERY_ESCALATION_POLICY_USERS_ON_CALL = "incidentresponse_query_escalation_policy_users_on_call"
+    NETWORKSECURITY_CREATE_FIREWALL_RULE = "networksecurity_create_firewall_rule"
+    NETWORKSECURITY_DELETE_FIREWALL_RULES = "networksecurity_delete_firewall_rules"
     NETWORKSECURITY_QUERY_DNS_EVENTS = "networksecurity_query_dns_events"
     NETWORKSECURITY_QUERY_DNS_LOG_CONFIGURATIONS = "networksecurity_query_dns_log_configurations"
     NETWORKSECURITY_QUERY_FIREWALL_RULES = "networksecurity_query_firewall_rules"
@@ -306,6 +308,8 @@ class OperationId(enum.StrEnum):
         identity_revoke_programmatic_credential: typing.Callable[[], T_Result],
         incidentresponse_query_escalation_policies: typing.Callable[[], T_Result],
         incidentresponse_query_escalation_policy_users_on_call: typing.Callable[[], T_Result],
+        networksecurity_create_firewall_rule: typing.Callable[[], T_Result],
+        networksecurity_delete_firewall_rules: typing.Callable[[], T_Result],
         networksecurity_query_dns_events: typing.Callable[[], T_Result],
         networksecurity_query_dns_log_configurations: typing.Callable[[], T_Result],
         networksecurity_query_firewall_rules: typing.Callable[[], T_Result],
@@ -593,6 +597,10 @@ class OperationId(enum.StrEnum):
             return incidentresponse_query_escalation_policies()
         if self is OperationId.INCIDENTRESPONSE_QUERY_ESCALATION_POLICY_USERS_ON_CALL:
             return incidentresponse_query_escalation_policy_users_on_call()
+        if self is OperationId.NETWORKSECURITY_CREATE_FIREWALL_RULE:
+            return networksecurity_create_firewall_rule()
+        if self is OperationId.NETWORKSECURITY_DELETE_FIREWALL_RULES:
+            return networksecurity_delete_firewall_rules()
         if self is OperationId.NETWORKSECURITY_QUERY_DNS_EVENTS:
             return networksecurity_query_dns_events()
         if self is OperationId.NETWORKSECURITY_QUERY_DNS_LOG_CONFIGURATIONS:
