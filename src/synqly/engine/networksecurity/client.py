@@ -5,11 +5,17 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawNetworksecurityClient, RawNetworksecurityClient
+from .types.create_firewall_rule_request import CreateFirewallRuleRequest
+from .types.create_firewall_rule_response import CreateFirewallRuleResponse
+from .types.delete_firewall_rules_response import DeleteFirewallRulesResponse
 from .types.query_dns_events_response import QueryDnsEventsResponse
 from .types.query_dns_log_configurations_response import QueryDnsLogConfigurationsResponse
 from .types.query_firewall_rules_response import QueryFirewallRulesResponse
 from .types.query_traffic_events_response import QueryTrafficEventsResponse
 from .types.query_traffic_log_configurations_response import QueryTrafficLogConfigurationsResponse
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class NetworksecurityClient:
@@ -229,7 +235,8 @@ class NetworksecurityClient:
     ) -> QueryFirewallRulesResponse:
         """
         Returns the firewall rules that control traffic within the integration's scope. Built-in default rules that the provider's API does not
-        report are not included. A rule that applies to several networks is returned once per network
+        report are not included. A rule that applies to several networks is returned once per network,
+        and a rule that applies to none, such as one in a policy attached to nothing, once without one.
 
         Parameters
         ----------
@@ -263,6 +270,59 @@ class NetworksecurityClient:
             include_raw_data=include_raw_data,
             request_options=request_options,
         )
+        return _response.data
+
+    def create_firewall_rule(
+        self, *, request: CreateFirewallRuleRequest, request_options: typing.Optional[RequestOptions] = None
+    ) -> CreateFirewallRuleResponse:
+        """
+        Adds a single rule that allows or denies traffic to the network or firewall policy
+        named by `target_uid`, and returns the rules created as Query Firewall Rules would.
+
+        Parameters
+        ----------
+        request : CreateFirewallRuleRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateFirewallRuleResponse
+        """
+        _response = self._raw_client.create_firewall_rule(request=request, request_options=request_options)
+        return _response.data
+
+    def delete_firewall_rules(
+        self,
+        *,
+        ids: typing.Union[str, typing.Sequence[str]],
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DeleteFirewallRulesResponse:
+        """
+        Deletes the firewall rules identified by `ids` and returns the uids deleted. An id the
+        provider cannot delete as a rule uid is rejected with a 400 error before anything is
+        deleted. An id naming no existing rule is not an error: it is left out of the result and
+        reported in `messages`. If the provider fails
+        part-way, earlier deletions stand, so query the firewall rules to confirm what remains.
+
+        Parameters
+        ----------
+        ids : typing.Union[str, typing.Sequence[str]]
+            The `firewall_rule.uid` of each rule to delete, from Create Firewall Rule or Query Firewall Rules. Repeat the parameter or send a comma-separated list.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeleteFirewallRulesResponse
+        """
+        _response = self._raw_client.delete_firewall_rules(ids=ids, meta=meta, request_options=request_options)
         return _response.data
 
 
@@ -483,7 +543,8 @@ class AsyncNetworksecurityClient:
     ) -> QueryFirewallRulesResponse:
         """
         Returns the firewall rules that control traffic within the integration's scope. Built-in default rules that the provider's API does not
-        report are not included. A rule that applies to several networks is returned once per network
+        report are not included. A rule that applies to several networks is returned once per network,
+        and a rule that applies to none, such as one in a policy attached to nothing, once without one.
 
         Parameters
         ----------
@@ -517,4 +578,57 @@ class AsyncNetworksecurityClient:
             include_raw_data=include_raw_data,
             request_options=request_options,
         )
+        return _response.data
+
+    async def create_firewall_rule(
+        self, *, request: CreateFirewallRuleRequest, request_options: typing.Optional[RequestOptions] = None
+    ) -> CreateFirewallRuleResponse:
+        """
+        Adds a single rule that allows or denies traffic to the network or firewall policy
+        named by `target_uid`, and returns the rules created as Query Firewall Rules would.
+
+        Parameters
+        ----------
+        request : CreateFirewallRuleRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateFirewallRuleResponse
+        """
+        _response = await self._raw_client.create_firewall_rule(request=request, request_options=request_options)
+        return _response.data
+
+    async def delete_firewall_rules(
+        self,
+        *,
+        ids: typing.Union[str, typing.Sequence[str]],
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DeleteFirewallRulesResponse:
+        """
+        Deletes the firewall rules identified by `ids` and returns the uids deleted. An id the
+        provider cannot delete as a rule uid is rejected with a 400 error before anything is
+        deleted. An id naming no existing rule is not an error: it is left out of the result and
+        reported in `messages`. If the provider fails
+        part-way, earlier deletions stand, so query the firewall rules to confirm what remains.
+
+        Parameters
+        ----------
+        ids : typing.Union[str, typing.Sequence[str]]
+            The `firewall_rule.uid` of each rule to delete, from Create Firewall Rule or Query Firewall Rules. Repeat the parameter or send a comma-separated list.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeleteFirewallRulesResponse
+        """
+        _response = await self._raw_client.delete_firewall_rules(ids=ids, meta=meta, request_options=request_options)
         return _response.data

@@ -7,9 +7,17 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CreateFirewallRuleRequest,
+        CreateFirewallRuleRequest_Inbound,
+        CreateFirewallRuleRequest_Outbound,
+        CreateFirewallRuleResponse,
+        DeleteFirewallRulesResponse,
         DnsEvent,
         DnsLogConfiguration,
+        FirewallRuleAction,
         FirewallRuleRecord,
+        InboundFirewallRule,
+        OutboundFirewallRule,
         QueryDnsEventsResponse,
         QueryDnsLogConfigurationsResponse,
         QueryFirewallRulesResponse,
@@ -19,9 +27,17 @@ if typing.TYPE_CHECKING:
         TrafficLogConfiguration,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateFirewallRuleRequest": ".types",
+    "CreateFirewallRuleRequest_Inbound": ".types",
+    "CreateFirewallRuleRequest_Outbound": ".types",
+    "CreateFirewallRuleResponse": ".types",
+    "DeleteFirewallRulesResponse": ".types",
     "DnsEvent": ".types",
     "DnsLogConfiguration": ".types",
+    "FirewallRuleAction": ".types",
     "FirewallRuleRecord": ".types",
+    "InboundFirewallRule": ".types",
+    "OutboundFirewallRule": ".types",
     "QueryDnsEventsResponse": ".types",
     "QueryDnsLogConfigurationsResponse": ".types",
     "QueryFirewallRulesResponse": ".types",
@@ -54,9 +70,17 @@ def __dir__():
 
 
 __all__ = [
+    "CreateFirewallRuleRequest",
+    "CreateFirewallRuleRequest_Inbound",
+    "CreateFirewallRuleRequest_Outbound",
+    "CreateFirewallRuleResponse",
+    "DeleteFirewallRulesResponse",
     "DnsEvent",
     "DnsLogConfiguration",
+    "FirewallRuleAction",
     "FirewallRuleRecord",
+    "InboundFirewallRule",
+    "OutboundFirewallRule",
     "QueryDnsEventsResponse",
     "QueryDnsLogConfigurationsResponse",
     "QueryFirewallRulesResponse",

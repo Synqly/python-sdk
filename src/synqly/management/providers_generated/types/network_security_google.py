@@ -32,7 +32,7 @@ class NetworkSecurityGoogle(UncheckedBaseModel):
 
     project_id: str = pydantic.Field()
     """
-    The ID of the Google Cloud project to read from.
+    The ID of the Google Cloud project to read from and manage firewall rules in.
     """
 
     traffic_log_configuration_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
