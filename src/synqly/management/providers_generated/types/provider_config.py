@@ -1024,6 +1024,7 @@ class ProviderConfig_EdrEsetConnect(UncheckedBaseModel):
     type: typing.Literal["edr_eset_connect"] = "edr_eset_connect"
     credential: EsetCredential
     region: ApiRegion
+    url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2

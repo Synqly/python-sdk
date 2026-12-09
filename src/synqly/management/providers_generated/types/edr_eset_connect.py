@@ -20,6 +20,11 @@ class EdrEsetConnect(UncheckedBaseModel):
     Region to use when connecting to the ESET Connect API.
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL override for custom or proxied environments. When set, the region field is ignored.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:
