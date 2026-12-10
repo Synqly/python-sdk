@@ -27,6 +27,11 @@ class EmailSecurityDefenderForOffice(UncheckedBaseModel):
     Tenant ID for the Microsoft Defender Management Console.
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL for the Microsoft Graph API. Override for proxied or custom environments.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:
