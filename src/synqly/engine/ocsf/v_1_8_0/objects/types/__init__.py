@@ -136,6 +136,9 @@ if typing.TYPE_CHECKING:
     from .finding_info import FindingInfo
     from .fingerprint import Fingerprint
     from .fingerprint_algorithm_id import FingerprintAlgorithmId
+    from .firewall_object import FirewallObject
+    from .firewall_object_type_id import FirewallObjectTypeId
+    from .firewall_object_usage import FirewallObjectUsage
     from .firewall_rule import FirewallRule
     from .firewall_rule_action_id import FirewallRuleActionId
     from .firewall_rule_direction_id import FirewallRuleDirectionId
@@ -459,6 +462,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FindingInfo": ".finding_info",
     "Fingerprint": ".fingerprint",
     "FingerprintAlgorithmId": ".fingerprint_algorithm_id",
+    "FirewallObject": ".firewall_object",
+    "FirewallObjectTypeId": ".firewall_object_type_id",
+    "FirewallObjectUsage": ".firewall_object_usage",
     "FirewallRule": ".firewall_rule",
     "FirewallRuleActionId": ".firewall_rule_action_id",
     "FirewallRuleDirectionId": ".firewall_rule_direction_id",
@@ -806,6 +812,9 @@ __all__ = [
     "FindingInfo",
     "Fingerprint",
     "FingerprintAlgorithmId",
+    "FirewallObject",
+    "FirewallObjectTypeId",
+    "FirewallObjectUsage",
     "FirewallRule",
     "FirewallRuleActionId",
     "FirewallRuleDirectionId",

@@ -15,12 +15,14 @@ if typing.TYPE_CHECKING:
     from .delete_firewall_rules_response import DeleteFirewallRulesResponse
     from .dns_event import DnsEvent
     from .dns_log_configuration import DnsLogConfiguration
+    from .firewall_object_record import FirewallObjectRecord
     from .firewall_rule_action import FirewallRuleAction
     from .firewall_rule_record import FirewallRuleRecord
     from .inbound_firewall_rule import InboundFirewallRule
     from .outbound_firewall_rule import OutboundFirewallRule
     from .query_dns_events_response import QueryDnsEventsResponse
     from .query_dns_log_configurations_response import QueryDnsLogConfigurationsResponse
+    from .query_firewall_objects_response import QueryFirewallObjectsResponse
     from .query_firewall_rules_response import QueryFirewallRulesResponse
     from .query_traffic_events_response import QueryTrafficEventsResponse
     from .query_traffic_log_configurations_response import QueryTrafficLogConfigurationsResponse
@@ -34,12 +36,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DeleteFirewallRulesResponse": ".delete_firewall_rules_response",
     "DnsEvent": ".dns_event",
     "DnsLogConfiguration": ".dns_log_configuration",
+    "FirewallObjectRecord": ".firewall_object_record",
     "FirewallRuleAction": ".firewall_rule_action",
     "FirewallRuleRecord": ".firewall_rule_record",
     "InboundFirewallRule": ".inbound_firewall_rule",
     "OutboundFirewallRule": ".outbound_firewall_rule",
     "QueryDnsEventsResponse": ".query_dns_events_response",
     "QueryDnsLogConfigurationsResponse": ".query_dns_log_configurations_response",
+    "QueryFirewallObjectsResponse": ".query_firewall_objects_response",
     "QueryFirewallRulesResponse": ".query_firewall_rules_response",
     "QueryTrafficEventsResponse": ".query_traffic_events_response",
     "QueryTrafficLogConfigurationsResponse": ".query_traffic_log_configurations_response",
@@ -77,12 +81,14 @@ __all__ = [
     "DeleteFirewallRulesResponse",
     "DnsEvent",
     "DnsLogConfiguration",
+    "FirewallObjectRecord",
     "FirewallRuleAction",
     "FirewallRuleRecord",
     "InboundFirewallRule",
     "OutboundFirewallRule",
     "QueryDnsEventsResponse",
     "QueryDnsLogConfigurationsResponse",
+    "QueryFirewallObjectsResponse",
     "QueryFirewallRulesResponse",
     "QueryTrafficEventsResponse",
     "QueryTrafficLogConfigurationsResponse",

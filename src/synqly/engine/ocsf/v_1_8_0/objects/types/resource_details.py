@@ -130,6 +130,11 @@ class ResourceDetails(UncheckedBaseModel):
     The normalized identifier of the resource's role in the context of the event or finding.
     """
 
+    scope: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The level of the source's hierarchy where the resource is defined, such as a domain. Absent when the source does not place the resource in a hierarchy.
+    """
+
     src_url: typing.Optional[UrlString] = pydantic.Field(default=None)
     """
     The URL of the resource in the event sources system.

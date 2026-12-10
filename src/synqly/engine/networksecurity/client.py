@@ -10,6 +10,7 @@ from .types.create_firewall_rule_response import CreateFirewallRuleResponse
 from .types.delete_firewall_rules_response import DeleteFirewallRulesResponse
 from .types.query_dns_events_response import QueryDnsEventsResponse
 from .types.query_dns_log_configurations_response import QueryDnsLogConfigurationsResponse
+from .types.query_firewall_objects_response import QueryFirewallObjectsResponse
 from .types.query_firewall_rules_response import QueryFirewallRulesResponse
 from .types.query_traffic_events_response import QueryTrafficEventsResponse
 from .types.query_traffic_log_configurations_response import QueryTrafficLogConfigurationsResponse
@@ -325,6 +326,54 @@ class NetworksecurityClient:
         _response = self._raw_client.delete_firewall_rules(ids=ids, meta=meta, request_options=request_options)
         return _response.data
 
+    def query_firewall_objects(
+        self,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        limit: typing.Optional[int] = None,
+        filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> QueryFirewallObjectsResponse:
+        """
+        Returns the reusable objects firewall rules refer to, with what references each object and
+        the other objects that hold the same values. Built-in objects are included and marked as such.
+
+        Parameters
+        ----------
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        limit : typing.Optional[int]
+            Number of firewall objects to return. Defaults to 50 with a maximum of 100. If a provider has a maximum limit lower than 100, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+
+        filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/networksecurity/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
+
+        cursor : typing.Optional[str]
+            Start search from cursor position.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        QueryFirewallObjectsResponse
+        """
+        _response = self._raw_client.query_firewall_objects(
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
+        return _response.data
+
 
 class AsyncNetworksecurityClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -631,4 +680,52 @@ class AsyncNetworksecurityClient:
         DeleteFirewallRulesResponse
         """
         _response = await self._raw_client.delete_firewall_rules(ids=ids, meta=meta, request_options=request_options)
+        return _response.data
+
+    async def query_firewall_objects(
+        self,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        limit: typing.Optional[int] = None,
+        filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> QueryFirewallObjectsResponse:
+        """
+        Returns the reusable objects firewall rules refer to, with what references each object and
+        the other objects that hold the same values. Built-in objects are included and marked as such.
+
+        Parameters
+        ----------
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        limit : typing.Optional[int]
+            Number of firewall objects to return. Defaults to 50 with a maximum of 100. If a provider has a maximum limit lower than 100, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+
+        filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/networksecurity/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
+
+        cursor : typing.Optional[str]
+            Start search from cursor position.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        QueryFirewallObjectsResponse
+        """
+        _response = await self._raw_client.query_firewall_objects(
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
         return _response.data

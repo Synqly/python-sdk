@@ -17,6 +17,7 @@ from ....objects.types.database import Database
 from ....objects.types.databucket import Databucket
 from ....objects.types.enrichment import Enrichment
 from ....objects.types.fingerprint import Fingerprint
+from ....objects.types.firewall_object import FirewallObject
 from ....objects.types.firewall_rule import FirewallRule
 from ....objects.types.idp import Idp
 from ....objects.types.malware import Malware
@@ -156,6 +157,11 @@ class CloudResourcesInventoryInfo(UncheckedBaseModel):
     enrichments: typing.Optional[typing.List[Enrichment]] = pydantic.Field(default=None)
     """
     The additional information from an external data source, which is associated with the event or a finding. For example add location information for the IP address in the DNS answers:</p><code>[{"name": "answers.ip", "value": "92.24.47.250", "type": "location", "data": {"city": "Socotra", "continent": "Asia", "coordinates": [-25.4153, 17.0743], "country": "YE", "desc": "Yemen"}}]</code>
+    """
+
+    firewall_object: typing.Optional[FirewallObject] = pydantic.Field(default=None)
+    """
+    A named, reusable value that firewall rules refer to, such as an address, a service or a group of either.
     """
 
     firewall_rule: typing.Optional[FirewallRule] = pydantic.Field(default=None)

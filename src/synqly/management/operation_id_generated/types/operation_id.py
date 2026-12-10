@@ -118,6 +118,7 @@ class OperationId(enum.StrEnum):
     NETWORKSECURITY_DELETE_FIREWALL_RULES = "networksecurity_delete_firewall_rules"
     NETWORKSECURITY_QUERY_DNS_EVENTS = "networksecurity_query_dns_events"
     NETWORKSECURITY_QUERY_DNS_LOG_CONFIGURATIONS = "networksecurity_query_dns_log_configurations"
+    NETWORKSECURITY_QUERY_FIREWALL_OBJECTS = "networksecurity_query_firewall_objects"
     NETWORKSECURITY_QUERY_FIREWALL_RULES = "networksecurity_query_firewall_rules"
     NETWORKSECURITY_QUERY_TRAFFIC_EVENTS = "networksecurity_query_traffic_events"
     NETWORKSECURITY_QUERY_TRAFFIC_LOG_CONFIGURATIONS = "networksecurity_query_traffic_log_configurations"
@@ -312,6 +313,7 @@ class OperationId(enum.StrEnum):
         networksecurity_delete_firewall_rules: typing.Callable[[], T_Result],
         networksecurity_query_dns_events: typing.Callable[[], T_Result],
         networksecurity_query_dns_log_configurations: typing.Callable[[], T_Result],
+        networksecurity_query_firewall_objects: typing.Callable[[], T_Result],
         networksecurity_query_firewall_rules: typing.Callable[[], T_Result],
         networksecurity_query_traffic_events: typing.Callable[[], T_Result],
         networksecurity_query_traffic_log_configurations: typing.Callable[[], T_Result],
@@ -605,6 +607,8 @@ class OperationId(enum.StrEnum):
             return networksecurity_query_dns_events()
         if self is OperationId.NETWORKSECURITY_QUERY_DNS_LOG_CONFIGURATIONS:
             return networksecurity_query_dns_log_configurations()
+        if self is OperationId.NETWORKSECURITY_QUERY_FIREWALL_OBJECTS:
+            return networksecurity_query_firewall_objects()
         if self is OperationId.NETWORKSECURITY_QUERY_FIREWALL_RULES:
             return networksecurity_query_firewall_rules()
         if self is OperationId.NETWORKSECURITY_QUERY_TRAFFIC_EVENTS:
