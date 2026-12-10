@@ -45,6 +45,7 @@ from .big_fix_credential import BigFixCredential
 from .bitdefender_credential import BitdefenderCredential
 from .bmc_helix_credential import BmcHelixCredential
 from .channel_join_behavior import ChannelJoinBehavior
+from .cisco_asa_credential import CiscoAsaCredential
 from .cisco_fmc_credential import CiscoFmcCredential
 from .claroty_apiurl import ClarotyApiurl
 from .claroty_credential import ClarotyCredential
@@ -1730,6 +1731,21 @@ class ProviderConfig_NetworksecurityAzure(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_NetworksecurityCiscoAsa(UncheckedBaseModel):
+    type: typing.Literal["networksecurity_cisco_asa"] = "networksecurity_cisco_asa"
+    credential: CiscoAsaCredential
+    tls_verification: typing.Optional[TlsVerification] = None
+    url: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_NetworksecurityCiscoFmc(UncheckedBaseModel):
     type: typing.Literal["networksecurity_cisco_fmc"] = "networksecurity_cisco_fmc"
     credential: CiscoFmcCredential
@@ -3300,6 +3316,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_IncidentresponsePagerduty,
         ProviderConfig_NetworksecurityAws,
         ProviderConfig_NetworksecurityAzure,
+        ProviderConfig_NetworksecurityCiscoAsa,
         ProviderConfig_NetworksecurityCiscoFmc,
         ProviderConfig_NetworksecurityGoogle,
         ProviderConfig_NotificationsJira,
