@@ -23,22 +23,27 @@ class FirewallObject(UncheckedBaseModel):
 
     duplicate_count: typing.Optional[int] = pydantic.Field(default=None)
     """
-    The number of other objects of the same kind whose values are identical to this one's. Zero means the object has no duplicate. Absent when the object's values could not all be read.
+    The number of other objects of the same kind whose values are identical to this one's. Zero means the object has no duplicate.
     """
 
     duplicate_set_uid: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The identifier shared by this object and every object in <code>duplicates</code>, so a set of duplicates is one group-by away. It is derived from the kind and values the objects share, so it stays the same across calls while their values do. Absent when the object has no duplicate.
+    The identifier shared by this object and every object in <code>duplicates</code>. Absent when the object has no duplicate.
     """
 
     duplicates: typing.Optional[typing.List["ResourceDetails"]] = pydantic.Field(default=None)
     """
-    The other objects of the same kind whose values are identical to this one's, so either could replace the other: addresses are compared with addresses, address groups with address groups, services with services and service groups with service groups. Each names the level of the hierarchy it is defined at.
+    The other objects of the same kind whose values are identical to this one's: addresses are compared with addresses, address groups with address groups, services with services and service groups with service groups. Each names the level of the hierarchy it is defined at.
+    """
+
+    is_duplicate_set_representative: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Indicates whether the object is the one that stands for its set of duplicates.
     """
 
     is_system: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Indicates whether the object is built into the source rather than created by a user. Built-in objects are typically never removed, whether used or not.
+    Indicates whether the object is built into the source rather than created by a user.
     """
 
     members: typing.Optional[typing.List["ResourceDetails"]] = pydantic.Field(default=None)
@@ -73,12 +78,12 @@ class FirewallObject(UncheckedBaseModel):
 
     usage: typing.Optional[FirewallObjectUsage] = pydantic.Field(default=None)
     """
-    What refers to the object. Absent when the source does not report it, or when the object, or a group containing it, is referenced in more places than can be read, since a partial count could make it look unused.
+    What refers to the object.
     """
 
     values: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    The addresses, names or services the object stands for, normalized so equal values compare equal: an address as CIDR (a host as a /32 or /128), an address range as <code>first-last</code> unless it is exactly one CIDR, a domain name in lower case, a service as <code>protocol/port</code> or <code>protocol/first-last</code> in lower case, or the protocol alone when it covers every port, and an ICMP service as <code>icmp/type</code> or <code>icmp/type/code</code> (<code>icmpv6</code> for IPv6), or the protocol alone for every ICMP type. A group lists the values of all its members, nested groups included, sorted and without repeats. Absent when any of the object's values could not be read, so a partial list never stands in for the whole.
+    The addresses, names or services the object stands for, normalized so equal values compare equal: an address as CIDR (a host as a /32 or /128), an address range as <code>first-last</code> unless it is exactly one CIDR, a domain name in lower case, a service as <code>protocol/port</code> or <code>protocol/first-last</code> in lower case, or the protocol alone when it covers every port, and an ICMP service as <code>icmp/type</code> or <code>icmp/type/code</code> (<code>icmpv6</code> for IPv6), or the protocol alone for every ICMP type. A group lists the values of all its members, nested groups included, sorted and without repeats.
     """
 
     if IS_PYDANTIC_V2:
