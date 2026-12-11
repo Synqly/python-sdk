@@ -7,7 +7,8 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .integration_id import IntegrationId
-_dynamic_imports: typing.Dict[str, str] = {"IntegrationId": ".integration_id"}
+    from .param_values import ParamValues
+_dynamic_imports: typing.Dict[str, str] = {"IntegrationId": ".integration_id", "ParamValues": ".param_values"}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +32,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["IntegrationId"]
+__all__ = ["IntegrationId", "ParamValues"]

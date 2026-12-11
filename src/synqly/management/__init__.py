@@ -244,7 +244,7 @@ if typing.TYPE_CHECKING:
         UpdateCustomResponse,
     )
     from .environment import SynqlyManagementEnvironment
-    from .integration_base import IntegrationId
+    from .integration_base import IntegrationId, ParamValues
     from .integration_points import (
         AdditionalMappingTemplate,
         AdditionalMappingType,
@@ -2126,6 +2126,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PantherIngestionCredential": ".providers_generated",
     "PantherIngestionCredential_Token": ".providers_generated",
     "PantherIngestionCredential_TokenId": ".providers_generated",
+    "ParamValues": ".integration_base",
     "ParameterLocation": ".common",
     "PatchAccountResponse": ".accounts",
     "PatchBridgeResponse": ".bridges",
@@ -3519,6 +3520,7 @@ __all__ = [
     "PantherIngestionCredential",
     "PantherIngestionCredential_Token",
     "PantherIngestionCredential_TokenId",
+    "ParamValues",
     "ParameterLocation",
     "PatchAccountResponse",
     "PatchBridgeResponse",
