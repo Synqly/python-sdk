@@ -59,6 +59,7 @@ class RawVulnerabilitiesClient:
         limit: typing.Optional[int] = None,
         cursor: typing.Optional[str] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[QueryFindingsResponse]:
@@ -79,6 +80,10 @@ class RawVulnerabilitiesClient:
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/vulnerabilities/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
 
+        order : typing.Optional[str]
+            Select a field to order the results by. To control the direction of the sorting, append `[asc]` or `[desc]` to the field name; the direction defaults to `asc`. Without `order`, results come in the provider's default order.
+            The fields a provider can order by are listed in its capabilities. A provider that cannot sort ignores `order`, and the response carries a problem in `messages` saying so. Ordering by a field the provider does not support is a 400.
+
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
@@ -97,6 +102,7 @@ class RawVulnerabilitiesClient:
                 "limit": limit,
                 "cursor": cursor,
                 "filter": filter,
+                "order": order,
                 "include_raw_data": include_raw_data,
             },
             request_options=request_options,
@@ -710,6 +716,7 @@ class RawVulnerabilitiesClient:
         limit: typing.Optional[int] = None,
         cursor: typing.Optional[str] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[QueryAssetsResponse]:
@@ -730,6 +737,10 @@ class RawVulnerabilitiesClient:
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/vulnerabilities/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
 
+        order : typing.Optional[str]
+            Select a field to order the results by. To control the direction of the sorting, append `[asc]` or `[desc]` to the field name; the direction defaults to `asc`. For example, `device.last_seen_time[desc]` sorts the results by `device.last_seen_time` in descending order. Without `order`, results come in the provider's default order.
+            The fields a provider can order by are listed in its capabilities. A provider that cannot sort ignores `order`, and the response carries a problem in `messages` saying so. Ordering by a field the provider does not support is a 400.
+
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
@@ -748,6 +759,7 @@ class RawVulnerabilitiesClient:
                 "limit": limit,
                 "cursor": cursor,
                 "filter": filter,
+                "order": order,
                 "include_raw_data": include_raw_data,
             },
             request_options=request_options,
@@ -2587,6 +2599,7 @@ class AsyncRawVulnerabilitiesClient:
         limit: typing.Optional[int] = None,
         cursor: typing.Optional[str] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[QueryFindingsResponse]:
@@ -2607,6 +2620,10 @@ class AsyncRawVulnerabilitiesClient:
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/vulnerabilities/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
 
+        order : typing.Optional[str]
+            Select a field to order the results by. To control the direction of the sorting, append `[asc]` or `[desc]` to the field name; the direction defaults to `asc`. Without `order`, results come in the provider's default order.
+            The fields a provider can order by are listed in its capabilities. A provider that cannot sort ignores `order`, and the response carries a problem in `messages` saying so. Ordering by a field the provider does not support is a 400.
+
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
@@ -2625,6 +2642,7 @@ class AsyncRawVulnerabilitiesClient:
                 "limit": limit,
                 "cursor": cursor,
                 "filter": filter,
+                "order": order,
                 "include_raw_data": include_raw_data,
             },
             request_options=request_options,
@@ -3238,6 +3256,7 @@ class AsyncRawVulnerabilitiesClient:
         limit: typing.Optional[int] = None,
         cursor: typing.Optional[str] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[QueryAssetsResponse]:
@@ -3258,6 +3277,10 @@ class AsyncRawVulnerabilitiesClient:
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/vulnerabilities/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
 
+        order : typing.Optional[str]
+            Select a field to order the results by. To control the direction of the sorting, append `[asc]` or `[desc]` to the field name; the direction defaults to `asc`. For example, `device.last_seen_time[desc]` sorts the results by `device.last_seen_time` in descending order. Without `order`, results come in the provider's default order.
+            The fields a provider can order by are listed in its capabilities. A provider that cannot sort ignores `order`, and the response carries a problem in `messages` saying so. Ordering by a field the provider does not support is a 400.
+
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
@@ -3276,6 +3299,7 @@ class AsyncRawVulnerabilitiesClient:
                 "limit": limit,
                 "cursor": cursor,
                 "filter": filter,
+                "order": order,
                 "include_raw_data": include_raw_data,
             },
             request_options=request_options,
