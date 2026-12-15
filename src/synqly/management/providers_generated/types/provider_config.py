@@ -92,6 +92,7 @@ from .http_receiver_method import HttpReceiverMethod
 from .http_receiver_signing_credential import HttpReceiverSigningCredential
 from .http_request_body_format import HttpRequestBodyFormat
 from .huntress_credential import HuntressCredential
+from .huntress_security_awareness_credential import HuntressSecurityAwarenessCredential
 from .identity_crowd_strike_dataset import IdentityCrowdStrikeDataset
 from .identity_entra_id_dataset import IdentityEntraIdDataset
 from .identity_google_dataset import IdentityGoogleDataset
@@ -1852,6 +1853,20 @@ class ProviderConfig_NotificationsTeams(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_SecurityawarenessHuntress(UncheckedBaseModel):
+    type: typing.Literal["securityawareness_huntress"] = "securityawareness_huntress"
+    credential: HuntressSecurityAwarenessCredential
+    url: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_SecurityawarenessKnowbe4(UncheckedBaseModel):
     type: typing.Literal["securityawareness_knowbe4"] = "securityawareness_knowbe4"
     credential: KnowBe4Credential
@@ -3325,6 +3340,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_NotificationsSlack,
         ProviderConfig_NotificationsSlackWebhook,
         ProviderConfig_NotificationsTeams,
+        ProviderConfig_SecurityawarenessHuntress,
         ProviderConfig_SecurityawarenessKnowbe4,
         ProviderConfig_SecurityawarenessMimecastCloudGateway,
         ProviderConfig_SiemAmazonSecurityLake,

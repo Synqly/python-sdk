@@ -343,6 +343,11 @@ if typing.TYPE_CHECKING:
     )
     from .http_request_body_format import HttpRequestBodyFormat
     from .huntress_credential import HuntressCredential, HuntressCredential_Basic, HuntressCredential_BasicId
+    from .huntress_security_awareness_credential import (
+        HuntressSecurityAwarenessCredential,
+        HuntressSecurityAwarenessCredential_OAuthClient,
+        HuntressSecurityAwarenessCredential_OAuthClientId,
+    )
     from .identity_anthropic_claude import IdentityAnthropicClaude
     from .identity_anthropic_platform import IdentityAnthropicPlatform
     from .identity_ashby import IdentityAshby
@@ -596,6 +601,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_NotificationsSlack,
         ProviderConfig_NotificationsSlackWebhook,
         ProviderConfig_NotificationsTeams,
+        ProviderConfig_SecurityawarenessHuntress,
         ProviderConfig_SecurityawarenessKnowbe4,
         ProviderConfig_SecurityawarenessMimecastCloudGateway,
         ProviderConfig_SiemAmazonSecurityLake,
@@ -704,6 +710,7 @@ if typing.TYPE_CHECKING:
         SecureframeCredential_BasicId,
     )
     from .secureframe_region import SecureframeRegion
+    from .security_awareness_huntress import SecurityAwarenessHuntress
     from .security_awareness_know_be_4 import SecurityAwarenessKnowBe4
     from .security_awareness_mimecast_cloud_gateway import SecurityAwarenessMimecastCloudGateway
     from .sentinel_credential import (
@@ -1239,6 +1246,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HuntressCredential": ".huntress_credential",
     "HuntressCredential_Basic": ".huntress_credential",
     "HuntressCredential_BasicId": ".huntress_credential",
+    "HuntressSecurityAwarenessCredential": ".huntress_security_awareness_credential",
+    "HuntressSecurityAwarenessCredential_OAuthClient": ".huntress_security_awareness_credential",
+    "HuntressSecurityAwarenessCredential_OAuthClientId": ".huntress_security_awareness_credential",
     "IdentityAnthropicClaude": ".identity_anthropic_claude",
     "IdentityAnthropicPlatform": ".identity_anthropic_platform",
     "IdentityAshby": ".identity_ashby",
@@ -1500,6 +1510,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_NotificationsSlack": ".provider_config",
     "ProviderConfig_NotificationsSlackWebhook": ".provider_config",
     "ProviderConfig_NotificationsTeams": ".provider_config",
+    "ProviderConfig_SecurityawarenessHuntress": ".provider_config",
     "ProviderConfig_SecurityawarenessKnowbe4": ".provider_config",
     "ProviderConfig_SecurityawarenessMimecastCloudGateway": ".provider_config",
     "ProviderConfig_SiemAmazonSecurityLake": ".provider_config",
@@ -1602,6 +1613,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SecureframeCredential_Basic": ".secureframe_credential",
     "SecureframeCredential_BasicId": ".secureframe_credential",
     "SecureframeRegion": ".secureframe_region",
+    "SecurityAwarenessHuntress": ".security_awareness_huntress",
     "SecurityAwarenessKnowBe4": ".security_awareness_know_be_4",
     "SecurityAwarenessMimecastCloudGateway": ".security_awareness_mimecast_cloud_gateway",
     "SentinelCredential": ".sentinel_credential",
@@ -2165,6 +2177,9 @@ __all__ = [
     "HuntressCredential",
     "HuntressCredential_Basic",
     "HuntressCredential_BasicId",
+    "HuntressSecurityAwarenessCredential",
+    "HuntressSecurityAwarenessCredential_OAuthClient",
+    "HuntressSecurityAwarenessCredential_OAuthClientId",
     "IdentityAnthropicClaude",
     "IdentityAnthropicPlatform",
     "IdentityAshby",
@@ -2426,6 +2441,7 @@ __all__ = [
     "ProviderConfig_NotificationsSlack",
     "ProviderConfig_NotificationsSlackWebhook",
     "ProviderConfig_NotificationsTeams",
+    "ProviderConfig_SecurityawarenessHuntress",
     "ProviderConfig_SecurityawarenessKnowbe4",
     "ProviderConfig_SecurityawarenessMimecastCloudGateway",
     "ProviderConfig_SiemAmazonSecurityLake",
@@ -2528,6 +2544,7 @@ __all__ = [
     "SecureframeCredential_Basic",
     "SecureframeCredential_BasicId",
     "SecureframeRegion",
+    "SecurityAwarenessHuntress",
     "SecurityAwarenessKnowBe4",
     "SecurityAwarenessMimecastCloudGateway",
     "SentinelCredential",
