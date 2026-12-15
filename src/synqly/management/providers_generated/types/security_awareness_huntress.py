@@ -11,6 +11,8 @@ from .huntress_security_awareness_credential import HuntressSecurityAwarenessCre
 class SecurityAwarenessHuntress(UncheckedBaseModel):
     """
     Configuration for Huntress Managed Security Awareness Training as a security awareness provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/huntress-securityawareness-setup)
     """
 
     credential: HuntressSecurityAwarenessCredential
