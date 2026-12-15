@@ -6,9 +6,10 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import Audit, AuditType, HttpMethod, ListAuditEventsResponse
+    from .types import Audit, AuditSource, AuditType, HttpMethod, ListAuditEventsResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "Audit": ".types",
+    "AuditSource": ".types",
     "AuditType": ".types",
     "HttpMethod": ".types",
     "ListAuditEventsResponse": ".types",
@@ -36,4 +37,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["Audit", "AuditType", "HttpMethod", "ListAuditEventsResponse"]
+__all__ = ["Audit", "AuditSource", "AuditType", "HttpMethod", "ListAuditEventsResponse"]

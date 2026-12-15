@@ -65,7 +65,7 @@ if typing.TYPE_CHECKING:
         UpdateAccountRequest,
         UpdateAccountResponse,
     )
-    from .audit import Audit, AuditType, HttpMethod, ListAuditEventsResponse
+    from .audit import Audit, AuditSource, AuditType, HttpMethod, ListAuditEventsResponse
     from .auth import (
         AuthConfigurationMetadata,
         ChangePasswordRequest,
@@ -1494,6 +1494,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Audit": ".audit",
     "AuditActions": ".permissionset",
     "AuditPermissions": ".permissionset",
+    "AuditSource": ".audit",
     "AuditType": ".audit",
     "AuthActions": ".permissionset",
     "AuthCode": ".auth_base",
@@ -2893,6 +2894,7 @@ __all__ = [
     "Audit",
     "AuditActions",
     "AuditPermissions",
+    "AuditSource",
     "AuditType",
     "AuthActions",
     "AuthCode",

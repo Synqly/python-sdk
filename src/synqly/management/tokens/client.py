@@ -96,6 +96,7 @@ class TokensClient:
         *,
         scope: McpTokenScope,
         token_ttl: typing.Optional[str] = OMIT,
+        agent_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateMcpTokenResponse:
         """
@@ -111,6 +112,12 @@ class TokensClient:
         token_ttl : typing.Optional[str]
             Token time-to-live. If not provided, defaults to 1 hour. May be set to a maximum of 24 hours. Use the format "1h", "1m", "1s" for hours, minutes, and seconds respectively, e.g., "2h" for 2 hours.
 
+        agent_id : typing.Optional[str]
+            Names the agent this token is issued to. Not interpreted by the API; signed
+            into the token and into integration tokens minted with it, and recorded as `agent_id`
+            on the Connector API audit events of requests made with those integration
+            tokens. 1–128 characters from `A-Z a-z 0-9 . _ - : @ /`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -118,7 +125,9 @@ class TokensClient:
         -------
         CreateMcpTokenResponse
         """
-        _response = self._raw_client.create_mcp_token(scope=scope, token_ttl=token_ttl, request_options=request_options)
+        _response = self._raw_client.create_mcp_token(
+            scope=scope, token_ttl=token_ttl, agent_id=agent_id, request_options=request_options
+        )
         return _response.data
 
     def create_integration_token(
@@ -434,6 +443,7 @@ class AsyncTokensClient:
         *,
         scope: McpTokenScope,
         token_ttl: typing.Optional[str] = OMIT,
+        agent_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateMcpTokenResponse:
         """
@@ -449,6 +459,12 @@ class AsyncTokensClient:
         token_ttl : typing.Optional[str]
             Token time-to-live. If not provided, defaults to 1 hour. May be set to a maximum of 24 hours. Use the format "1h", "1m", "1s" for hours, minutes, and seconds respectively, e.g., "2h" for 2 hours.
 
+        agent_id : typing.Optional[str]
+            Names the agent this token is issued to. Not interpreted by the API; signed
+            into the token and into integration tokens minted with it, and recorded as `agent_id`
+            on the Connector API audit events of requests made with those integration
+            tokens. 1–128 characters from `A-Z a-z 0-9 . _ - : @ /`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -457,7 +473,7 @@ class AsyncTokensClient:
         CreateMcpTokenResponse
         """
         _response = await self._raw_client.create_mcp_token(
-            scope=scope, token_ttl=token_ttl, request_options=request_options
+            scope=scope, token_ttl=token_ttl, agent_id=agent_id, request_options=request_options
         )
         return _response.data
 

@@ -10,6 +10,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.unchecked_base_model import UncheckedBaseModel
 from ...integration_base.types.integration_id import IntegrationId
 from ...member_base.types.member_id import MemberId
+from .audit_source import AuditSource
 from .audit_type import AuditType
 from .http_method import HttpMethod
 
@@ -26,14 +27,64 @@ class Audit(UncheckedBaseModel):
     audit_type: AuditType
     method: HttpMethod
     path: str
-    code: str
-    body: typing.Optional[typing.Any] = None
+    code: str = pydantic.Field()
+    """
+    On an `API` event, the HTTP status of the response, or for an
+    integration lifecycle event (an OAuth app install, consent or
+    revocation) the event name, such as `integration.oauth_app.installed`.
+    Management events record successful changes and refused requests
+    (`401`, `402`, `403`, and any failed logon); Connector API events
+    record every request. On an `ALARM` or `ERROR` event, the alarm state
+    or the subsystem that raised it.
+    """
+
+    source: AuditSource = pydantic.Field()
+    """
+    `connector` for an event the Connector API recorded: a request, or an
+    alarm raised while serving one. `management` for every other event.
+    """
+
+    body: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    On a management `API` event, the request body, with credentials
+    redacted, or for an integration lifecycle event the event's details;
+    not set on a Connector API request event. On an `ALARM` or `ERROR`
+    event, the alarm details.
+    """
+
     response: typing.Optional[str] = None
-    status: typing.Optional[str] = None
+    status: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    On a logon or password-change event, the outcome when it was not a
+    success: `failure`, `locked`, `disabled`, `expired` or `invited`.
+    """
+
     member_id: typing.Optional[MemberId] = None
     account_id: typing.Optional[AccountId] = None
     integration_id: typing.Optional[IntegrationId] = None
     bridge_group_id: typing.Optional[BridgeGroupId] = None
+    token_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    On a Connector API event, the token that minted the integration token
+    behind the request: an API token's ID as listed by `GET /v1/tokens`, a
+    member session's refresh token ID, or an MCP token's ID (`permissions.id`
+    in its mint response). On an alarm about a token, that token's ID. Not
+    set on management API request events.
+    """
+
+    agent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Set on Connector API events only. The `agent_id` the MCP token behind the
+    request was created with, when one was given.
+    """
+
+    query: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Set on Connector API events only. The request's URL query string (its
+    filter and limit), up to 2 KiB, with the value of `cursor` removed so
+    only its name remains. Connector API request and response bodies are
+    not recorded.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2

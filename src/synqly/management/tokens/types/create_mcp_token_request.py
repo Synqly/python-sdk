@@ -20,6 +20,14 @@ class CreateMcpTokenRequest(UncheckedBaseModel):
     and the APIs that can be accessed by the MCP server.
     """
 
+    agent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Names the agent this token is issued to. Not interpreted by the API; signed
+    into the token and into integration tokens minted with it, and recorded as `agent_id`
+    on the Connector API audit events of requests made with those integration
+    tokens. 1–128 characters from `A-Z a-z 0-9 . _ - : @ /`.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
     else:

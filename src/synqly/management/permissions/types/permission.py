@@ -38,7 +38,8 @@ class Permission(UncheckedBaseModel):
 
     id: Id = pydantic.Field()
     """
-    Token Id
+    Token Id. For an MCP token, the ID recorded as `token_id` on the Connector
+    API audit events of requests made with integration tokens it mints.
     """
 
     organization_id: Id = pydantic.Field()
@@ -54,6 +55,12 @@ class Permission(UncheckedBaseModel):
     member_id: Id = pydantic.Field()
     """
     Token memberId
+    """
+
+    agent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The `agent_id` the MCP token was created with, on that MCP token and on
+    integration tokens minted with it.
     """
 
     if IS_PYDANTIC_V2:

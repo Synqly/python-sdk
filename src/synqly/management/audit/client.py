@@ -49,6 +49,7 @@ class AuditClient:
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/getting-started/management-api-filtering). Defaults to no filter.
             If used more than once, the queries are ANDed together.
+            A filter on `agent_id`, `token_id`, `source` or `query` must be combined with a `created_at` range bounded on both sides and at most 24 hours wide, for example `created_at[gte]2026-11-05T00:00:00Z` and `created_at[lt]2026-11-06T00:00:00Z`; otherwise the request is refused with `400`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -104,6 +105,7 @@ class AsyncAuditClient:
         filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/getting-started/management-api-filtering). Defaults to no filter.
             If used more than once, the queries are ANDed together.
+            A filter on `agent_id`, `token_id`, `source` or `query` must be combined with a `created_at` range bounded on both sides and at most 24 hours wide, for example `created_at[gte]2026-11-05T00:00:00Z` and `created_at[lt]2026-11-06T00:00:00Z`; otherwise the request is refused with `400`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
