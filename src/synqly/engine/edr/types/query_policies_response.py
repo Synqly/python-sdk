@@ -13,7 +13,7 @@ from ...ocsf.v_1_8_0.compliancefinding.classes.types.compliance_finding import C
 class QueryPoliciesResponse(ApiQueryResponse):
     result: typing.List[ComplianceFinding] = pydantic.Field()
     """
-    List of policy findings that match the query, one per scope at the requested level of the policy tree.
+    Compliance findings that match the query, one per policy, policy scope, or recommended control. See the provider's `resource.type` documentation for the supported result types.
     """
 
     if IS_PYDANTIC_V2:

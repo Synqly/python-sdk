@@ -3794,7 +3794,7 @@ class RawEdrClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[QueryPoliciesResponse]:
         """
-        Returns the protection policies configured in the token-linked EDR source as OCSF Compliance Findings, one per policy or policy scope, with each recommended setting as an assessment and the vendor policy setting that decided it. `resource.type` selects the policies to evaluate; its values and default are described in each provider's filter documentation.
+        Returns OCSF Compliance Findings for either protection policies configured in the token-linked EDR source or the provider's graded security recommendations. Each finding represents a policy, policy scope, or recommended control. Each assessment includes the recommended setting and the provider setting or score used to determine the result. Use `resource.type` to select what to evaluate; each provider's filter documentation lists the supported values and default.
 
         Parameters
         ----------
@@ -8489,7 +8489,7 @@ class AsyncRawEdrClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[QueryPoliciesResponse]:
         """
-        Returns the protection policies configured in the token-linked EDR source as OCSF Compliance Findings, one per policy or policy scope, with each recommended setting as an assessment and the vendor policy setting that decided it. `resource.type` selects the policies to evaluate; its values and default are described in each provider's filter documentation.
+        Returns OCSF Compliance Findings for either protection policies configured in the token-linked EDR source or the provider's graded security recommendations. Each finding represents a policy, policy scope, or recommended control. Each assessment includes the recommended setting and the provider setting or score used to determine the result. Use `resource.type` to select what to evaluate; each provider's filter documentation lists the supported values and default.
 
         Parameters
         ----------
