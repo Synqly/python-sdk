@@ -12,6 +12,7 @@ from .annotation import Annotation
 from .firewall_rule_action_id import FirewallRuleActionId
 from .firewall_rule_direction_id import FirewallRuleDirectionId
 from .firewall_rule_protocol import FirewallRuleProtocol
+from .network_zone import NetworkZone
 from .policy import Policy
 
 
@@ -60,9 +61,9 @@ class FirewallRule(UncheckedBaseModel):
     The destination IP ranges, in CIDR notation, that a rule matches. Absent when the rule matches its destination by something other than an IP range, such as a security group, prefix list or network tag; an absent range never means any address. A rule open to every address lists <code>0.0.0.0/0</code> or <code>::/0</code>.
     """
 
-    dst_zones: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    dst_zones: typing.Optional[typing.List[NetworkZone]] = pydantic.Field(default=None)
     """
-    The names of the network zones a rule matches traffic leaving through. Absent when the rule names no zone, or names one in a form that can't be mapped; an absent value never by itself means any zone.
+    The network zones a rule matches traffic leaving through. Absent when the rule names no zone, or names one in a form that can't be mapped; an absent value never by itself means any zone.
     """
 
     duration: typing.Optional[int] = pydantic.Field(default=None)
@@ -130,9 +131,9 @@ class FirewallRule(UncheckedBaseModel):
     The source IP ranges, in CIDR notation, that a rule matches. Absent when the rule matches its source by something other than an IP range, such as a security group, prefix list or network tag; an absent range never means any address. A rule open to every address lists <code>0.0.0.0/0</code> or <code>::/0</code>.
     """
 
-    src_zones: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    src_zones: typing.Optional[typing.List[NetworkZone]] = pydantic.Field(default=None)
     """
-    The names of the network zones a rule matches traffic arriving from. Absent when the rule names no zone, or names one in a form that can't be mapped; an absent value never by itself means any zone.
+    The network zones a rule matches traffic arriving from. Absent when the rule names no zone, or names one in a form that can't be mapped; an absent value never by itself means any zone.
     """
 
     type: typing.Optional[str] = pydantic.Field(default=None)

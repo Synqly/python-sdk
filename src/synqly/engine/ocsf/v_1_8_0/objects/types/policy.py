@@ -6,6 +6,7 @@ import pydantic
 from .....core.pydantic_utilities import IS_PYDANTIC_V2
 from .....core.unchecked_base_model import UncheckedBaseModel
 from .group import Group
+from .policy_mode_id import PolicyModeId
 
 
 class Policy(UncheckedBaseModel):
@@ -31,6 +32,16 @@ class Policy(UncheckedBaseModel):
     is_applied: typing.Optional[bool] = pydantic.Field(default=None)
     """
     A determination if the content of a policy was applied to a target or request, or not.
+    """
+
+    mode: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Whether the policy blocks what it matches or only reports it, normalized to the caption of <code>mode_id</code>. In the case of <code>Other</code>, it is defined by the source.
+    """
+
+    mode_id: typing.Optional[PolicyModeId] = pydantic.Field(default=None)
+    """
+    The normalized indication of whether the policy blocks what it matches or only reports it. Absent when the policy has no such mode.
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)

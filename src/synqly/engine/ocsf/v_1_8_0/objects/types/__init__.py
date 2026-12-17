@@ -206,6 +206,7 @@ if typing.TYPE_CHECKING:
     from .network_proxy_network_scope_id import NetworkProxyNetworkScopeId
     from .network_proxy_type_id import NetworkProxyTypeId
     from .network_traffic import NetworkTraffic
+    from .network_zone import NetworkZone
     from .node import Node
     from .object import Object
     from .observable import Observable
@@ -237,6 +238,7 @@ if typing.TYPE_CHECKING:
     from .phishing_simulation_state_id import PhishingSimulationStateId
     from .phishing_simulation_type_id import PhishingSimulationTypeId
     from .policy import Policy
+    from .policy_mode_id import PolicyModeId
     from .port_info import PortInfo
     from .principal import Principal
     from .principal_type_id import PrincipalTypeId
@@ -532,6 +534,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "NetworkProxyNetworkScopeId": ".network_proxy_network_scope_id",
     "NetworkProxyTypeId": ".network_proxy_type_id",
     "NetworkTraffic": ".network_traffic",
+    "NetworkZone": ".network_zone",
     "Node": ".node",
     "Object": ".object",
     "Observable": ".observable",
@@ -563,6 +566,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PhishingSimulationStateId": ".phishing_simulation_state_id",
     "PhishingSimulationTypeId": ".phishing_simulation_type_id",
     "Policy": ".policy",
+    "PolicyModeId": ".policy_mode_id",
     "PortInfo": ".port_info",
     "Principal": ".principal",
     "PrincipalTypeId": ".principal_type_id",
@@ -882,6 +886,7 @@ __all__ = [
     "NetworkProxyNetworkScopeId",
     "NetworkProxyTypeId",
     "NetworkTraffic",
+    "NetworkZone",
     "Node",
     "Object",
     "Observable",
@@ -913,6 +918,7 @@ __all__ = [
     "PhishingSimulationStateId",
     "PhishingSimulationTypeId",
     "Policy",
+    "PolicyModeId",
     "PortInfo",
     "Principal",
     "PrincipalTypeId",
