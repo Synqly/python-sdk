@@ -274,7 +274,11 @@ class NetworksecurityClient:
         return _response.data
 
     def create_firewall_rule(
-        self, *, request: CreateFirewallRuleRequest, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        request: CreateFirewallRuleRequest,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateFirewallRuleResponse:
         """
         Adds a single rule that allows or denies traffic to the network or firewall policy
@@ -284,6 +288,9 @@ class NetworksecurityClient:
         ----------
         request : CreateFirewallRuleRequest
 
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -291,7 +298,7 @@ class NetworksecurityClient:
         -------
         CreateFirewallRuleResponse
         """
-        _response = self._raw_client.create_firewall_rule(request=request, request_options=request_options)
+        _response = self._raw_client.create_firewall_rule(request=request, meta=meta, request_options=request_options)
         return _response.data
 
     def delete_firewall_rules(
@@ -630,7 +637,11 @@ class AsyncNetworksecurityClient:
         return _response.data
 
     async def create_firewall_rule(
-        self, *, request: CreateFirewallRuleRequest, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        request: CreateFirewallRuleRequest,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateFirewallRuleResponse:
         """
         Adds a single rule that allows or denies traffic to the network or firewall policy
@@ -640,6 +651,9 @@ class AsyncNetworksecurityClient:
         ----------
         request : CreateFirewallRuleRequest
 
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -647,7 +661,9 @@ class AsyncNetworksecurityClient:
         -------
         CreateFirewallRuleResponse
         """
-        _response = await self._raw_client.create_firewall_rule(request=request, request_options=request_options)
+        _response = await self._raw_client.create_firewall_rule(
+            request=request, meta=meta, request_options=request_options
+        )
         return _response.data
 
     async def delete_firewall_rules(
