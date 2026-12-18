@@ -36,6 +36,11 @@ class Email(UncheckedBaseModel):
     The human-readable email header Bcc Mailbox values. For example <code>'Example User &lt;example.user@usersdomain.com&gt;'</code>.
     """
 
+    body: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The body of the email as reported by the event source. For example, the plain-text part of the message.
+    """
+
     cc: typing.Optional[typing.List[EmailAddress]] = pydantic.Field(default=None)
     """
     The machine-readable email header Cc values, as defined by RFC 5322. For example <code>example.user@usersdomain.com</code>.

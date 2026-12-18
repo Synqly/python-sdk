@@ -6,15 +6,21 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .email_security_email import EmailSecurityEmail
     from .email_security_email_event import EmailSecurityEmailEvent
+    from .email_security_get_email_content_response import EmailSecurityGetEmailContentResponse
     from .email_security_get_threat_details_response import EmailSecurityGetThreatDetailsResponse
     from .email_security_query_email_events_response import EmailSecurityQueryEmailEventsResponse
+    from .email_security_query_reported_emails_response import EmailSecurityQueryReportedEmailsResponse
     from .email_security_query_threats_response import EmailSecurityQueryThreatsResponse
     from .email_security_threat import EmailSecurityThreat
 _dynamic_imports: typing.Dict[str, str] = {
+    "EmailSecurityEmail": ".email_security_email",
     "EmailSecurityEmailEvent": ".email_security_email_event",
+    "EmailSecurityGetEmailContentResponse": ".email_security_get_email_content_response",
     "EmailSecurityGetThreatDetailsResponse": ".email_security_get_threat_details_response",
     "EmailSecurityQueryEmailEventsResponse": ".email_security_query_email_events_response",
+    "EmailSecurityQueryReportedEmailsResponse": ".email_security_query_reported_emails_response",
     "EmailSecurityQueryThreatsResponse": ".email_security_query_threats_response",
     "EmailSecurityThreat": ".email_security_threat",
 }
@@ -42,9 +48,12 @@ def __dir__():
 
 
 __all__ = [
+    "EmailSecurityEmail",
     "EmailSecurityEmailEvent",
+    "EmailSecurityGetEmailContentResponse",
     "EmailSecurityGetThreatDetailsResponse",
     "EmailSecurityQueryEmailEventsResponse",
+    "EmailSecurityQueryReportedEmailsResponse",
     "EmailSecurityQueryThreatsResponse",
     "EmailSecurityThreat",
 ]

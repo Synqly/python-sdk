@@ -6,8 +6,10 @@ from ..common.types.id import Id
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawEmailsecurityClient, RawEmailsecurityClient
+from .types.email_security_get_email_content_response import EmailSecurityGetEmailContentResponse
 from .types.email_security_get_threat_details_response import EmailSecurityGetThreatDetailsResponse
 from .types.email_security_query_email_events_response import EmailSecurityQueryEmailEventsResponse
+from .types.email_security_query_reported_emails_response import EmailSecurityQueryReportedEmailsResponse
 from .types.email_security_query_threats_response import EmailSecurityQueryThreatsResponse
 
 
@@ -33,6 +35,7 @@ class EmailsecurityClient:
         limit: typing.Optional[int] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> EmailSecurityQueryThreatsResponse:
         """
@@ -52,6 +55,9 @@ class EmailsecurityClient:
         cursor : typing.Optional[str]
             Start search from cursor position.
 
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -60,7 +66,12 @@ class EmailsecurityClient:
         EmailSecurityQueryThreatsResponse
         """
         _response = self._raw_client.query_threats(
-            meta=meta, limit=limit, filter=filter, cursor=cursor, request_options=request_options
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
         )
         return _response.data
 
@@ -69,6 +80,7 @@ class EmailsecurityClient:
         threat_id: Id,
         *,
         meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> EmailSecurityGetThreatDetailsResponse:
         """
@@ -81,6 +93,9 @@ class EmailsecurityClient:
         meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
 
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -88,7 +103,9 @@ class EmailsecurityClient:
         -------
         EmailSecurityGetThreatDetailsResponse
         """
-        _response = self._raw_client.get_threat_details(threat_id, meta=meta, request_options=request_options)
+        _response = self._raw_client.get_threat_details(
+            threat_id, meta=meta, include_raw_data=include_raw_data, request_options=request_options
+        )
         return _response.data
 
     def query_email_events(
@@ -98,6 +115,7 @@ class EmailsecurityClient:
         limit: typing.Optional[int] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> EmailSecurityQueryEmailEventsResponse:
         """
@@ -117,6 +135,9 @@ class EmailsecurityClient:
         cursor : typing.Optional[str]
             Start search from cursor position.
 
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -125,7 +146,97 @@ class EmailsecurityClient:
         EmailSecurityQueryEmailEventsResponse
         """
         _response = self._raw_client.query_email_events(
-            meta=meta, limit=limit, filter=filter, cursor=cursor, request_options=request_options
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def query_reported_emails(
+        self,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        limit: typing.Optional[int] = None,
+        filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> EmailSecurityQueryReportedEmailsResponse:
+        """
+        Returns a list of emails reported by users or administrators that match the query from the token-linked Email Security provider.
+
+        Parameters
+        ----------
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        limit : typing.Optional[int]
+            Number of reported emails to return. Defaults to 100 with a maximum of 200. If a provider has a maximum limit lower than 200, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+
+        filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/emailsecurity/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
+
+        cursor : typing.Optional[str]
+            Start search from cursor position.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        EmailSecurityQueryReportedEmailsResponse
+        """
+        _response = self._raw_client.query_reported_emails(
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_email_content(
+        self,
+        mailbox: str,
+        message_uid: str,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> EmailSecurityGetEmailContentResponse:
+        """
+        Returns the content of the email with the given Message-ID from the given mailbox in the token-linked Email Security provider. Use the `email.message_uid` value and a recipient mailbox from a record returned by this connector's other operations.
+
+        Parameters
+        ----------
+        mailbox : str
+            The email address of the mailbox that holds the copy of the email to return.
+
+        message_uid : str
+            The email header Message-ID value, as defined by RFC 5322 (`email.message_uid`), including its angle brackets. Message-IDs can contain `/` and other reserved characters, so the value must be percent-encoded in the URL; the SDKs do this for you.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        EmailSecurityGetEmailContentResponse
+        """
+        _response = self._raw_client.get_email_content(
+            mailbox, message_uid, meta=meta, include_raw_data=include_raw_data, request_options=request_options
         )
         return _response.data
 
@@ -152,6 +263,7 @@ class AsyncEmailsecurityClient:
         limit: typing.Optional[int] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> EmailSecurityQueryThreatsResponse:
         """
@@ -171,6 +283,9 @@ class AsyncEmailsecurityClient:
         cursor : typing.Optional[str]
             Start search from cursor position.
 
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -179,7 +294,12 @@ class AsyncEmailsecurityClient:
         EmailSecurityQueryThreatsResponse
         """
         _response = await self._raw_client.query_threats(
-            meta=meta, limit=limit, filter=filter, cursor=cursor, request_options=request_options
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
         )
         return _response.data
 
@@ -188,6 +308,7 @@ class AsyncEmailsecurityClient:
         threat_id: Id,
         *,
         meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> EmailSecurityGetThreatDetailsResponse:
         """
@@ -200,6 +321,9 @@ class AsyncEmailsecurityClient:
         meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
 
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -207,7 +331,9 @@ class AsyncEmailsecurityClient:
         -------
         EmailSecurityGetThreatDetailsResponse
         """
-        _response = await self._raw_client.get_threat_details(threat_id, meta=meta, request_options=request_options)
+        _response = await self._raw_client.get_threat_details(
+            threat_id, meta=meta, include_raw_data=include_raw_data, request_options=request_options
+        )
         return _response.data
 
     async def query_email_events(
@@ -217,6 +343,7 @@ class AsyncEmailsecurityClient:
         limit: typing.Optional[int] = None,
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> EmailSecurityQueryEmailEventsResponse:
         """
@@ -236,6 +363,9 @@ class AsyncEmailsecurityClient:
         cursor : typing.Optional[str]
             Start search from cursor position.
 
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -244,6 +374,96 @@ class AsyncEmailsecurityClient:
         EmailSecurityQueryEmailEventsResponse
         """
         _response = await self._raw_client.query_email_events(
-            meta=meta, limit=limit, filter=filter, cursor=cursor, request_options=request_options
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def query_reported_emails(
+        self,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        limit: typing.Optional[int] = None,
+        filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        cursor: typing.Optional[str] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> EmailSecurityQueryReportedEmailsResponse:
+        """
+        Returns a list of emails reported by users or administrators that match the query from the token-linked Email Security provider.
+
+        Parameters
+        ----------
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        limit : typing.Optional[int]
+            Number of reported emails to return. Defaults to 100 with a maximum of 200. If a provider has a maximum limit lower than 200, the provider's maximum limit will be used instead. A page may hold fewer results than `limit`, or none, even when more remain; keep paging until the returned cursor is empty.
+
+        filter : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter results by this query. For more information on filtering, refer to our [Filtering Guide](https://docs.synqly.com/guides/connectors/emailsecurity/query-filters). Defaults to no filter. If used more than once, the queries are ANDed together.
+
+        cursor : typing.Optional[str]
+            Start search from cursor position.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        EmailSecurityQueryReportedEmailsResponse
+        """
+        _response = await self._raw_client.query_reported_emails(
+            meta=meta,
+            limit=limit,
+            filter=filter,
+            cursor=cursor,
+            include_raw_data=include_raw_data,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_email_content(
+        self,
+        mailbox: str,
+        message_uid: str,
+        *,
+        meta: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        include_raw_data: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> EmailSecurityGetEmailContentResponse:
+        """
+        Returns the content of the email with the given Message-ID from the given mailbox in the token-linked Email Security provider. Use the `email.message_uid` value and a recipient mailbox from a record returned by this connector's other operations.
+
+        Parameters
+        ----------
+        mailbox : str
+            The email address of the mailbox that holds the copy of the email to return.
+
+        message_uid : str
+            The email header Message-ID value, as defined by RFC 5322 (`email.message_uid`), including its angle brackets. Message-IDs can contain `/` and other reserved characters, so the value must be percent-encoded in the URL; the SDKs do this for you.
+
+        meta : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Add metadata to the response by invoking meta functions. Documentation for [meta functions](https://docs.synqly.com/api-reference/meta-functions) is available. Not all meta functions are available at every endpoint.
+
+        include_raw_data : typing.Optional[bool]
+            Include the raw data from the provider in the response. Defaults to `false`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        EmailSecurityGetEmailContentResponse
+        """
+        _response = await self._raw_client.get_email_content(
+            mailbox, message_uid, meta=meta, include_raw_data=include_raw_data, request_options=request_options
         )
         return _response.data

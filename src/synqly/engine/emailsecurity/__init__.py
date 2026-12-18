@@ -7,16 +7,22 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        EmailSecurityEmail,
         EmailSecurityEmailEvent,
+        EmailSecurityGetEmailContentResponse,
         EmailSecurityGetThreatDetailsResponse,
         EmailSecurityQueryEmailEventsResponse,
+        EmailSecurityQueryReportedEmailsResponse,
         EmailSecurityQueryThreatsResponse,
         EmailSecurityThreat,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "EmailSecurityEmail": ".types",
     "EmailSecurityEmailEvent": ".types",
+    "EmailSecurityGetEmailContentResponse": ".types",
     "EmailSecurityGetThreatDetailsResponse": ".types",
     "EmailSecurityQueryEmailEventsResponse": ".types",
+    "EmailSecurityQueryReportedEmailsResponse": ".types",
     "EmailSecurityQueryThreatsResponse": ".types",
     "EmailSecurityThreat": ".types",
 }
@@ -44,9 +50,12 @@ def __dir__():
 
 
 __all__ = [
+    "EmailSecurityEmail",
     "EmailSecurityEmailEvent",
+    "EmailSecurityGetEmailContentResponse",
     "EmailSecurityGetThreatDetailsResponse",
     "EmailSecurityQueryEmailEventsResponse",
+    "EmailSecurityQueryReportedEmailsResponse",
     "EmailSecurityQueryThreatsResponse",
     "EmailSecurityThreat",
 ]

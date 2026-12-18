@@ -1039,6 +1039,36 @@ from ...ocsf.v_1_8_0.conversationactivity.classes.types.status_id import (
 from ...ocsf.v_1_8_0.conversationactivity.classes.types.type_uid import (
     TypeUid as ocsf_v_1_8_0_conversationactivity_classes_types_type_uid_TypeUid,
 )
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.action_id import (
+    ActionId as ocsf_v_1_8_0_emailinventoryinfo_classes_types_action_id_ActionId,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.activity_id import (
+    ActivityId as ocsf_v_1_8_0_emailinventoryinfo_classes_types_activity_id_ActivityId,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.category_uid import (
+    CategoryUid as ocsf_v_1_8_0_emailinventoryinfo_classes_types_category_uid_CategoryUid,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.class_uid import (
+    ClassUid as ocsf_v_1_8_0_emailinventoryinfo_classes_types_class_uid_ClassUid,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.confidence_id import (
+    ConfidenceId as ocsf_v_1_8_0_emailinventoryinfo_classes_types_confidence_id_ConfidenceId,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.disposition_id import (
+    DispositionId as ocsf_v_1_8_0_emailinventoryinfo_classes_types_disposition_id_DispositionId,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.risk_level_id import (
+    RiskLevelId as ocsf_v_1_8_0_emailinventoryinfo_classes_types_risk_level_id_RiskLevelId,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.severity_id import (
+    SeverityId as ocsf_v_1_8_0_emailinventoryinfo_classes_types_severity_id_SeverityId,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.status_id import (
+    StatusId as ocsf_v_1_8_0_emailinventoryinfo_classes_types_status_id_StatusId,
+)
+from ...ocsf.v_1_8_0.emailinventoryinfo.classes.types.type_uid import (
+    TypeUid as ocsf_v_1_8_0_emailinventoryinfo_classes_types_type_uid_TypeUid,
+)
 from ...ocsf.v_1_8_0.noteactivity.classes.types.action_id import (
     ActionId as ocsf_v_1_8_0_noteactivity_classes_types_action_id_ActionId,
 )
@@ -1083,6 +1113,7 @@ from ...ocsf.v_1_8_0.objects.types.compliance_framework import ComplianceFramewo
 from ...ocsf.v_1_8_0.objects.types.compliance_test import ComplianceTest
 from ...ocsf.v_1_8_0.objects.types.conversation import Conversation
 from ...ocsf.v_1_8_0.objects.types.device import Device as ocsf_v_1_8_0_objects_types_device_Device
+from ...ocsf.v_1_8_0.objects.types.email import Email as ocsf_v_1_8_0_objects_types_email_Email
 from ...ocsf.v_1_8_0.objects.types.enrichment import Enrichment as ocsf_v_1_8_0_objects_types_enrichment_Enrichment
 from ...ocsf.v_1_8_0.objects.types.finding_info import (
     FindingInfo as ocsf_v_1_8_0_objects_types_finding_info_FindingInfo,
@@ -3906,6 +3937,67 @@ class Event_SbomInventoryInfo(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class Event_EmailInventoryInfo(UncheckedBaseModel):
+    class_name: typing.Literal["Email Inventory Info"] = "Email Inventory Info"
+    action: typing.Optional[str] = None
+    action_id: typing.Optional[ocsf_v_1_8_0_emailinventoryinfo_classes_types_action_id_ActionId] = None
+    activity_id: ocsf_v_1_8_0_emailinventoryinfo_classes_types_activity_id_ActivityId
+    activity_name: typing.Optional[str] = None
+    attacks: typing.Optional[typing.List[ocsf_v_1_8_0_objects_types_attack_Attack]] = None
+    authorizations: typing.Optional[typing.List[ocsf_v_1_8_0_objects_types_authorization_Authorization]] = None
+    category_name: typing.Optional[str] = None
+    category_uid: ocsf_v_1_8_0_emailinventoryinfo_classes_types_category_uid_CategoryUid
+    class_uid: ocsf_v_1_8_0_emailinventoryinfo_classes_types_class_uid_ClassUid
+    confidence: typing.Optional[str] = None
+    confidence_id: typing.Optional[ocsf_v_1_8_0_emailinventoryinfo_classes_types_confidence_id_ConfidenceId] = None
+    confidence_score: typing.Optional[int] = None
+    count: typing.Optional[int] = None
+    disposition: typing.Optional[str] = None
+    disposition_id: typing.Optional[ocsf_v_1_8_0_emailinventoryinfo_classes_types_disposition_id_DispositionId] = None
+    duration: typing.Optional[int] = None
+    email: ocsf_v_1_8_0_objects_types_email_Email
+    end_time: typing.Optional[ocsf_v_1_8_0_base_types_timestamp_Timestamp] = None
+    end_time_dt: typing.Optional[dt.datetime] = None
+    enrichments: typing.Optional[typing.List[ocsf_v_1_8_0_objects_types_enrichment_Enrichment]] = None
+    firewall_rule: typing.Optional[ocsf_v_1_8_0_objects_types_firewall_rule_FirewallRule] = None
+    is_alert: typing.Optional[bool] = None
+    malware: typing.Optional[typing.List[ocsf_v_1_8_0_objects_types_malware_Malware]] = None
+    malware_scan_info: typing.Optional[ocsf_v_1_8_0_objects_types_malware_scan_info_MalwareScanInfo] = None
+    message: typing.Optional[str] = None
+    metadata: ocsf_v_1_8_0_objects_types_metadata_Metadata
+    observables: typing.Optional[typing.List[ocsf_v_1_8_0_objects_types_observable_Observable]] = None
+    policy: typing.Optional[ocsf_v_1_8_0_objects_types_policy_Policy] = None
+    raw_data: typing.Optional[str] = None
+    raw_data_hash: typing.Optional[ocsf_v_1_8_0_objects_types_fingerprint_Fingerprint] = None
+    raw_data_size: typing.Optional[int] = None
+    risk_details: typing.Optional[str] = None
+    risk_level: typing.Optional[str] = None
+    risk_level_id: typing.Optional[ocsf_v_1_8_0_emailinventoryinfo_classes_types_risk_level_id_RiskLevelId] = None
+    risk_score: typing.Optional[int] = None
+    severity: typing.Optional[str] = None
+    severity_id: ocsf_v_1_8_0_emailinventoryinfo_classes_types_severity_id_SeverityId
+    start_time: typing.Optional[ocsf_v_1_8_0_base_types_timestamp_Timestamp] = None
+    start_time_dt: typing.Optional[dt.datetime] = None
+    status: typing.Optional[str] = None
+    status_code: typing.Optional[str] = None
+    status_detail: typing.Optional[str] = None
+    status_id: typing.Optional[ocsf_v_1_8_0_emailinventoryinfo_classes_types_status_id_StatusId] = None
+    time: ocsf_v_1_8_0_base_types_timestamp_Timestamp
+    time_dt: typing.Optional[dt.datetime] = None
+    timezone_offset: typing.Optional[int] = None
+    type_name: typing.Optional[str] = None
+    type_uid: ocsf_v_1_8_0_emailinventoryinfo_classes_types_type_uid_TypeUid
+    unmapped: typing.Optional[ocsf_v_1_8_0_objects_types_object_Object] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 Event = typing_extensions.Annotated[
     typing.Union[
         Event_AccountChange,
@@ -3955,6 +4047,7 @@ Event = typing_extensions.Annotated[
         Event_UserInventoryInfo,
         Event_OsintInventoryInfo,
         Event_SbomInventoryInfo,
+        Event_EmailInventoryInfo,
     ],
     UnionMetadata(discriminant="class_name"),
 ]
@@ -4112,3 +4205,4 @@ update_forward_refs(
 )
 update_forward_refs(Event_OsintInventoryInfo)
 update_forward_refs(Event_SbomInventoryInfo)
+update_forward_refs(Event_EmailInventoryInfo)

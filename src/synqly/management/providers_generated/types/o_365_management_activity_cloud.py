@@ -9,35 +9,35 @@ T_Result = typing.TypeVar("T_Result")
 
 class O365ManagementActivityCloud(enum.StrEnum):
     """
-    Microsoft 365 cloud instance that hosts the Office 365 Management Activity API. The value selects the API base URL and the Microsoft Entra login host together; the two cannot be set independently.
+    Microsoft 365 cloud instance that hosts the Office 365 Management Activity API. The value selects the API base URL, the Microsoft Graph root and the Microsoft Entra login host together; they cannot be set independently.
     """
 
     GLOBAL = "global"
     """
     Worldwide (commercial) Microsoft 365.
     
-    API base URL `https://manage.office.com`, login host `login.microsoftonline.com`.
+    API base URL `https://manage.office.com`, Graph `https://graph.microsoft.com`, login host `login.microsoftonline.com`.
     """
 
     GCC = "gcc"
     """
     GCC (Government Community Cloud).
     
-    API base URL `https://manage-gcc.office.com`, login host `login.microsoftonline.com`.
+    API base URL `https://manage-gcc.office.com`, Graph `https://graph.microsoft.com`, login host `login.microsoftonline.com`.
     """
 
     GCC_HIGH = "gcc_high"
     """
     GCC High (Government Community Cloud High).
     
-    API base URL `https://manage.office365.us`, login host `login.microsoftonline.us`.
+    API base URL `https://manage.office365.us`, Graph `https://graph.microsoft.us`, login host `login.microsoftonline.us`.
     """
 
     DO_D = "dod"
     """
     DoD (Department of Defense).
     
-    API base URL `https://manage.protection.apps.mil`, login host `login.microsoftonline.us`.
+    API base URL `https://manage.protection.apps.mil`, Graph `https://dod-graph.microsoft.us`, login host `login.microsoftonline.us`.
     """
 
     _UNKNOWN = "__O365MANAGEMENTACTIVITYCLOUD_UNKNOWN__"
