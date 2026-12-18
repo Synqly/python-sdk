@@ -12,6 +12,8 @@ from .ironscales_region import IronscalesRegion
 class EmailSecurityIronscales(UncheckedBaseModel):
     """
     Configuration for Ironscales as an email security provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/ironscales-emailsecurity-setup)
     """
 
     company_id: str = pydantic.Field()
@@ -27,6 +29,11 @@ class EmailSecurityIronscales(UncheckedBaseModel):
     region: IronscalesRegion = pydantic.Field()
     """
     Region of the Ironscales portal.
+    """
+
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base URL override. Must be an https host under ironscales.com. When set, it replaces the base URL the region selects; region is still required.
     """
 
     if IS_PYDANTIC_V2:

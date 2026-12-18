@@ -1206,6 +1206,7 @@ class ProviderConfig_EmailsecurityIronscales(UncheckedBaseModel):
     company_id: str
     credential: IronscalesCredential
     region: IronscalesRegion
+    url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
