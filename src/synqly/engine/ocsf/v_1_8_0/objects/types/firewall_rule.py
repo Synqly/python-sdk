@@ -9,11 +9,13 @@ from .....core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from .....core.unchecked_base_model import UncheckedBaseModel
 from ...base.types.subnet import Subnet
 from .annotation import Annotation
+from .firewall_object import FirewallObject
 from .firewall_rule_action_id import FirewallRuleActionId
 from .firewall_rule_direction_id import FirewallRuleDirectionId
 from .firewall_rule_protocol import FirewallRuleProtocol
 from .network_zone import NetworkZone
 from .policy import Policy
+from .unresolved_condition import UnresolvedCondition
 
 
 class FirewallRule(UncheckedBaseModel):
@@ -59,6 +61,11 @@ class FirewallRule(UncheckedBaseModel):
     dst_ip_ranges: typing.Optional[typing.List[Subnet]] = pydantic.Field(default=None)
     """
     The destination IP ranges, in CIDR notation, that a rule matches. Absent when the rule matches its destination by something other than an IP range, such as a security group, prefix list or network tag; an absent range never means any address. A rule open to every address lists <code>0.0.0.0/0</code> or <code>::/0</code>.
+    """
+
+    dst_objects: typing.Optional[typing.List[FirewallObject]] = pydantic.Field(default=None)
+    """
+    The named objects, such as addresses and address groups, the rule matches its destination by. Each is a reference, with the object's name, identifier and kind; the addresses they stand for are in <code>dst_ip_ranges</code>, or <code>unresolved</code> says why they are not.
     """
 
     dst_zones: typing.Optional[typing.List[NetworkZone]] = pydantic.Field(default=None)
@@ -126,9 +133,19 @@ class FirewallRule(UncheckedBaseModel):
     The sensitivity of the firewall rule in the matched event. For example: HIGH.
     """
 
+    service_objects: typing.Optional[typing.List[FirewallObject]] = pydantic.Field(default=None)
+    """
+    The named services and service groups the rule takes its protocols and destination ports from. Each is a reference, with the object's name, identifier and kind; what they stand for is in <code>protocol_ports</code>, or <code>unresolved</code> says why it is not.
+    """
+
     src_ip_ranges: typing.Optional[typing.List[Subnet]] = pydantic.Field(default=None)
     """
     The source IP ranges, in CIDR notation, that a rule matches. Absent when the rule matches its source by something other than an IP range, such as a security group, prefix list or network tag; an absent range never means any address. A rule open to every address lists <code>0.0.0.0/0</code> or <code>::/0</code>.
+    """
+
+    src_objects: typing.Optional[typing.List[FirewallObject]] = pydantic.Field(default=None)
+    """
+    The named objects, such as addresses and address groups, the rule matches its source by. Each is a reference, with the object's name, identifier and kind; the addresses they stand for are in <code>src_ip_ranges</code>, or <code>unresolved</code> says why they are not.
     """
 
     src_zones: typing.Optional[typing.List[NetworkZone]] = pydantic.Field(default=None)
@@ -144,6 +161,11 @@ class FirewallRule(UncheckedBaseModel):
     uid: typing.Optional[str] = pydantic.Field(default=None)
     """
     The unique identifier of the rule that generated the event.
+    """
+
+    unresolved: typing.Optional[typing.List[UnresolvedCondition]] = pydantic.Field(default=None)
+    """
+    The conditions of the rule that its other attributes do not fully describe, each with the reason. A condition either leaves an attribute out, named in its <code>field</code>, or narrows the rule to less traffic than its attributes describe. Absent when there are none, or when the provider does not report them.
     """
 
     version: typing.Optional[str] = pydantic.Field(default=None)

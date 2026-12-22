@@ -321,6 +321,8 @@ if typing.TYPE_CHECKING:
     from .unmanned_aerial_system_type_id import UnmannedAerialSystemTypeId
     from .unmanned_system_operating_area import UnmannedSystemOperatingArea
     from .unmanned_system_operating_area_type_id import UnmannedSystemOperatingAreaTypeId
+    from .unresolved_condition import UnresolvedCondition
+    from .unresolved_condition_reason_id import UnresolvedConditionReasonId
     from .url import Url
     from .url_category_ids import UrlCategoryIds
     from .user import User
@@ -649,6 +651,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UnmannedAerialSystemTypeId": ".unmanned_aerial_system_type_id",
     "UnmannedSystemOperatingArea": ".unmanned_system_operating_area",
     "UnmannedSystemOperatingAreaTypeId": ".unmanned_system_operating_area_type_id",
+    "UnresolvedCondition": ".unresolved_condition",
+    "UnresolvedConditionReasonId": ".unresolved_condition_reason_id",
     "Url": ".url",
     "UrlCategoryIds": ".url_category_ids",
     "User": ".user",
@@ -1001,6 +1005,8 @@ __all__ = [
     "UnmannedAerialSystemTypeId",
     "UnmannedSystemOperatingArea",
     "UnmannedSystemOperatingAreaTypeId",
+    "UnresolvedCondition",
+    "UnresolvedConditionReasonId",
     "Url",
     "UrlCategoryIds",
     "User",
