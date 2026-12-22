@@ -75,6 +75,7 @@ from .entra_id_credential import EntraIdCredential
 from .eset_credential import EsetCredential
 from .exchange_online_credential import ExchangeOnlineCredential
 from .freshdesk_credential import FreshdeskCredential
+from .freshservice_credential import FreshserviceCredential
 from .gcs_credential import GcsCredential
 from .gcs_json_credential import GcsJsonCredential
 from .git_hub_credential import GitHubCredential
@@ -2727,6 +2728,21 @@ class ProviderConfig_TicketingFreshdesk(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_TicketingFreshservice(UncheckedBaseModel):
+    type: typing.Literal["ticketing_freshservice"] = "ticketing_freshservice"
+    credential: FreshserviceCredential
+    default_contact: typing.Optional[str] = None
+    url: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_TicketingGithub(UncheckedBaseModel):
     type: typing.Literal["ticketing_github"] = "ticketing_github"
     credential: GitHubCredential
@@ -3459,6 +3475,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_TicketingAzureDevops,
         ProviderConfig_TicketingBmchelix,
         ProviderConfig_TicketingFreshdesk,
+        ProviderConfig_TicketingFreshservice,
         ProviderConfig_TicketingGithub,
         ProviderConfig_TicketingIvanti,
         ProviderConfig_TicketingIvantiMock,

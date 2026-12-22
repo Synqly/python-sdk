@@ -867,6 +867,11 @@ class ProviderConfigId(enum.StrEnum):
     Freshdesk
     """
 
+    TICKETING_FRESHSERVICE = "ticketing_freshservice"
+    """
+    Freshservice
+    """
+
     TICKETING_GIT_HUB = "ticketing_github"
     """
     GitHub Issues
@@ -1246,6 +1251,7 @@ class ProviderConfigId(enum.StrEnum):
         ticketing_azure_dev_ops: typing.Callable[[], T_Result],
         ticketing_bmchelix: typing.Callable[[], T_Result],
         ticketing_freshdesk: typing.Callable[[], T_Result],
+        ticketing_freshservice: typing.Callable[[], T_Result],
         ticketing_git_hub: typing.Callable[[], T_Result],
         ticketing_ivanti: typing.Callable[[], T_Result],
         ticketing_ivanti_mock: typing.Callable[[], T_Result],
@@ -1629,6 +1635,8 @@ class ProviderConfigId(enum.StrEnum):
             return ticketing_bmchelix()
         if self is ProviderConfigId.TICKETING_FRESHDESK:
             return ticketing_freshdesk()
+        if self is ProviderConfigId.TICKETING_FRESHSERVICE:
+            return ticketing_freshservice()
         if self is ProviderConfigId.TICKETING_GIT_HUB:
             return ticketing_git_hub()
         if self is ProviderConfigId.TICKETING_IVANTI:

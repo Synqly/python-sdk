@@ -287,6 +287,11 @@ if typing.TYPE_CHECKING:
         ExchangeOnlineCredential_OAuthClientId,
     )
     from .freshdesk_credential import FreshdeskCredential, FreshdeskCredential_Token, FreshdeskCredential_TokenId
+    from .freshservice_credential import (
+        FreshserviceCredential,
+        FreshserviceCredential_Token,
+        FreshserviceCredential_TokenId,
+    )
     from .gcs_credential import GcsCredential, GcsCredential_Aws, GcsCredential_AwsId
     from .gcs_json_credential import GcsJsonCredential, GcsJsonCredential_Token, GcsJsonCredential_TokenId
     from .git_hub_credential import GitHubCredential, GitHubCredential_Token, GitHubCredential_TokenId
@@ -667,6 +672,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_TicketingAzureDevops,
         ProviderConfig_TicketingBmchelix,
         ProviderConfig_TicketingFreshdesk,
+        ProviderConfig_TicketingFreshservice,
         ProviderConfig_TicketingGithub,
         ProviderConfig_TicketingIvanti,
         ProviderConfig_TicketingIvantiMock,
@@ -865,6 +871,7 @@ if typing.TYPE_CHECKING:
     from .ticketing_azure_dev_ops import TicketingAzureDevOps
     from .ticketing_bmchelix import TicketingBmchelix
     from .ticketing_freshdesk import TicketingFreshdesk
+    from .ticketing_freshservice import TicketingFreshservice
     from .ticketing_git_hub import TicketingGitHub
     from .ticketing_ivanti import TicketingIvanti
     from .ticketing_ivanti_dataset import TicketingIvantiDataset
@@ -1208,6 +1215,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FreshdeskCredential": ".freshdesk_credential",
     "FreshdeskCredential_Token": ".freshdesk_credential",
     "FreshdeskCredential_TokenId": ".freshdesk_credential",
+    "FreshserviceCredential": ".freshservice_credential",
+    "FreshserviceCredential_Token": ".freshservice_credential",
+    "FreshserviceCredential_TokenId": ".freshservice_credential",
     "GcsCredential": ".gcs_credential",
     "GcsCredential_Aws": ".gcs_credential",
     "GcsCredential_AwsId": ".gcs_credential",
@@ -1590,6 +1600,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_TicketingAzureDevops": ".provider_config",
     "ProviderConfig_TicketingBmchelix": ".provider_config",
     "ProviderConfig_TicketingFreshdesk": ".provider_config",
+    "ProviderConfig_TicketingFreshservice": ".provider_config",
     "ProviderConfig_TicketingGithub": ".provider_config",
     "ProviderConfig_TicketingIvanti": ".provider_config",
     "ProviderConfig_TicketingIvantiMock": ".provider_config",
@@ -1780,6 +1791,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketingAzureDevOps": ".ticketing_azure_dev_ops",
     "TicketingBmchelix": ".ticketing_bmchelix",
     "TicketingFreshdesk": ".ticketing_freshdesk",
+    "TicketingFreshservice": ".ticketing_freshservice",
     "TicketingGitHub": ".ticketing_git_hub",
     "TicketingIvanti": ".ticketing_ivanti",
     "TicketingIvantiDataset": ".ticketing_ivanti_dataset",
@@ -2155,6 +2167,9 @@ __all__ = [
     "FreshdeskCredential",
     "FreshdeskCredential_Token",
     "FreshdeskCredential_TokenId",
+    "FreshserviceCredential",
+    "FreshserviceCredential_Token",
+    "FreshserviceCredential_TokenId",
     "GcsCredential",
     "GcsCredential_Aws",
     "GcsCredential_AwsId",
@@ -2537,6 +2552,7 @@ __all__ = [
     "ProviderConfig_TicketingAzureDevops",
     "ProviderConfig_TicketingBmchelix",
     "ProviderConfig_TicketingFreshdesk",
+    "ProviderConfig_TicketingFreshservice",
     "ProviderConfig_TicketingGithub",
     "ProviderConfig_TicketingIvanti",
     "ProviderConfig_TicketingIvantiMock",
@@ -2727,6 +2743,7 @@ __all__ = [
     "TicketingAzureDevOps",
     "TicketingBmchelix",
     "TicketingFreshdesk",
+    "TicketingFreshservice",
     "TicketingGitHub",
     "TicketingIvanti",
     "TicketingIvantiDataset",
