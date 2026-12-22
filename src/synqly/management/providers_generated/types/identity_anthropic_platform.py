@@ -11,6 +11,8 @@ from .anthropic_admin_credential import AnthropicAdminCredential
 class IdentityAnthropicPlatform(UncheckedBaseModel):
     """
     Configuration for a Claude Console (Claude API) organization as an identity provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/anthropic-platform-identity-setup)
     """
 
     credential: AnthropicAdminCredential

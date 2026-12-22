@@ -12,6 +12,8 @@ from .anthropic_enterprise_groups_credential import AnthropicEnterpriseGroupsCre
 class IdentityAnthropicClaude(UncheckedBaseModel):
     """
     Configuration for a Claude Enterprise (claude.ai) organization as an identity provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/anthropic-claude-identity-setup)
     """
 
     credential: AnthropicEnterpriseCredential

@@ -11,6 +11,8 @@ from .anthropic_compliance_credential import AnthropicComplianceCredential
 class ChatAnthropicClaude(UncheckedBaseModel):
     """
     Configuration for a Claude Enterprise (claude.ai) organization as a chat provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/anthropic-claude-chat-setup)
     """
 
     credential: AnthropicComplianceCredential

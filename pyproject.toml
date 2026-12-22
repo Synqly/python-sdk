@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "synqly"
-version = "2.0.190"
+version = "2.0.191"
 description = "SDK for Synqly APIs"
 readme = "README.md"
 authors = []
