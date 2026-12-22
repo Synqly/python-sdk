@@ -142,6 +142,13 @@ if typing.TYPE_CHECKING:
     from .chat_microsoft_teams import ChatMicrosoftTeams
     from .chat_open_ai_chat_gpt import ChatOpenAiChatGpt
     from .chat_slack import ChatSlack
+    from .check_point_credential import (
+        CheckPointCredential,
+        CheckPointCredential_Basic,
+        CheckPointCredential_BasicId,
+        CheckPointCredential_Token,
+        CheckPointCredential_TokenId,
+    )
     from .cisco_asa_credential import CiscoAsaCredential, CiscoAsaCredential_Basic, CiscoAsaCredential_BasicId
     from .cisco_fmc_credential import CiscoFmcCredential, CiscoFmcCredential_Basic, CiscoFmcCredential_BasicId
     from .claroty_apiurl import ClarotyApiurl
@@ -414,6 +421,7 @@ if typing.TYPE_CHECKING:
     )
     from .network_security_aws import NetworkSecurityAws
     from .network_security_azure import NetworkSecurityAzure
+    from .network_security_check_point import NetworkSecurityCheckPoint
     from .network_security_cisco_asa import NetworkSecurityCiscoAsa
     from .network_security_cisco_fmc import NetworkSecurityCiscoFmc
     from .network_security_google import NetworkSecurityGoogle
@@ -595,6 +603,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_IncidentresponsePagerduty,
         ProviderConfig_NetworksecurityAws,
         ProviderConfig_NetworksecurityAzure,
+        ProviderConfig_NetworksecurityCheckpoint,
         ProviderConfig_NetworksecurityCiscoAsa,
         ProviderConfig_NetworksecurityCiscoFmc,
         ProviderConfig_NetworksecurityGoogle,
@@ -1064,6 +1073,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ChatMicrosoftTeams": ".chat_microsoft_teams",
     "ChatOpenAiChatGpt": ".chat_open_ai_chat_gpt",
     "ChatSlack": ".chat_slack",
+    "CheckPointCredential": ".check_point_credential",
+    "CheckPointCredential_Basic": ".check_point_credential",
+    "CheckPointCredential_BasicId": ".check_point_credential",
+    "CheckPointCredential_Token": ".check_point_credential",
+    "CheckPointCredential_TokenId": ".check_point_credential",
     "CiscoAsaCredential": ".cisco_asa_credential",
     "CiscoAsaCredential_Basic": ".cisco_asa_credential",
     "CiscoAsaCredential_BasicId": ".cisco_asa_credential",
@@ -1329,6 +1343,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MimecastCloudGatewayCredential_OAuthClientId": ".mimecast_cloud_gateway_credential",
     "NetworkSecurityAws": ".network_security_aws",
     "NetworkSecurityAzure": ".network_security_azure",
+    "NetworkSecurityCheckPoint": ".network_security_check_point",
     "NetworkSecurityCiscoAsa": ".network_security_cisco_asa",
     "NetworkSecurityCiscoFmc": ".network_security_cisco_fmc",
     "NetworkSecurityGoogle": ".network_security_google",
@@ -1508,6 +1523,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_IncidentresponsePagerduty": ".provider_config",
     "ProviderConfig_NetworksecurityAws": ".provider_config",
     "ProviderConfig_NetworksecurityAzure": ".provider_config",
+    "ProviderConfig_NetworksecurityCheckpoint": ".provider_config",
     "ProviderConfig_NetworksecurityCiscoAsa": ".provider_config",
     "ProviderConfig_NetworksecurityCiscoFmc": ".provider_config",
     "ProviderConfig_NetworksecurityGoogle": ".provider_config",
@@ -1999,6 +2015,11 @@ __all__ = [
     "ChatMicrosoftTeams",
     "ChatOpenAiChatGpt",
     "ChatSlack",
+    "CheckPointCredential",
+    "CheckPointCredential_Basic",
+    "CheckPointCredential_BasicId",
+    "CheckPointCredential_Token",
+    "CheckPointCredential_TokenId",
     "CiscoAsaCredential",
     "CiscoAsaCredential_Basic",
     "CiscoAsaCredential_BasicId",
@@ -2264,6 +2285,7 @@ __all__ = [
     "MimecastCloudGatewayCredential_OAuthClientId",
     "NetworkSecurityAws",
     "NetworkSecurityAzure",
+    "NetworkSecurityCheckPoint",
     "NetworkSecurityCiscoAsa",
     "NetworkSecurityCiscoFmc",
     "NetworkSecurityGoogle",
@@ -2443,6 +2465,7 @@ __all__ = [
     "ProviderConfig_IncidentresponsePagerduty",
     "ProviderConfig_NetworksecurityAws",
     "ProviderConfig_NetworksecurityAzure",
+    "ProviderConfig_NetworksecurityCheckpoint",
     "ProviderConfig_NetworksecurityCiscoAsa",
     "ProviderConfig_NetworksecurityCiscoFmc",
     "ProviderConfig_NetworksecurityGoogle",

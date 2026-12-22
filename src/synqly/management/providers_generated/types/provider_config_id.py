@@ -552,6 +552,11 @@ class ProviderConfigId(enum.StrEnum):
     Microsoft Azure Network Security
     """
 
+    NETWORK_SECURITY_CHECK_POINT = "networksecurity_checkpoint"
+    """
+    Check Point Security Management
+    """
+
     NETWORK_SECURITY_CISCO_ASA = "networksecurity_cisco_asa"
     """
     Cisco Secure Firewall (ASA)
@@ -1173,6 +1178,7 @@ class ProviderConfigId(enum.StrEnum):
         incident_response_pager_duty: typing.Callable[[], T_Result],
         network_security_aws: typing.Callable[[], T_Result],
         network_security_azure: typing.Callable[[], T_Result],
+        network_security_check_point: typing.Callable[[], T_Result],
         network_security_cisco_asa: typing.Callable[[], T_Result],
         network_security_cisco_fmc: typing.Callable[[], T_Result],
         network_security_google: typing.Callable[[], T_Result],
@@ -1491,6 +1497,8 @@ class ProviderConfigId(enum.StrEnum):
             return network_security_aws()
         if self is ProviderConfigId.NETWORK_SECURITY_AZURE:
             return network_security_azure()
+        if self is ProviderConfigId.NETWORK_SECURITY_CHECK_POINT:
+            return network_security_check_point()
         if self is ProviderConfigId.NETWORK_SECURITY_CISCO_ASA:
             return network_security_cisco_asa()
         if self is ProviderConfigId.NETWORK_SECURITY_CISCO_FMC:
