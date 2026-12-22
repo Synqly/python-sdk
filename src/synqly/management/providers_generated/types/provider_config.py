@@ -141,6 +141,7 @@ from .ping_one_credential import PingOneCredential
 from .q_radar_credential import QRadarCredential
 from .qualys_cloud_credential import QualysCloudCredential
 from .rapid_7_insight_cloud_credential import Rapid7InsightCloudCredential
+from .rippling_credential import RipplingCredential
 from .secureframe_credential import SecureframeCredential
 from .secureframe_region import SecureframeRegion
 from .sentinel_credential import SentinelCredential
@@ -1667,6 +1668,20 @@ class ProviderConfig_IdentityPingone(UncheckedBaseModel):
 class ProviderConfig_IdentityPingoneMock(UncheckedBaseModel):
     type: typing.Literal["identity_pingone_mock"] = "identity_pingone_mock"
     dataset: IdentityPingOneDataset
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ProviderConfig_IdentityRippling(UncheckedBaseModel):
+    type: typing.Literal["identity_rippling"] = "identity_rippling"
+    credential: RipplingCredential
+    url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
@@ -3376,6 +3391,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_IdentityOpenaiPlatform,
         ProviderConfig_IdentityPingone,
         ProviderConfig_IdentityPingoneMock,
+        ProviderConfig_IdentityRippling,
         ProviderConfig_IdentityWorkday,
         ProviderConfig_IncidentresponseIncidentio,
         ProviderConfig_IncidentresponsePagerduty,

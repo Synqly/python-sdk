@@ -527,6 +527,11 @@ class ProviderConfigId(enum.StrEnum):
     [MOCK] PingOne Cloud Platform
     """
 
+    IDENTITY_RIPPLING = "identity_rippling"
+    """
+    Rippling
+    """
+
     IDENTITY_WORKDAY = "identity_workday"
     """
     Workday Identity
@@ -1173,6 +1178,7 @@ class ProviderConfigId(enum.StrEnum):
         identity_open_ai_platform: typing.Callable[[], T_Result],
         identity_ping_one: typing.Callable[[], T_Result],
         identity_ping_one_mock: typing.Callable[[], T_Result],
+        identity_rippling: typing.Callable[[], T_Result],
         identity_workday: typing.Callable[[], T_Result],
         incident_response_incident_io: typing.Callable[[], T_Result],
         incident_response_pager_duty: typing.Callable[[], T_Result],
@@ -1487,6 +1493,8 @@ class ProviderConfigId(enum.StrEnum):
             return identity_ping_one()
         if self is ProviderConfigId.IDENTITY_PING_ONE_MOCK:
             return identity_ping_one_mock()
+        if self is ProviderConfigId.IDENTITY_RIPPLING:
+            return identity_rippling()
         if self is ProviderConfigId.IDENTITY_WORKDAY:
             return identity_workday()
         if self is ProviderConfigId.INCIDENT_RESPONSE_INCIDENT_IO:

@@ -380,6 +380,7 @@ if typing.TYPE_CHECKING:
     from .identity_ping_one import IdentityPingOne
     from .identity_ping_one_dataset import IdentityPingOneDataset
     from .identity_ping_one_mock import IdentityPingOneMock
+    from .identity_rippling import IdentityRippling
     from .identity_workday import IdentityWorkday
     from .incident_io_credential import IncidentIoCredential, IncidentIoCredential_Token, IncidentIoCredential_TokenId
     from .incident_response_incident_io import IncidentResponseIncidentIo
@@ -598,6 +599,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_IdentityOpenaiPlatform,
         ProviderConfig_IdentityPingone,
         ProviderConfig_IdentityPingoneMock,
+        ProviderConfig_IdentityRippling,
         ProviderConfig_IdentityWorkday,
         ProviderConfig_IncidentresponseIncidentio,
         ProviderConfig_IncidentresponsePagerduty,
@@ -716,6 +718,7 @@ if typing.TYPE_CHECKING:
         Rapid7InsightCloudCredential_Token,
         Rapid7InsightCloudCredential_TokenId,
     )
+    from .rippling_credential import RipplingCredential, RipplingCredential_Token, RipplingCredential_TokenId
     from .secureframe_credential import (
         SecureframeCredential,
         SecureframeCredential_Basic,
@@ -1292,6 +1295,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdentityPingOne": ".identity_ping_one",
     "IdentityPingOneDataset": ".identity_ping_one_dataset",
     "IdentityPingOneMock": ".identity_ping_one_mock",
+    "IdentityRippling": ".identity_rippling",
     "IdentityWorkday": ".identity_workday",
     "IncidentIoCredential": ".incident_io_credential",
     "IncidentIoCredential_Token": ".incident_io_credential",
@@ -1518,6 +1522,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_IdentityOpenaiPlatform": ".provider_config",
     "ProviderConfig_IdentityPingone": ".provider_config",
     "ProviderConfig_IdentityPingoneMock": ".provider_config",
+    "ProviderConfig_IdentityRippling": ".provider_config",
     "ProviderConfig_IdentityWorkday": ".provider_config",
     "ProviderConfig_IncidentresponseIncidentio": ".provider_config",
     "ProviderConfig_IncidentresponsePagerduty": ".provider_config",
@@ -1632,6 +1637,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Rapid7InsightCloudCredential": ".rapid_7_insight_cloud_credential",
     "Rapid7InsightCloudCredential_Token": ".rapid_7_insight_cloud_credential",
     "Rapid7InsightCloudCredential_TokenId": ".rapid_7_insight_cloud_credential",
+    "RipplingCredential": ".rippling_credential",
+    "RipplingCredential_Token": ".rippling_credential",
+    "RipplingCredential_TokenId": ".rippling_credential",
     "SecureframeCredential": ".secureframe_credential",
     "SecureframeCredential_Basic": ".secureframe_credential",
     "SecureframeCredential_BasicId": ".secureframe_credential",
@@ -2234,6 +2242,7 @@ __all__ = [
     "IdentityPingOne",
     "IdentityPingOneDataset",
     "IdentityPingOneMock",
+    "IdentityRippling",
     "IdentityWorkday",
     "IncidentIoCredential",
     "IncidentIoCredential_Token",
@@ -2460,6 +2469,7 @@ __all__ = [
     "ProviderConfig_IdentityOpenaiPlatform",
     "ProviderConfig_IdentityPingone",
     "ProviderConfig_IdentityPingoneMock",
+    "ProviderConfig_IdentityRippling",
     "ProviderConfig_IdentityWorkday",
     "ProviderConfig_IncidentresponseIncidentio",
     "ProviderConfig_IncidentresponsePagerduty",
@@ -2574,6 +2584,9 @@ __all__ = [
     "Rapid7InsightCloudCredential",
     "Rapid7InsightCloudCredential_Token",
     "Rapid7InsightCloudCredential_TokenId",
+    "RipplingCredential",
+    "RipplingCredential_Token",
+    "RipplingCredential_TokenId",
     "SecureframeCredential",
     "SecureframeCredential_Basic",
     "SecureframeCredential_BasicId",
