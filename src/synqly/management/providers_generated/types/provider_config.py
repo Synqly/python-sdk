@@ -112,6 +112,7 @@ from .jira_credential import JiraCredential
 from .jupiter_one_credential import JupiterOneCredential
 from .know_be_4_credential import KnowBe4Credential
 from .know_be_4_region import KnowBe4Region
+from .lansweeper_credential import LansweeperCredential
 from .linear_credential import LinearCredential
 from .malwarebytes_credential import MalwarebytesCredential
 from .microsoft_defender_region import MicrosoftDefenderRegion
@@ -529,6 +530,21 @@ class ProviderConfig_AssetsJupiterone(UncheckedBaseModel):
     type: typing.Literal["assets_jupiterone"] = "assets_jupiterone"
     account_id: str
     credential: JupiterOneCredential
+    url: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ProviderConfig_AssetsLansweeper(UncheckedBaseModel):
+    type: typing.Literal["assets_lansweeper"] = "assets_lansweeper"
+    credential: LansweeperCredential
+    site_id: typing.Optional[str] = None
     url: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
@@ -3328,6 +3344,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_AssetsIvantiNeurons,
         ProviderConfig_AssetsIvantiNeuronsMock,
         ProviderConfig_AssetsJupiterone,
+        ProviderConfig_AssetsLansweeper,
         ProviderConfig_AssetsNozomiVantage,
         ProviderConfig_AssetsNozomiVantageMock,
         ProviderConfig_AssetsOrca,

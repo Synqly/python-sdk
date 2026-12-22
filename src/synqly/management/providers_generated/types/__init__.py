@@ -69,6 +69,7 @@ if typing.TYPE_CHECKING:
     from .assets_ivanti_neurons_dataset import AssetsIvantiNeuronsDataset
     from .assets_ivanti_neurons_mock import AssetsIvantiNeuronsMock
     from .assets_jupiter_one import AssetsJupiterOne
+    from .assets_lansweeper import AssetsLansweeper
     from .assets_nozomi_vantage import AssetsNozomiVantage
     from .assets_nozomi_vantage_dataset import AssetsNozomiVantageDataset
     from .assets_nozomi_vantage_mock import AssetsNozomiVantageMock
@@ -411,6 +412,7 @@ if typing.TYPE_CHECKING:
     from .jupiter_one_credential import JupiterOneCredential, JupiterOneCredential_Token, JupiterOneCredential_TokenId
     from .know_be_4_credential import KnowBe4Credential, KnowBe4Credential_Token, KnowBe4Credential_TokenId
     from .know_be_4_region import KnowBe4Region
+    from .lansweeper_credential import LansweeperCredential, LansweeperCredential_Token, LansweeperCredential_TokenId
     from .linear_credential import LinearCredential, LinearCredential_Token, LinearCredential_TokenId
     from .malwarebytes_credential import (
         MalwarebytesCredential,
@@ -525,6 +527,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_AssetsIvantiNeurons,
         ProviderConfig_AssetsIvantiNeuronsMock,
         ProviderConfig_AssetsJupiterone,
+        ProviderConfig_AssetsLansweeper,
         ProviderConfig_AssetsNozomiVantage,
         ProviderConfig_AssetsNozomiVantageMock,
         ProviderConfig_AssetsOrca,
@@ -1018,6 +1021,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssetsIvantiNeuronsDataset": ".assets_ivanti_neurons_dataset",
     "AssetsIvantiNeuronsMock": ".assets_ivanti_neurons_mock",
     "AssetsJupiterOne": ".assets_jupiter_one",
+    "AssetsLansweeper": ".assets_lansweeper",
     "AssetsNozomiVantage": ".assets_nozomi_vantage",
     "AssetsNozomiVantageDataset": ".assets_nozomi_vantage_dataset",
     "AssetsNozomiVantageMock": ".assets_nozomi_vantage_mock",
@@ -1343,6 +1347,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "KnowBe4Credential_Token": ".know_be_4_credential",
     "KnowBe4Credential_TokenId": ".know_be_4_credential",
     "KnowBe4Region": ".know_be_4_region",
+    "LansweeperCredential": ".lansweeper_credential",
+    "LansweeperCredential_Token": ".lansweeper_credential",
+    "LansweeperCredential_TokenId": ".lansweeper_credential",
     "LinearCredential": ".linear_credential",
     "LinearCredential_Token": ".linear_credential",
     "LinearCredential_TokenId": ".linear_credential",
@@ -1453,6 +1460,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_AssetsIvantiNeurons": ".provider_config",
     "ProviderConfig_AssetsIvantiNeuronsMock": ".provider_config",
     "ProviderConfig_AssetsJupiterone": ".provider_config",
+    "ProviderConfig_AssetsLansweeper": ".provider_config",
     "ProviderConfig_AssetsNozomiVantage": ".provider_config",
     "ProviderConfig_AssetsNozomiVantageMock": ".provider_config",
     "ProviderConfig_AssetsOrca": ".provider_config",
@@ -1970,6 +1978,7 @@ __all__ = [
     "AssetsIvantiNeuronsDataset",
     "AssetsIvantiNeuronsMock",
     "AssetsJupiterOne",
+    "AssetsLansweeper",
     "AssetsNozomiVantage",
     "AssetsNozomiVantageDataset",
     "AssetsNozomiVantageMock",
@@ -2295,6 +2304,9 @@ __all__ = [
     "KnowBe4Credential_Token",
     "KnowBe4Credential_TokenId",
     "KnowBe4Region",
+    "LansweeperCredential",
+    "LansweeperCredential_Token",
+    "LansweeperCredential_TokenId",
     "LinearCredential",
     "LinearCredential_Token",
     "LinearCredential_TokenId",
@@ -2405,6 +2417,7 @@ __all__ = [
     "ProviderConfig_AssetsIvantiNeurons",
     "ProviderConfig_AssetsIvantiNeuronsMock",
     "ProviderConfig_AssetsJupiterone",
+    "ProviderConfig_AssetsLansweeper",
     "ProviderConfig_AssetsNozomiVantage",
     "ProviderConfig_AssetsNozomiVantageMock",
     "ProviderConfig_AssetsOrca",

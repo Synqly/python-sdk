@@ -132,6 +132,11 @@ class ProviderConfigId(enum.StrEnum):
     JupiterOne
     """
 
+    ASSETS_LANSWEEPER = "assets_lansweeper"
+    """
+    Lansweeper
+    """
+
     ASSETS_NOZOMI_VANTAGE = "assets_nozomi_vantage"
     """
     Nozomi Vantage
@@ -1104,6 +1109,7 @@ class ProviderConfigId(enum.StrEnum):
         assets_ivanti_neurons: typing.Callable[[], T_Result],
         assets_ivanti_neurons_mock: typing.Callable[[], T_Result],
         assets_jupiter_one: typing.Callable[[], T_Result],
+        assets_lansweeper: typing.Callable[[], T_Result],
         assets_nozomi_vantage: typing.Callable[[], T_Result],
         assets_nozomi_vantage_mock: typing.Callable[[], T_Result],
         assets_orca: typing.Callable[[], T_Result],
@@ -1341,6 +1347,8 @@ class ProviderConfigId(enum.StrEnum):
             return assets_ivanti_neurons_mock()
         if self is ProviderConfigId.ASSETS_JUPITER_ONE:
             return assets_jupiter_one()
+        if self is ProviderConfigId.ASSETS_LANSWEEPER:
+            return assets_lansweeper()
         if self is ProviderConfigId.ASSETS_NOZOMI_VANTAGE:
             return assets_nozomi_vantage()
         if self is ProviderConfigId.ASSETS_NOZOMI_VANTAGE_MOCK:
