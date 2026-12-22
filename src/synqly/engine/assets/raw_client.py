@@ -53,6 +53,7 @@ class RawAssetsClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[QueryDevicesResponse]:
         """
@@ -80,6 +81,9 @@ class RawAssetsClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -97,6 +101,7 @@ class RawAssetsClient:
                 "filter": filter,
                 "order": order,
                 "include_raw_data": include_raw_data,
+                "bulk": bulk,
             },
             request_options=request_options,
         )
@@ -752,6 +757,7 @@ class RawAssetsClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[QuerySoftwareInventoryResponse]:
         """
@@ -779,6 +785,9 @@ class RawAssetsClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -796,6 +805,7 @@ class RawAssetsClient:
                 "filter": filter,
                 "order": order,
                 "include_raw_data": include_raw_data,
+                "bulk": bulk,
             },
             request_options=request_options,
         )
@@ -1685,6 +1695,7 @@ class AsyncRawAssetsClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[QueryDevicesResponse]:
         """
@@ -1712,6 +1723,9 @@ class AsyncRawAssetsClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1729,6 +1743,7 @@ class AsyncRawAssetsClient:
                 "filter": filter,
                 "order": order,
                 "include_raw_data": include_raw_data,
+                "bulk": bulk,
             },
             request_options=request_options,
         )
@@ -2384,6 +2399,7 @@ class AsyncRawAssetsClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[QuerySoftwareInventoryResponse]:
         """
@@ -2411,6 +2427,9 @@ class AsyncRawAssetsClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -2428,6 +2447,7 @@ class AsyncRawAssetsClient:
                 "filter": filter,
                 "order": order,
                 "include_raw_data": include_raw_data,
+                "bulk": bulk,
             },
             request_options=request_options,
         )

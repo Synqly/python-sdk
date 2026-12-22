@@ -142,6 +142,11 @@ class ProviderConfigId(enum.StrEnum):
     [MOCK] Nozomi Vantage
     """
 
+    ASSETS_ORCA = "assets_orca"
+    """
+    Orca Security
+    """
+
     ASSETS_QUALYS_CLOUD = "assets_qualys_cloud"
     """
     Qualys Vulnerability Management, Detection & Response (VMDR)
@@ -972,6 +977,11 @@ class ProviderConfigId(enum.StrEnum):
     Nucleus Vulnerability Management
     """
 
+    VULNERABILITIES_ORCA = "vulnerabilities_orca"
+    """
+    Orca Security
+    """
+
     VULNERABILITIES_PENTERA = "vulnerabilities_pentera"
     """
     Pentera
@@ -1081,6 +1091,7 @@ class ProviderConfigId(enum.StrEnum):
         assets_jupiter_one: typing.Callable[[], T_Result],
         assets_nozomi_vantage: typing.Callable[[], T_Result],
         assets_nozomi_vantage_mock: typing.Callable[[], T_Result],
+        assets_orca: typing.Callable[[], T_Result],
         assets_qualys_cloud: typing.Callable[[], T_Result],
         assets_qualys_cloud_mock: typing.Callable[[], T_Result],
         assets_service_now: typing.Callable[[], T_Result],
@@ -1247,6 +1258,7 @@ class ProviderConfigId(enum.StrEnum):
         vulnerabilities_horizon_3: typing.Callable[[], T_Result],
         vulnerabilities_iru: typing.Callable[[], T_Result],
         vulnerabilities_nucleus: typing.Callable[[], T_Result],
+        vulnerabilities_orca: typing.Callable[[], T_Result],
         vulnerabilities_pentera: typing.Callable[[], T_Result],
         vulnerabilities_qualys_cloud: typing.Callable[[], T_Result],
         vulnerabilities_qualys_cloud_mock: typing.Callable[[], T_Result],
@@ -1315,6 +1327,8 @@ class ProviderConfigId(enum.StrEnum):
             return assets_nozomi_vantage()
         if self is ProviderConfigId.ASSETS_NOZOMI_VANTAGE_MOCK:
             return assets_nozomi_vantage_mock()
+        if self is ProviderConfigId.ASSETS_ORCA:
+            return assets_orca()
         if self is ProviderConfigId.ASSETS_QUALYS_CLOUD:
             return assets_qualys_cloud()
         if self is ProviderConfigId.ASSETS_QUALYS_CLOUD_MOCK:
@@ -1647,6 +1661,8 @@ class ProviderConfigId(enum.StrEnum):
             return vulnerabilities_iru()
         if self is ProviderConfigId.VULNERABILITIES_NUCLEUS:
             return vulnerabilities_nucleus()
+        if self is ProviderConfigId.VULNERABILITIES_ORCA:
+            return vulnerabilities_orca()
         if self is ProviderConfigId.VULNERABILITIES_PENTERA:
             return vulnerabilities_pentera()
         if self is ProviderConfigId.VULNERABILITIES_QUALYS_CLOUD:

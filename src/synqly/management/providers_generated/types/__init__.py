@@ -72,6 +72,7 @@ if typing.TYPE_CHECKING:
     from .assets_nozomi_vantage import AssetsNozomiVantage
     from .assets_nozomi_vantage_dataset import AssetsNozomiVantageDataset
     from .assets_nozomi_vantage_mock import AssetsNozomiVantageMock
+    from .assets_orca import AssetsOrca
     from .assets_qualys_cloud import AssetsQualysCloud
     from .assets_qualys_cloud_dataset import AssetsQualysCloudDataset
     from .assets_qualys_cloud_mock import AssetsQualysCloudMock
@@ -512,6 +513,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_AssetsJupiterone,
         ProviderConfig_AssetsNozomiVantage,
         ProviderConfig_AssetsNozomiVantageMock,
+        ProviderConfig_AssetsOrca,
         ProviderConfig_AssetsQualysCloud,
         ProviderConfig_AssetsQualysCloudMock,
         ProviderConfig_AssetsServicenow,
@@ -678,6 +680,7 @@ if typing.TYPE_CHECKING:
         ProviderConfig_VulnerabilitiesHorizon3,
         ProviderConfig_VulnerabilitiesIru,
         ProviderConfig_VulnerabilitiesNucleus,
+        ProviderConfig_VulnerabilitiesOrca,
         ProviderConfig_VulnerabilitiesPentera,
         ProviderConfig_VulnerabilitiesQualysCloud,
         ProviderConfig_VulnerabilitiesQualysCloudMock,
@@ -914,6 +917,7 @@ if typing.TYPE_CHECKING:
     from .vulnerabilities_horizon_3 import VulnerabilitiesHorizon3
     from .vulnerabilities_iru import VulnerabilitiesIru
     from .vulnerabilities_nucleus import VulnerabilitiesNucleus
+    from .vulnerabilities_orca import VulnerabilitiesOrca
     from .vulnerabilities_pentera import VulnerabilitiesPentera
     from .vulnerabilities_qualys_cloud import VulnerabilitiesQualysCloud
     from .vulnerabilities_qualys_cloud_dataset import VulnerabilitiesQualysCloudDataset
@@ -998,6 +1002,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssetsNozomiVantage": ".assets_nozomi_vantage",
     "AssetsNozomiVantageDataset": ".assets_nozomi_vantage_dataset",
     "AssetsNozomiVantageMock": ".assets_nozomi_vantage_mock",
+    "AssetsOrca": ".assets_orca",
     "AssetsQualysCloud": ".assets_qualys_cloud",
     "AssetsQualysCloudDataset": ".assets_qualys_cloud_dataset",
     "AssetsQualysCloudMock": ".assets_qualys_cloud_mock",
@@ -1421,6 +1426,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_AssetsJupiterone": ".provider_config",
     "ProviderConfig_AssetsNozomiVantage": ".provider_config",
     "ProviderConfig_AssetsNozomiVantageMock": ".provider_config",
+    "ProviderConfig_AssetsOrca": ".provider_config",
     "ProviderConfig_AssetsQualysCloud": ".provider_config",
     "ProviderConfig_AssetsQualysCloudMock": ".provider_config",
     "ProviderConfig_AssetsServicenow": ".provider_config",
@@ -1587,6 +1593,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProviderConfig_VulnerabilitiesHorizon3": ".provider_config",
     "ProviderConfig_VulnerabilitiesIru": ".provider_config",
     "ProviderConfig_VulnerabilitiesNucleus": ".provider_config",
+    "ProviderConfig_VulnerabilitiesOrca": ".provider_config",
     "ProviderConfig_VulnerabilitiesPentera": ".provider_config",
     "ProviderConfig_VulnerabilitiesQualysCloud": ".provider_config",
     "ProviderConfig_VulnerabilitiesQualysCloudMock": ".provider_config",
@@ -1813,6 +1820,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VulnerabilitiesHorizon3": ".vulnerabilities_horizon_3",
     "VulnerabilitiesIru": ".vulnerabilities_iru",
     "VulnerabilitiesNucleus": ".vulnerabilities_nucleus",
+    "VulnerabilitiesOrca": ".vulnerabilities_orca",
     "VulnerabilitiesPentera": ".vulnerabilities_pentera",
     "VulnerabilitiesQualysCloud": ".vulnerabilities_qualys_cloud",
     "VulnerabilitiesQualysCloudDataset": ".vulnerabilities_qualys_cloud_dataset",
@@ -1929,6 +1937,7 @@ __all__ = [
     "AssetsNozomiVantage",
     "AssetsNozomiVantageDataset",
     "AssetsNozomiVantageMock",
+    "AssetsOrca",
     "AssetsQualysCloud",
     "AssetsQualysCloudDataset",
     "AssetsQualysCloudMock",
@@ -2352,6 +2361,7 @@ __all__ = [
     "ProviderConfig_AssetsJupiterone",
     "ProviderConfig_AssetsNozomiVantage",
     "ProviderConfig_AssetsNozomiVantageMock",
+    "ProviderConfig_AssetsOrca",
     "ProviderConfig_AssetsQualysCloud",
     "ProviderConfig_AssetsQualysCloudMock",
     "ProviderConfig_AssetsServicenow",
@@ -2518,6 +2528,7 @@ __all__ = [
     "ProviderConfig_VulnerabilitiesHorizon3",
     "ProviderConfig_VulnerabilitiesIru",
     "ProviderConfig_VulnerabilitiesNucleus",
+    "ProviderConfig_VulnerabilitiesOrca",
     "ProviderConfig_VulnerabilitiesPentera",
     "ProviderConfig_VulnerabilitiesQualysCloud",
     "ProviderConfig_VulnerabilitiesQualysCloudMock",
@@ -2744,6 +2755,7 @@ __all__ = [
     "VulnerabilitiesHorizon3",
     "VulnerabilitiesIru",
     "VulnerabilitiesNucleus",
+    "VulnerabilitiesOrca",
     "VulnerabilitiesPentera",
     "VulnerabilitiesQualysCloud",
     "VulnerabilitiesQualysCloudDataset",

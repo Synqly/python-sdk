@@ -564,6 +564,21 @@ class ProviderConfig_AssetsNozomiVantageMock(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_AssetsOrca(UncheckedBaseModel):
+    type: typing.Literal["assets_orca"] = "assets_orca"
+    credential: OrcaCredential
+    region: OrcaRegion
+    url: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_AssetsQualysCloud(UncheckedBaseModel):
     type: typing.Literal["assets_qualys_cloud"] = "assets_qualys_cloud"
     credential: QualysCloudCredential
@@ -3043,6 +3058,21 @@ class ProviderConfig_VulnerabilitiesNucleus(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ProviderConfig_VulnerabilitiesOrca(UncheckedBaseModel):
+    type: typing.Literal["vulnerabilities_orca"] = "vulnerabilities_orca"
+    credential: OrcaCredential
+    region: OrcaRegion
+    url: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow")  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ProviderConfig_VulnerabilitiesPentera(UncheckedBaseModel):
     type: typing.Literal["vulnerabilities_pentera"] = "vulnerabilities_pentera"
     credential: PenteraCredential
@@ -3252,6 +3282,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_AssetsJupiterone,
         ProviderConfig_AssetsNozomiVantage,
         ProviderConfig_AssetsNozomiVantageMock,
+        ProviderConfig_AssetsOrca,
         ProviderConfig_AssetsQualysCloud,
         ProviderConfig_AssetsQualysCloudMock,
         ProviderConfig_AssetsServicenow,
@@ -3418,6 +3449,7 @@ ProviderConfig = typing_extensions.Annotated[
         ProviderConfig_VulnerabilitiesHorizon3,
         ProviderConfig_VulnerabilitiesIru,
         ProviderConfig_VulnerabilitiesNucleus,
+        ProviderConfig_VulnerabilitiesOrca,
         ProviderConfig_VulnerabilitiesPentera,
         ProviderConfig_VulnerabilitiesQualysCloud,
         ProviderConfig_VulnerabilitiesQualysCloudMock,

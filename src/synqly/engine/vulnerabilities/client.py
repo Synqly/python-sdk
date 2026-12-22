@@ -51,6 +51,7 @@ class VulnerabilitiesClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> QueryFindingsResponse:
         """
@@ -77,6 +78,9 @@ class VulnerabilitiesClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -91,6 +95,7 @@ class VulnerabilitiesClient:
             filter=filter,
             order=order,
             include_raw_data=include_raw_data,
+            bulk=bulk,
             request_options=request_options,
         )
         return _response.data
@@ -181,6 +186,7 @@ class VulnerabilitiesClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> QueryAssetsResponse:
         """
@@ -207,6 +213,9 @@ class VulnerabilitiesClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -221,6 +230,7 @@ class VulnerabilitiesClient:
             filter=filter,
             order=order,
             include_raw_data=include_raw_data,
+            bulk=bulk,
             request_options=request_options,
         )
         return _response.data
@@ -574,6 +584,7 @@ class AsyncVulnerabilitiesClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> QueryFindingsResponse:
         """
@@ -600,6 +611,9 @@ class AsyncVulnerabilitiesClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -614,6 +628,7 @@ class AsyncVulnerabilitiesClient:
             filter=filter,
             order=order,
             include_raw_data=include_raw_data,
+            bulk=bulk,
             request_options=request_options,
         )
         return _response.data
@@ -706,6 +721,7 @@ class AsyncVulnerabilitiesClient:
         filter: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         order: typing.Optional[str] = None,
         include_raw_data: typing.Optional[bool] = None,
+        bulk: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> QueryAssetsResponse:
         """
@@ -732,6 +748,9 @@ class AsyncVulnerabilitiesClient:
         include_raw_data : typing.Optional[bool]
             Include the raw data from the provider in the response. Defaults to `false`.
 
+        bulk : typing.Optional[bool]
+            Retrieve the full result set through the provider's bulk export, when it has one. Results are unordered, and the first responses may be empty with `status` set to `PENDING` while the export is prepared; repeat the request with the returned `cursor`. Providers without a bulk export ignore this parameter. Defaults to `false`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -746,6 +765,7 @@ class AsyncVulnerabilitiesClient:
             filter=filter,
             order=order,
             include_raw_data=include_raw_data,
+            bulk=bulk,
             request_options=request_options,
         )
         return _response.data

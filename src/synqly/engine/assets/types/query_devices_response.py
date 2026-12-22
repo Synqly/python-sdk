@@ -7,10 +7,16 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ...engine.types.api_query_response import ApiQueryResponse
+from ...engine.types.query_status import QueryStatus
 from .device import Device
 
 
 class QueryDevicesResponse(ApiQueryResponse):
+    status: typing.Optional[QueryStatus] = pydantic.Field(default=None)
+    """
+    Set only on a `bulk` request: `PENDING` while the provider is still preparing results; repeat the request with the returned `cursor`. Absent once results are returned, and on every request that is not `bulk`.
+    """
+
     result: typing.List[Device]
 
     if IS_PYDANTIC_V2:
