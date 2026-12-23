@@ -11,6 +11,8 @@ from .crowd_strike_credential import CrowdStrikeCredential
 class AssetsCrowdStrike(UncheckedBaseModel):
     """
     Configuration for CrowdStrike Falcon as an Assets Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/crowdstrike-assets-setup)
     """
 
     credential: CrowdStrikeCredential = pydantic.Field()

@@ -12,6 +12,8 @@ from .eset_credential import EsetCredential
 class EdrEsetConnect(UncheckedBaseModel):
     """
     Configuration for ESET Connect as a EDR Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/eset-edr-setup)
     """
 
     credential: EsetCredential

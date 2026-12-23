@@ -12,6 +12,8 @@ from .tls_verification import TlsVerification
 class SinkCribl(UncheckedBaseModel):
     """
     Configuration for Cribl Stream as a Sink provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/cribl-sink-setup)
     """
 
     credential: typing.Optional[CriblCredential] = None

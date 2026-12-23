@@ -11,6 +11,8 @@ from .open_ai_chat_gpt_admin_credential import OpenAiChatGptAdminCredential
 class IdentityOpenAiChatGpt(UncheckedBaseModel):
     """
     Configuration for a ChatGPT Enterprise or Edu workspace as an identity provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/openai-chatgpt-identity-setup)
     """
 
     credential: OpenAiChatGptAdminCredential

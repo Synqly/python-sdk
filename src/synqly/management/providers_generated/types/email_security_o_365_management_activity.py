@@ -12,6 +12,8 @@ from .o_365_management_activity_credential import O365ManagementActivityCredenti
 class EmailSecurityO365ManagementActivity(UncheckedBaseModel):
     """
     Configuration for Microsoft 365 Management Activity as an Email Security provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/microsoft-365-management-activity-emailsecurity-setup)
     """
 
     cloud: typing.Optional[O365ManagementActivityCloud] = pydantic.Field(default=None)

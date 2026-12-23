@@ -12,6 +12,8 @@ from .trellix_ens_credential import TrellixEnsCredential
 class EdrTrellixEns(UncheckedBaseModel):
     """
     Configuration for Trellix Endpoint Security (ENS) via ePolicy Orchestrator. Use this provider for tenants running Trellix ENS rather than the Trellix EDR product.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/trellix-ens-edr-setup)
     """
 
     api_key: TrellixEnsApiKeyCredential = pydantic.Field()

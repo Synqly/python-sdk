@@ -12,6 +12,8 @@ from .drata_region import DrataRegion
 class GrcDrata(UncheckedBaseModel):
     """
     Configuration for Drata as a GRC provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/drata-grc-setup)
     """
 
     credential: DrataCredential = pydantic.Field()

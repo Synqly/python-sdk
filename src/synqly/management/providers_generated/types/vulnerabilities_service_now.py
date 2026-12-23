@@ -11,6 +11,8 @@ from .service_now_credential import ServiceNowCredential
 class VulnerabilitiesServiceNow(UncheckedBaseModel):
     """
     Configuration for ServiceNow Vulnerability Response.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/servicenow-vulnerability-setup)
     """
 
     credential: ServiceNowCredential

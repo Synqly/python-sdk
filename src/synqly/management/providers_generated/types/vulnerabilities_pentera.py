@@ -11,6 +11,8 @@ from .pentera_credential import PenteraCredential
 class VulnerabilitiesPentera(UncheckedBaseModel):
     """
     Configuration for Pentera as a Vulnerabilities Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/pentera-vulnerabilities-setup)
     """
 
     credential: PenteraCredential = pydantic.Field()

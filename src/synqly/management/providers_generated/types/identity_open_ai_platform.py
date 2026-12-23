@@ -11,6 +11,8 @@ from .open_ai_admin_credential import OpenAiAdminCredential
 class IdentityOpenAiPlatform(UncheckedBaseModel):
     """
     Configuration for an OpenAI API platform organization as an identity provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/openai-platform-identity-setup)
     """
 
     credential: OpenAiAdminCredential

@@ -11,6 +11,8 @@ from .crowd_strike_credential import CrowdStrikeCredential
 class CloudSecurityCrowdStrike(UncheckedBaseModel):
     """
     Configuration for the CrowdStrike Cloud Security Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/crowdstrike-cloudsecurity-setup)
     """
 
     credential: CrowdStrikeCredential

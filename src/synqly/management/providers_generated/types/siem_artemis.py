@@ -11,6 +11,8 @@ from .artemis_api_credential import ArtemisApiCredential
 class SiemArtemis(UncheckedBaseModel):
     """
     Configuration for Artemis Security AI SIEM.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/artemis-siem-setup)
     """
 
     credential: ArtemisApiCredential = pydantic.Field()

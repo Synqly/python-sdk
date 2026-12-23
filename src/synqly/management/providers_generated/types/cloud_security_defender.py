@@ -11,6 +11,8 @@ from .defender_credential import DefenderCredential
 class CloudSecurityDefender(UncheckedBaseModel):
     """
     Configuration for the Microsoft Defender for Cloud Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/defender-cloud-setup)
     """
 
     credential: DefenderCredential

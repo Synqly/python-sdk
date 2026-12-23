@@ -11,6 +11,8 @@ from .qualys_cloud_credential import QualysCloudCredential
 class AssetsQualysCloud(UncheckedBaseModel):
     """
     Configuration for Qualys Cloud Platform as an Assets Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/qualys-assets-setup)
     """
 
     credential: QualysCloudCredential

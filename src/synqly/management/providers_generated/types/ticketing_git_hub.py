@@ -11,6 +11,8 @@ from .git_hub_credential import GitHubCredential
 class TicketingGitHub(UncheckedBaseModel):
     """
     Configuration for GitHub Issues as a ticketing provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/github-ticketing-setup)
     """
 
     credential: GitHubCredential = pydantic.Field()

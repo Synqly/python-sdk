@@ -12,6 +12,8 @@ from .mimecast_cloud_gateway_credential import MimecastCloudGatewayCredential
 class SecurityAwarenessMimecastCloudGateway(UncheckedBaseModel):
     """
     Configuration for Mimecast Cloud Gateway as a security awareness provider.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/mimecast-cloud-gateway-securityawareness-setup)
     """
 
     api_gateway: typing.Optional[MimecastApiGateway] = pydantic.Field(default=None)

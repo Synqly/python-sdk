@@ -11,6 +11,8 @@ from .wiz_credential import WizCredential
 class VulnerabilitiesWiz(UncheckedBaseModel):
     """
     Configuration for the Wiz Vulnerabilities Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/wiz-vulnerability-setup)
     """
 
     api_endpoint_url: str = pydantic.Field()

@@ -11,6 +11,8 @@ from .crowd_strike_credential import CrowdStrikeCredential
 class IdentityCrowdStrike(UncheckedBaseModel):
     """
     Configuration for CrowdStrike Falcon Identity Protection.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/crowdstrike-identity-setup)
     """
 
     credential: CrowdStrikeCredential

@@ -11,6 +11,8 @@ from .jupiter_one_credential import JupiterOneCredential
 class AssetsJupiterOne(UncheckedBaseModel):
     """
     Configuration for the JupiterOne Assets Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/jupiterone-assets-setup)
     """
 
     account_id: str = pydantic.Field()

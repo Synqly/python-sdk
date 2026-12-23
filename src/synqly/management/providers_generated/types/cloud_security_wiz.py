@@ -11,6 +11,8 @@ from .wiz_credential import WizCredential
 class CloudSecurityWiz(UncheckedBaseModel):
     """
     Configuration for the Wiz Cloud Security Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/wiz-cloudsecurity-setup)
     """
 
     api_endpoint_url: str = pydantic.Field()

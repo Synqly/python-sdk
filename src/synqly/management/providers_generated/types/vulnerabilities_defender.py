@@ -11,6 +11,8 @@ from .defender_credential import DefenderCredential
 class VulnerabilitiesDefender(UncheckedBaseModel):
     """
     Configuration for Microsoft Defender for Endpoint.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/defender-vulnerabilities-setup)
     """
 
     credential: DefenderCredential

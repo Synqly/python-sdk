@@ -11,6 +11,8 @@ from .sevco_credential import SevcoCredential
 class AssetsSevco(UncheckedBaseModel):
     """
     Configuration for the Sevco Assets Provider
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/sevco-asset-setup)
     """
 
     credential: SevcoCredential

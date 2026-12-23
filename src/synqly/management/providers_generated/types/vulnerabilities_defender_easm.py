@@ -11,6 +11,8 @@ from .defender_easm_credential import DefenderEasmCredential
 class VulnerabilitiesDefenderEasm(UncheckedBaseModel):
     """
     Configuration for Microsoft Defender External Attack Surface Management.
+
+    [Configuration guide](https://docs.synqly.com/guides/provider-configuration/defendereasm-vulnerabilities-setup)
     """
 
     credential: DefenderEasmCredential
